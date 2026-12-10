@@ -287,7 +287,7 @@ export function HomePage() {
             </span>
           </h1>
           <p className="lede mt-7 max-w-[45ch] text-base leading-7 text-[#d2ddd4] sm:text-lg sm:leading-8">
-            We design AI and software systems that turn fragmented knowledge into reliable decisions.
+            Practical AI, automation, and custom software for small businesses—built by a small SF Bay Area studio, without big-consultancy overhead.
           </p>
           <div className="hero-actions mt-8 flex flex-wrap items-center gap-5">
             <Link className="inline-flex min-h-14 items-center justify-between gap-8 rounded-md bg-[#e4ebdc] px-5 text-sm font-medium text-[#17271f] transition hover:-translate-y-0.5 hover:bg-white" href="#selected-work">Explore our work <span aria-hidden="true">↗</span></Link>
@@ -320,9 +320,9 @@ export function HomePage() {
       <section className="bg-[var(--forest)] px-5 pb-10 pt-3 text-[#f1f3ea] sm:px-8 lg:px-[8vw]" aria-labelledby="experience-logos-title">
         <div className="mx-auto grid max-w-[1320px] gap-5 border-t border-white/15 pt-6 md:grid-cols-[.7fr_1.3fr] md:items-center">
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-[.16em] text-[#c3d5a8]">Prior team experience</p>
-            <h2 id="experience-logos-title" className="mt-2 text-lg font-medium tracking-[-.03em]">Experience across teams and institutions.</h2>
-            <p className="mt-2 max-w-[44ch] text-xs leading-5 text-[#c6d2c5]">These reflect prior team experience and collaborations. Teregon’s live client work is shown separately below.</p>
+            <p className="font-mono text-[10px] uppercase tracking-[.16em] text-[#c3d5a8]">The experience behind Teregon Labs</p>
+            <h2 id="experience-logos-title" className="mt-2 text-lg font-medium tracking-[-.03em]">Prior team work and collaborations.</h2>
+            <p className="mt-2 max-w-[44ch] text-xs leading-5 text-[#c6d2c5]">These logos reflect prior team experience and collaborations, not Teregon Labs clients. Teregon’s client work is shown separately.</p>
           </div>
           <div className="flex flex-wrap items-center justify-start gap-x-7 gap-y-5 md:justify-end" aria-label="Selected prior team experience and collaborations">
             {experienceLogos.map((logo) => (

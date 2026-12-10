@@ -184,7 +184,7 @@ class TeregonSiteContract(unittest.TestCase):
         for phrase in (
             "applied intelligence / engineering studio",
             "intelligence for a complex world.",
-            "we design ai and software systems that turn fragmented knowledge into reliable decisions.",
+            "practical ai, automation, and custom software for small businesses",
             "make information accessible.",
             "make workflows reliable.",
             "make decisions informed.",

@@ -16,8 +16,8 @@ Never commit or paste credential values into repository files, task notes, scree
 
 ## Failover behavior
 
-- On an upstream HTTP 429 before stream headers or content are sent, try the next configured free model. Stop at the first successful response or after the third route.
-- Do not fail over on Teregon's own visitor/IP limiter 429, authentication or configuration errors, other provider statuses (including 5xx), network errors, or after streaming begins.
+- On an upstream HTTP 429, or a completed HTTP 200 stream with no answer text, try the next configured free model. Stop at the first answer or after the third route.
+- Do not fail over on Teregon's own visitor/IP limiter 429, authentication or configuration errors, other provider statuses (including 5xx), network errors, or after answer text starts streaming. If every successful upstream stream is empty, return a sanitized unavailable response rather than a successful blank answer.
 - If all three routes return 429, return a sanitized, retryable 429 with bounded `Retry-After` handling. The fallback chain uses one app-side rate-limit reservation.
 - Regression tests use a stubbed provider; do not make real provider requests in the test suite.
 

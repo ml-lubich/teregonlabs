@@ -73,7 +73,7 @@ describe('active Next.js homepage motion and controls', () => {
     expect(home).toContain('aria-label="Intelligence for a complex world."');
     expect(home).toContain('prefers-reduced-motion: reduce');
     expect(home).toContain('APPLIED INTELLIGENCE / ENGINEERING STUDIO');
-    expect(home).toContain('We design AI and software systems that turn fragmented knowledge into reliable decisions.');
+    expect(home).toContain('Practical AI, automation, and custom software for small businesses');
     expect(home).toContain('className="hero-flow-visual"');
     expect(home).toContain('Find the right source');
     expect(home).toContain('Build a grounded answer');

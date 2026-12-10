@@ -6,7 +6,7 @@ Teregon Labs is a general applied AI and custom software consultancy. Teregon Aq
 
 ## Visual direction
 
-- The homepage proof row may include a logo strip explicitly labelled “Prior team experience.” State that these marks represent prior experience/collaborations and that Teregon live client work appears separately; never present this row as Teregon’s client roster.
+- The homepage proof row may include a logo strip explicitly labelled “Prior team experience” or “The experience behind Teregon Labs.” State that these marks represent prior experience/collaborations and that Teregon live client work appears separately; never present this row as Teregon’s client roster.
 
 Use confident editorial hierarchy, strong project proof, composed photography or original rendered artwork, clear section transitions, and restrained motion. Public design references may inform general interaction patterns and pacing; Teregon keeps its own name, palette, writing, assets, and compositions. The visual system uses deep forest green, pale mineral green, and restrained water blue. Avoid generic AI slogans, repeated “signal” metaphors, empty gradient placeholders, and excessive blank space. Do not use SVG diagrams; use HTML/CSS interface previews or actual raster project assets.
 
@@ -15,7 +15,7 @@ Use confident editorial hierarchy, strong project proof, composed photography or
 
 ## Page and content requirements
 
-- The homepage identifies applied AI and software work in direct language, gives concrete examples, and distinguishes live client builds from prior team experience and illustrative concepts. Each service offering card is one keyboard-accessible link to its detailed service anchor; on phones the cards use a native horizontal snap row with a visible swipe cue.
+- The homepage identifies practical AI, automation, and custom software for small businesses in direct language, gives concrete examples, and distinguishes live client builds from prior team experience and illustrative concepts. Each service offering card is one keyboard-accessible link to its detailed service anchor; on phones the cards use a native horizontal snap row with a visible swipe cue.
 - Service cards use one shared fine-grain field of green and blue particles across the full card rather than individual service illustrations. The field rests in a stable composition and drifts into a slow swirl on desktop hover or keyboard focus. Keep it low-contrast behind readable copy, static on touch, and still when reduced motion is requested. Shimmer can emphasize the service title; do not animate copy in a way that delays reading.
 - The six service offerings explain their use cases and typical deliverables. Each card uses the same decorative CSS particle field, with restrained hover/reveal motion. The Products hero uses a compact two-column layout with a custom service map; service rows reveal gently on scroll, with clear anchor links and reduced-motion support.
 - `/work.html` capability panels use actual local visual assets with descriptive alt text and an explicit illustrative label when artwork is conceptual. Never leave pale blank art panels.

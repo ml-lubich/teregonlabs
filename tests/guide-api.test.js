@@ -221,6 +221,50 @@ describe('Teregon Guide API', () => {
     expect(limiterCalls).toEqual({ check: 1, release: 1 });
   });
 
+  test('tries the next free model when an upstream stream completes without answer content', async () => {
+    let calls = 0;
+    const handler = createGuideHandler({
+      env,
+      fetchImpl: async (_url, options) => {
+        calls += 1;
+        expect(JSON.parse(options.body).model).toBe(freeModels[calls - 1]);
+        return calls === 1
+          ? new Response('data: [DONE]\n\n', { status: 200, headers: { 'content-type': 'text/event-stream' } })
+          : new Response('data: {"choices":[{"delta":{"content":"Answer from fallback."}}]}\n\ndata: [DONE]\n\n', { status: 200, headers: { 'content-type': 'text/event-stream' } });
+      }
+    });
+    const res = mockResponse();
+    await handler(makeRequest(question), res);
+    expect(res.statusCode).toBe(200);
+    expect(res.body).toContain('Answer from fallback.');
+    expect(calls).toBe(2);
+  });
+
+  test('returns safe unavailable when all free models complete without answer content', async () => {
+    let calls = 0;
+    const limiterCalls = { check: 0, release: 0 };
+    const handler = createGuideHandler({
+      env,
+      limiter: {
+        getVisitor: () => 'visitor',
+        check: () => { limiterCalls.check += 1; return { allowed: true }; },
+        release: () => { limiterCalls.release += 1; }
+      },
+      fetchImpl: async (_url, options) => {
+        calls += 1;
+        expect(JSON.parse(options.body).model).toBe(freeModels[calls - 1]);
+        return new Response('data: [DONE]\n\n', { status: 200, headers: { 'content-type': 'text/event-stream' } });
+      }
+    });
+    const res = mockResponse();
+    await handler(makeRequest(question), res);
+    expect(res.statusCode).toBe(502);
+    expect(JSON.parse(res.body)).toEqual({ error: 'unavailable' });
+    expect(res.body).not.toContain('[DONE]');
+    expect(calls).toBe(3);
+    expect(limiterCalls).toEqual({ check: 1, release: 1 });
+  });
+
   test('returns the final upstream 429 as a safe retryable response after all free models fail', async () => {
     let calls = 0;
     const limiterCalls = { check: 0, release: 0 };
