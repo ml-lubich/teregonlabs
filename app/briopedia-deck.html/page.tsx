@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { BriopediaDeck } from "@/components/pages/case-study-decks";
 
-const title = "Briopedia Case Study Presentation | Teregon Labs";
-const description = "A Teregon Labs case-study presentation on prior Brio team knowledge systems: a versioned wiki, FAISS retrieval, source-grounded chat, and replaceable model layer.";
+const title = "Support Knowledge Case Study | Teregon Labs";
+const description = "A Teregon Labs case-study presentation on prior team knowledge systems: a versioned wiki, FAISS retrieval, source-grounded chat, and replaceable model layer.";
 
 export const metadata: Metadata = {
   title,

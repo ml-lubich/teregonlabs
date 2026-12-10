@@ -94,9 +94,9 @@ class TeregonSiteContract(unittest.TestCase):
         self.assertIn("@media (max-width: 620px)", styles)
 
     def test_products_navigation_is_linked_and_accessible(self):
-        shell = source("components/site-shell.tsx")
+        shell = source("components/site-header.tsx")
         self.assertTrue('href="/products.html"' in shell, "Shared navigation must link to Products")
-        self.assertTrue('className="products-dropdown"' in shell, "Products menu must have a disclosure")
+        self.assertTrue('className="products-dropdown" ref={productsMenu}' in shell, "Products menu must have a route-aware disclosure")
         self.assertTrue("<summary" in shell and 'aria-label="Main navigation"' in shell, "Products disclosure must sit in the labeled navigation")
 
     def test_project_story_timelines_are_responsive_and_reduced_motion_safe(self):
@@ -118,8 +118,9 @@ class TeregonSiteContract(unittest.TestCase):
         self.assertIn("prefers-reduced-motion: reduce", css)
         self.assertIn("@media (max-width: 860px)", css, "Timeline needs a mobile layout rule")
         self.assertIn("animation-timeline: view()", css)
+        self.assertIn("grid-template-columns: repeat(3, minmax(0, 1fr))", css, "Desktop timeline must keep six milestones in a readable three-column grid")
 
-    def test_project_revenue_context_is_not_attributed_to_case_study_software(self):
+    def test_prior_team_outcomes_are_attributed_without_teregon_claims(self):
         for path in (
             "components/pages/eria-case-study.tsx",
             "components/pages/briobot-page.tsx",
@@ -127,7 +128,7 @@ class TeregonSiteContract(unittest.TestCase):
         ):
             content = source(path).lower()
             if re.search(r"\$\s?\d|arr.{0,30}\d", content):
-                self.assertTrue(re.search(r"not attributed|not attributable|not caused by|company-level", content), f"Revenue context in {path} needs attribution language")
+                self.assertTrue(re.search(r"prior team (reported|work|experience)|not a teregon client engagement", content), f"Financial or impact claims in {path} need prior-team attribution")
 
     def test_next_font_variables_are_available_to_root_design_tokens(self):
         layout = source("app/layout.tsx")
@@ -169,33 +170,30 @@ class TeregonSiteContract(unittest.TestCase):
         self.assertEqual(png_dimensions(asset.read_bytes()), (int(match.group(2)), int(match.group(3))))
         self.assertIn('"/assets/social-preview.png"', source("app/page.tsx"))
 
-    def test_capability_art_is_original_transparent_svg_not_generated_landscape(self):
+    def test_capability_art_uses_original_raster_assets_and_no_svg_diagrams(self):
         home = source("components/pages/home-page.tsx")
-        self.assertIn("/assets/illustrations/workflow.svg", home)
-        self.assertIn("/assets/illustrations/software.svg", home)
-        self.assertNotIn("/assets/mesh/support-automation.webp", home)
-        self.assertNotIn("/assets/mesh/software-architecture.webp", home)
-        for asset in ("public/assets/illustrations/workflow.svg", "public/assets/illustrations/software.svg"):
-            svg = source(asset)
-            self.assertIn("<svg", svg)
-            self.assertIn('fill="none"', svg)
-            self.assertNotIn("<image", svg)
+        self.assertIn("/assets/mesh/briobot.webp", home)
+        self.assertIn("/assets/mesh/software-architecture.webp", home)
+        self.assertNotIn("<svg", home)
+        self.assertNotIn("<svg", source("components/pages/products-page.tsx"))
+        self.assertIn("unoptimized: true", source("next.config.ts"), "Local raster artwork must bypass the failing production image optimizer")
 
     def test_homepage_has_plain_service_copy_and_named_offerings(self):
         home = source("components/pages/home-page.tsx").lower()
         offerings = source("components/service-offerings.tsx").lower()
         for phrase in (
-            "applied ai / software studio",
-            "we build support assistants, case automation, data tools, integrations, and production software",
-            "support assistants",
-            "workflow automation",
-            "teregon aqua focuses that work on water filtration and appliance service",
+            "applied intelligence / engineering studio",
+            "intelligence for a complex world.",
+            "we design ai and software systems that turn fragmented knowledge into reliable decisions.",
+            "make information accessible.",
+            "make workflows reliable.",
+            "make decisions informed.",
         ):
             self.assertIn(phrase, home)
         for offering in ("teregon aqua", "teregon oasis", "teregon aquifer", "teregon zephyr", "teregon equinox", "teregon terra"):
             with self.subTest(offering=offering):
                 self.assertIn(offering, offerings)
-        shell = source("components/site-shell.tsx")
+        shell = source("components/site-header.tsx")
         for offering in ("Teregon Aqua", "Teregon Oasis", "Teregon Aquifer", "Teregon Zephyr", "Teregon Equinox", "Teregon Terra"):
             self.assertIn(offering, shell)
         self.assertIn("these are named services", home)
@@ -224,19 +222,24 @@ class TeregonSiteContract(unittest.TestCase):
         self.assertIn("Illustrative", work)
         self.assertNotIn("className=\"service-art art-land\"", work)
 
-    def test_prior_brio_cases_are_attributed_and_company_arr_is_not_credited(self):
+    def test_prior_team_projects_are_attributed_without_unsupported_outcomes(self):
         home = source("components/pages/home-page.tsx")
-        for project in ("BrioScope", "BrioBot", "Briopedia"):
-            self.assertIn(project, home)
-        self.assertIn("PRIOR BRIO TEAM PRODUCT EXPERIENCE", home)
+        self.assertIn("Support automation", home)
+        self.assertIn("Support knowledge", home)
+        self.assertIn("PRIOR TEAM / SUPPORT AUTOMATION", home)
         self.assertIn("not Teregon client engagements", home)
         self.assertNotIn("approximately $240K", home)
-        self.assertNotIn("approximately $2M", home)
-        self.assertIn("/briobot.html", home)
-        self.assertIn("/briopedia.html", home)
+        self.assertIn('value: "≈ $2M ARR"', home)
+        self.assertIn('label: "manufacturer company context during prior team work"', home)
+        self.assertIn('value: "≈ $200K"', home)
+        self.assertIn('value: "≈ $188K"', home)
+        self.assertIn("prior team reported annual savings", home)
+        self.assertIn("selected over a competing AI pilot", home)
+        self.assertNotIn("BrioBot", home)
+        self.assertNotIn("Briopedia", home)
         for route, evidence in (
-            ("components/pages/briobot-page.tsx", ("Salesforce", "LangGraph", "Deterministic write gates", "not attributed to BrioBot")),
-            ("components/pages/briopedia-page.tsx", ("FAISS index", "git-backed", "not a Teregon client engagement")),
+            ("components/pages/briobot-page.tsx", ("Salesforce", "LangGraph", "Deterministic write gates", "prior team product experience")),
+            ("components/pages/briopedia-page.tsx", ("FAISS index", "git-backed", "not a Teregon client engagement", "approximately $2m in annual support savings", "selected over a competing AI pilot")),
         ):
             content = source(route).lower()
             for phrase in evidence:
@@ -247,8 +250,8 @@ class TeregonSiteContract(unittest.TestCase):
         for asset, alt in (
             ("/assets/mesh/ai-workflow.webp", "luminous points moving across a flowing information landscape"),
             ("/assets/mesh/brioscope.webp", "illustrative mesh grouping customer support events"),
-            ("/assets/mesh/briobot.webp", "illustrative workflow mesh for support case evidence checks"),
-            ("/assets/mesh/briopedia.webp", "illustrative knowledge mesh representing a maintained support library"),
+            ("/assets/mesh/support-automation.webp", "original support automation artwork representing a case moving through evidence checks"),
+            ("/assets/mesh/briopedia.webp", "illustrative knowledge book connected to source documents"),
             ("/assets/water-droplet-pond.webp", "water droplet falling into a forest pond"),
         ):
             with self.subTest(asset=asset):
@@ -257,7 +260,7 @@ class TeregonSiteContract(unittest.TestCase):
                 self.assertTrue((ROOT / "public" / asset.lstrip("/")).is_file())
         for route, asset in (
             ("components/pages/briobot-page.tsx", "/assets/mesh/briobot.webp"),
-            ("components/pages/briopedia-page.tsx", "/assets/briopedia/briopedia_infographic_dark.webp"),
+            ("components/pages/briopedia-page.tsx", "/assets/mesh/briopedia.webp"),
         ):
             self.assertIn(asset, source(route))
             self.assertTrue((ROOT / "public" / asset.lstrip("/")).is_file())
@@ -300,10 +303,10 @@ class TeregonSiteContract(unittest.TestCase):
         self.assertNotIn("github.com", "\n".join(public_sources).lower())
 
     def test_mobile_navigation_is_accessible_and_visible_at_mobile_breakpoint(self):
-        shell = source("components/site-shell.tsx")
+        shell = source("components/site-header.tsx") + source("components/site-shell.tsx")
         css = normalize(source("app/globals.css"))
         self.assertIn('<nav className="desktop-nav" aria-label="Main navigation">', shell)
-        self.assertIn('<details className="mobile-nav">', shell)
+        self.assertIn('<details className="mobile-nav" ref={mobileMenu}>', shell)
         self.assertIn('<summary aria-label="Open navigation menu">', shell)
         self.assertIn('<nav className="mobile-menu-panel" aria-label="Mobile navigation">', shell)
         for href in ("/work.html", "/approach.html", "/about.html", "/water.html"):
@@ -337,6 +340,18 @@ class TeregonSiteContract(unittest.TestCase):
         self.assertIn("try again", client.lower())
         self.assertIn("setDraft", guide, "failed questions should remain available for retry")
 
+    def test_aqua_capabilities_show_interface_previews_and_review_is_local(self):
+        page = source("components/pages/water-page.tsx")
+        styles = normalize(source("app/theme-subpages.css"))
+        self.assertEqual(page.count('className="aqua-preview '), 3)
+        self.assertIn('className="aqua-preview aqua-preview-chat"', page)
+        self.assertIn('className="aqua-preview aqua-preview-library"', page)
+        self.assertIn('className="aqua-preview aqua-preview-flow"', page)
+        self.assertIn('aria-live="polite"', page)
+        self.assertIn('setReviewed((value) => !value)', page)
+        self.assertNotIn('window.alert', page)
+        self.assertIn("prefers-reduced-motion: reduce", styles)
+
     def test_water_drop_animation_is_independent_of_scroll_and_respects_reduced_motion(self):
         home = source("components/pages/home-page.tsx")
         motion = home[home.index("function WaterDropMotion()"):home.index("export function HomePage()")]
@@ -358,8 +373,8 @@ class TeregonSiteContract(unittest.TestCase):
                 self.assertIn("briobot.html", content)
         for file in ("public/llms.txt", "public/llms-full.txt"):
             content = source(file)
-            for project in ("Briopedia", "BrioScope", "Sales Navigator"):
-                self.assertIn(project, content)
+            self.assertIn("approximately $2 million in annual support savings", content)
+            self.assertIn("approximately $200K and $188K annually", content)
 
     def test_case_study_presentations_have_downloadable_pdf_assets(self):
         component = source("components/pages/case-study-decks.tsx")

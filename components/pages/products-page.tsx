@@ -64,18 +64,16 @@ export function ProductsPage() {
           <a className={styles.heroLink} href="#offerings">Explore the services <span aria-hidden="true">↓</span></a>
         </div>
         <div className={styles.heroVisual} aria-hidden="true">
-          <svg viewBox="0 0 620 390" fill="none">
-            <path className={styles.mapLine} d="M310 195C216 195 206 88 111 88M310 195C216 195 206 302 111 302M310 195C404 195 414 88 509 88M310 195C404 195 414 302 509 302" />
-            <circle className={styles.mapOrbit} cx="310" cy="195" r="117" />
-            <circle className={styles.mapOrbit} cx="310" cy="195" r="83" />
-            <circle className={styles.mapCore} cx="310" cy="195" r="47" />
-            <path d="M310 173v44m-22-22h44" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-            <g className={styles.mapNode}><circle cx="111" cy="88" r="34" /><text x="111" y="92">AQUA</text></g>
-            <g className={styles.mapNode}><circle cx="111" cy="302" r="34" /><text x="111" y="306">OASIS</text></g>
-            <g className={styles.mapNode}><circle cx="509" cy="88" r="34" /><text x="509" y="92">ZEPHYR</text></g>
-            <g className={styles.mapNode}><circle cx="509" cy="302" r="34" /><text x="509" y="306">TERRA</text></g>
-            <text className={styles.mapCaption} x="310" y="374" textAnchor="middle">SIX SERVICES / BUILT AROUND YOUR WORK</text>
-          </svg>
+          <div className={styles.serviceMap}>
+            <span className={styles.mapOrbit} />
+            <span className={styles.mapCore}>Teregon<br /><small>BUILT AROUND YOUR WORK</small></span>
+            <span className={`${styles.mapNode} ${styles.nodeAqua}`}>Aqua</span>
+            <span className={`${styles.mapNode} ${styles.nodeOasis}`}>Oasis</span>
+            <span className={`${styles.mapNode} ${styles.nodeZephyr}`}>Zephyr</span>
+            <span className={`${styles.mapNode} ${styles.nodeTerra}`}>Terra</span>
+            <span className={`${styles.mapNode} ${styles.nodeAquifer}`}>Aquifer</span>
+            <span className={`${styles.mapNode} ${styles.nodeEquinox}`}>Equinox</span>
+          </div>
         </div>
       </section>
 

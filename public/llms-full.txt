@@ -43,16 +43,11 @@ Case study: https://teregonlabs.com/eria.html
 
 A deployed public website for a principal-led executive search firm. It explains technology, legal, and finance practices, methodology, results, leadership, and inquiry. Built with Next.js 16, React 19, and TypeScript. W3’s AI-assisted search is its own service description, not an AI system delivered by Teregon.
 
-## Prior Brio team experience
+## Prior team product experience
 
-These product examples were built by team members in prior Brio work; they are not Teregon client engagements:
+These systems were developed by team members before Teregon Labs and are not Teregon client engagements. Experience includes Salesforce case automation with evidence retrieval, structured drafting, deterministic checks, and human review; a maintained support knowledge system with a versioned wiki, retrieval, and chat; and service analytics.
 
-- **BrioBot / Case Triage Agent:** e-commerce Salesforce case triage. A LangGraph flow gathers case context, retrieves product and policy evidence, reads attached images, plans and extracts a structured action. Deterministic Python evidence gates validate writable fields; dry-run and safe-stop paths control optional Salesforce updates; Langfuse provides traces for review.
-- **Briopedia:** internal support knowledge system with a Next.js interface, FastAPI async backend, git-backed wiki corpus, FAISS retrieval, and provider-agnostic local or cloud LLM chat. Retrieved source context grounds answers while the wiki preserves editable history.
-- **BrioScope:** support analytics that brings service events together to surface recurring issues and patterns.
-- **Sales Navigator:** read-only Salesforce pipeline analytics combining SARIMAX and XGBoost forecasts with churn, lifecycle, and SKU analysis over a DuckDB and Parquet warehouse.
-
-The prior Brio work is team experience rather than Teregon client delivery. The team reports company-level ARR context of approximately $240K during BrioBot work and approximately $2M currently for Briopedia's company. These figures describe company scale only; they are not attributed to BrioBot or Briopedia and are not Teregon client results.
+During the prior team's work, a major water filtration manufacturer was at approximately $2M ARR; this is company context, not revenue attributable to a product. The team reported approximately $2 million in annual support savings from a retrieval-grounded assistant selected over a competing AI pilot. Other prior team systems were reported to save approximately $200K and $188K annually. These are team-reported figures, not Teregon client outcomes.
 
 ## Teregon Aqua illustrative concepts
 
@@ -64,7 +59,7 @@ Teregon Aqua concepts include “From ridge to river,” an illustrative watersh
 2. Connect relevant sources, retrieval, models, and software checks; keep uncertainty visible and evidence close.
 3. Ship into the real workflow, review with the people using it, and compare against an agreed baseline.
 
-Measures may include handling time, time to detect, repeat issues, exposure reduced, or revenue protected. Publish an impact result only after the client verifies it. No outcomes are inferred from the Brio ARR context.
+Measures may include handling time, time to detect, repeat issues, exposure reduced, or revenue protected. Publish project impact only with an approved project-specific basis; the reported support savings above are attributed to the prior team assistant, not to a Teregon engagement.
 
 ## Founder
 
@@ -82,14 +77,14 @@ The Teregon Guide is a bounded, model-backed assistant for Teregon Labs, its pub
 - Products and services: https://teregonlabs.com/products.html
 - Approach: https://teregonlabs.com/approach.html
 - About: https://teregonlabs.com/about.html
-- Briopedia case study (prior Brio team work): https://teregonlabs.com/briopedia.html
-- BrioBot case study (prior Brio team work): https://teregonlabs.com/briobot.html
+- Support knowledge case study (prior team work): https://teregonlabs.com/briopedia.html
+- Support automation case study (prior team work): https://teregonlabs.com/briobot.html
 - ERIA Events case study (live client website build): https://teregonlabs.com/eria.html
-- BrioBot presentation: https://teregonlabs.com/brio-bot-deck.html
-- BrioBot downloadable PDF: https://teregonlabs.com/assets/case-studies/teregon-brio-bot-case-study.pdf
-- Briopedia presentation: https://teregonlabs.com/briopedia-deck.html
-- Briopedia downloadable PDF: https://teregonlabs.com/assets/case-studies/teregon-briopedia-case-study.pdf
+- Support automation presentation: https://teregonlabs.com/brio-bot-deck.html
+- Support automation downloadable PDF: https://teregonlabs.com/assets/case-studies/teregon-brio-bot-case-study.pdf
+- Support knowledge presentation: https://teregonlabs.com/briopedia-deck.html
+- Support knowledge downloadable PDF: https://teregonlabs.com/assets/case-studies/teregon-briopedia-case-study.pdf
 - Studio deck and PDF: https://teregonlabs.com/pitch-deck.html
 
-General studio inquiries: hello@teregonlabs.com
-Water-industry inquiries: hello@teregonlabs.com
+General studio inquiries: use the contact link on the website
+Water-industry inquiries: use the contact link on the website

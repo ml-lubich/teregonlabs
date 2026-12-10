@@ -19,5 +19,7 @@ test("GuideWidget renders one labelled dialog and one provider privacy disclosur
   expect(disclosureCount).toBe(1);
   expect(header).not.toContain("OpenRouter");
   expect(html).toContain("Teregon does not store chat history.");
+  expect(html).toContain("What are you working through?");
+  expect(html).not.toContain("Brio systems");
   expect(html).toContain("https://openrouter.ai/privacy");
 });

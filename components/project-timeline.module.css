@@ -27,8 +27,12 @@
 
 :global(.project-timeline-list) {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
-  align-content: center;
+  /* Keep a six-step story in a composed 3 × 2 grid instead of letting the
+     final milestone fall onto a mostly empty second row at wide sizes. */
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-content: start;
+  column-gap: clamp(16px, 2.2vw, 32px);
+  row-gap: 38px;
   margin: 0;
   padding: 0;
   list-style: none;

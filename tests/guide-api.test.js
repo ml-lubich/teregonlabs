@@ -34,7 +34,7 @@ function makeRawRequest(body, headers = {}) {
 const env = {
   OPENROUTER_API_KEY: 'test-only-not-a-real-key',
   GUIDE_RATE_SECRET: 'test-only-rate-signing-secret-long-enough',
-  OPENROUTER_FREE_MODELS: 'nvidia/nemotron-3.5-super-vl:free,google/gemma-4-31b-it:free,thinkingmachines/inkling:free'
+  OPENROUTER_FREE_MODELS: 'google/gemma-4-31b-it:free,nvidia/nemotron-3.5-super-vl:free,meta/muse-ember-1.1:free'
 };
 const freeModels = env.OPENROUTER_FREE_MODELS.split(',');
 const question = { messages: [{ role: 'user', content: 'What does Teregon build?' }] };

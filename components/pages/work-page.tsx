@@ -91,8 +91,8 @@ export function WorkPage() {
           { title: "ERIA · build and launch", detail: "Build a live responsive Next.js and React website with Sanity content operations." },
           { title: "W3 Sourcing · structure the story", detail: "Connect practices, methodology, results, and leadership context for a principal-led search firm." },
           { title: "W3 Sourcing · publish", detail: "Build and launch a responsive client website with a direct inquiry path." },
-          { title: "BrioBot · support operations", detail: "Prior Brio team work: retrieve case evidence, draft updates, validate fields, and retain human review." },
-          { title: "Briopedia · support knowledge", detail: "Prior Brio team work: maintain a versioned wiki, retrieve source passages, and connect them to chat." },
+          { title: "Support automation · prior team experience", detail: "Retrieve case evidence, draft updates, validate fields, and keep human review in the workflow." },
+          { title: "Connected support knowledge · prior team experience", detail: "Maintain a versioned knowledge source, retrieve relevant passages, and connect them to support chat." },
         ]}
       />
 

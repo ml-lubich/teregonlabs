@@ -3,65 +3,92 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ServiceOfferings } from "../service-offerings";
+
+const contactEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "";
+const contactHref = (subject: string) => contactEmail ? `mailto:${contactEmail}?subject=${encodeURIComponent(subject)}` : "/#contact";
 
 const capabilities = [
   {
     number: "01",
-    label: "SUPPORT ASSISTANTS",
-    title: "Find the answer in the source",
-    copy: "Search manuals, policies, and case history. Give the team a sourced answer and a draft to review.",
+    label: "KNOWLEDGE",
+    title: "Make information accessible.",
+    copy: "Bring manuals, policies, and case history into one searchable, source-linked workspace.",
     image: "/assets/mesh/ai-workflow.webp",
     alt: "Three-dimensional mesh with luminous points moving across a flowing information landscape",
   },
   {
     number: "02",
-    label: "WORKFLOW AUTOMATION",
-    title: "Move a case through its checks",
-    copy: "Gather records, read attachments, validate fields, and send uncertain cases to a person.",
-    image: "/assets/illustrations/workflow.svg",
-    alt: "Transparent workflow diagram connecting a customer case to reviewed service actions",
+    label: "AUTOMATION",
+    title: "Make workflows reliable.",
+    copy: "Gather context, run deterministic checks, and route uncertain steps to a person.",
+    image: "/assets/mesh/support-automation.webp",
+    alt: "Original support automation artwork representing a case moving through evidence checks",
   },
   {
     number: "03",
-    label: "CUSTOM SOFTWARE",
-    title: "Build around the way work happens",
-    copy: "Connect the existing systems with internal tools, integrations, and production software.",
-    image: "/assets/illustrations/software.svg",
-    alt: "Transparent software diagram connecting business systems through a shared integration layer",
+    label: "INTELLIGENCE",
+    title: "Make decisions informed.",
+    copy: "Connect data and expertise so teams can act with the right context in view.",
+    image: "/assets/mesh/software-architecture.webp",
+    alt: "Original software architecture artwork representing connected business systems",
   },
+];
+
+const experienceLogos = [
+  { name: "Apple", src: "/logos/apple.svg", width: 40, height: 40, tone: "mono" },
+  { name: "Walmart", src: "/logos/walmart.svg", width: 150, height: 40, tone: "mono" },
+  { name: "Lawrence Berkeley National Laboratory", src: "/logos/berkeley-lab.svg", width: 184, height: 40, tone: "mono" },
+  { name: "Honda Innovations", src: "/logos/honda-innovations.svg", width: 40, height: 40, tone: "mono" },
+  { name: "University of California, Berkeley", src: "/logos/uc-berkeley.svg", width: 132, height: 40, tone: "mono" },
+  { name: "Seaside", src: "/logos/seaside.svg", width: 40, height: 40, tone: "color" },
+  { name: "ERIA Events", src: "/logos/eria-wordmark.png", width: 66, height: 40, tone: "mono" },
+];
+
+const heroHeadlines = [
+  ["Intelligence for", "a complex world."],
+  ["Knowledge into", "better decisions."],
+  ["AI grounded in", "real evidence."],
+  ["Automation for", "human workflows."],
+  ["Software built", "around your team."],
+  ["Complex systems", "made clearer."],
+  ["Support answers", "with sources."],
+  ["Better workflows", "built to last."],
 ];
 
 const caseStudies = [
   {
-    title: "BrioBot",
-    category: "BRIO TEAM / SUPPORT AUTOMATION",
-    summary: "Turn a Salesforce case into a checked draft.",
-    detail: "The agent gathers case details, retrieves product and policy evidence, reads attachments, and proposes structured fields. Deterministic checks and human review bound the write path.",
+    title: "Support automation",
+    category: "PRIOR TEAM / SUPPORT AUTOMATION",
+    summary: "A support assistant built for a major water filtration manufacturer.",
+    detail: "A retrieval-grounded assistant for a major water filtration manufacturer, selected over a competing AI pilot.",
+    proof: { value: "≈ $2M ARR", label: "manufacturer company context during prior team work" },
     image: "/assets/mesh/briobot.webp",
     alt: "Illustrative workflow mesh for support case evidence checks and human review",
-    href: "/briobot.html",
+    href: "/demos/index.html",
     deckHref: "/brio-bot-deck.html",
   },
   {
-    title: "Briopedia",
-    category: "BRIO TEAM / SUPPORT KNOWLEDGE",
+    title: "Support knowledge",
+    category: "PRIOR TEAM / SUPPORT KNOWLEDGE",
     summary: "Keep support knowledge editable, searchable, and sourced.",
     detail: "A git-backed wiki holds maintained guidance; FAISS retrieval brings relevant passages into a support chat with local or cloud model options.",
+    proof: { value: "≈ $200K", label: "prior team reported annual savings" },
     image: "/assets/mesh/briopedia.webp",
-    alt: "Illustrative knowledge mesh representing a maintained support library and source links",
-    href: "/briopedia.html",
+    alt: "Illustrative knowledge book connected to source documents",
+    href: "/demos/index.html",
     deckHref: "/briopedia-deck.html",
   },
   {
-    title: "BrioScope",
-    category: "BRIO TEAM / CUSTOMER OPERATIONS",
+    title: "Support operations",
+    category: "PRIOR TEAM / CUSTOMER OPERATIONS",
     summary: "See recurring support issues across customer conversations.",
-    detail: "BrioScope groups support events into a shared view so teams can follow what customers are reporting over time.",
+    detail: "A shared view groups service events so teams can follow recurring customer issues over time.",
+    proof: { value: "≈ $188K", label: "prior team reported annual savings" },
     image: "/assets/mesh/brioscope.webp",
     alt: "Illustrative mesh grouping customer support events into issue patterns",
-    href: "mailto:hello@teregonlabs.com?subject=Discuss%20BrioScope",
+    href: contactHref("Discuss service intelligence"),
   },
 ];
 
@@ -148,9 +175,48 @@ function WaterDropMotion() {
 }
 
 export function HomePage() {
+  const [headlineIndex, setHeadlineIndex] = useState(0);
+  const [headlinePhase, setHeadlinePhase] = useState("shown");
   const heroRef = useRef<HTMLElement>(null);
   const heroVisualRef = useRef<HTMLDivElement>(null);
   const heroMeshRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (motion.matches) return;
+
+    let timer = 0;
+    let active = true;
+    const schedule = () => {
+      timer = window.setTimeout(() => {
+        setHeadlinePhase("exit");
+        timer = window.setTimeout(() => {
+          if (!active) return;
+          setHeadlineIndex((index) => (index + 1) % heroHeadlines.length);
+          setHeadlinePhase("enter");
+          timer = window.setTimeout(() => {
+            if (!active) return;
+            setHeadlinePhase("shown");
+            schedule();
+          }, 40);
+        }, 280);
+      }, 3400);
+    };
+    const stopForReducedMotion = () => {
+      if (!motion.matches) return;
+      active = false;
+      window.clearTimeout(timer);
+      setHeadlinePhase("shown");
+    };
+
+    motion.addEventListener("change", stopForReducedMotion);
+    schedule();
+    return () => {
+      active = false;
+      window.clearTimeout(timer);
+      motion.removeEventListener("change", stopForReducedMotion);
+    };
+  }, []);
 
   useEffect(() => {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -203,81 +269,75 @@ export function HomePage() {
   return (
     <div className="w-full">
       <section ref={heroRef} className="hero hero-home">
-        <div ref={heroVisualRef} className="hero-visual" role="img" aria-label="Conceptual aerial watershed terrain with an overlaid AI signal mesh">
-          <canvas id="terrain" aria-hidden="true" />
-          <div ref={heroMeshRef} className="hero-ai-mesh" aria-hidden="true">
-            <svg viewBox="0 0 900 620" preserveAspectRatio="xMidYMid slice">
-              <defs>
-                <linearGradient id="meshLine" x1="0" x2="1">
-                  <stop stopColor="#b8d1a0" stopOpacity="0" />
-                  <stop offset=".5" stopColor="#d4e8bc" stopOpacity=".68" />
-                  <stop offset="1" stopColor="#a7c88c" stopOpacity="0" />
-                  <animate attributeName="x1" values="-.4;.4;-.4" dur="14s" repeatCount="indefinite" />
-                  <animate attributeName="x2" values=".6;1.4;.6" dur="14s" repeatCount="indefinite" />
-                </linearGradient>
-                <radialGradient id="nodeGlow">
-                  <stop stopColor="#e1f2c9" stopOpacity=".85" />
-                  <stop offset="1" stopColor="#d6edba" stopOpacity="0" />
-                </radialGradient>
-              </defs>
-              <g fill="none" stroke="url(#meshLine)" strokeWidth="1">
-                <path d="M58 410 154 325 247 362 350 228 451 272 550 154 653 208 765 105 880 145" />
-                <path d="M48 478 154 390 260 427 350 302 464 350 550 228 665 280 765 182 870 220" />
-                <path d="M82 544 180 460 284 495 378 379 484 420 580 313 688 359 790 270 890 308" />
-                <path d="M154 325 154 390 180 460M247 362 260 427 284 495M350 228 350 302 378 379M451 272 464 350 484 420M550 154 550 228 580 313M653 208 665 280 688 359M765 105 765 182 790 270" />
-                <path d="m58 410 96-20m93-28 103-60m114-30 86-44m115-22 100-43" strokeDasharray="2 8" />
-              </g>
-              <g fill="url(#nodeGlow)">
-                <circle cx="350" cy="228" r="34" />
-                <circle cx="550" cy="154" r="44" />
-                <circle cx="765" cy="105" r="30" />
-              </g>
-              <g fill="#d9edc1">
-                <circle cx="350" cy="228" r="2.5" />
-                <circle cx="550" cy="154" r="3" />
-                <circle cx="765" cy="105" r="2.5" />
-              </g>
-            </svg>
+        <div ref={heroVisualRef} className="hero-visual" role="img" aria-label="Conceptual aerial view of a forest watershed">
+          <div ref={heroMeshRef} className="hero-flow-visual" aria-hidden="true">
+            <div className="hero-flow-card hero-flow-source"><span>01 / KNOWLEDGE</span><b>Find the right source</b><small>Product manuals · policies · case history</small></div>
+            <div className="hero-flow-card hero-flow-decision"><span>02 / GUIDANCE</span><b>Build a grounded answer</b><small>Context · evidence · business rules</small></div>
+            <div className="hero-flow-card hero-flow-review"><span>03 / ACTION</span><b>Route work to the right person</b><small>Review · escalation · clear ownership</small></div>
           </div>
           <div className="visual-shade" />
-          
         </div>
 
         <div className="hero-copy">
-          <p className="eyebrow mb-7">APPLIED AI / SOFTWARE STUDIO</p>
-          <h1 className="max-w-[16ch] text-[clamp(2.75rem,6vw,6.5rem)] font-medium leading-[.96] tracking-[-.075em]" aria-label="Software that flows.">
-            <span className="hero-prefix block">Software that</span>
-            <span className="hero-word-static" aria-hidden="true">flows.</span>
+          <p className="eyebrow mb-7">APPLIED INTELLIGENCE / ENGINEERING STUDIO</p>
+          <h1 aria-label="Intelligence for a complex world." className="hero-headline max-w-[18ch] text-[clamp(2.75rem,6vw,6.5rem)] font-medium leading-[.96] tracking-[-.075em]">
+            <span className="hero-headline-phrase" data-phase={headlinePhase} aria-hidden="true">
+              <span>{heroHeadlines[headlineIndex][0]}</span>
+              <span className="hero-headline-accent">{heroHeadlines[headlineIndex][1]}</span>
+            </span>
           </h1>
           <p className="lede mt-7 max-w-[45ch] text-base leading-7 text-[#d2ddd4] sm:text-lg sm:leading-8">
-            We build support assistants, case automation, data tools, integrations, and production software for the work teams already do. Teregon Aqua focuses that work on water filtration and appliance service.
+            We design AI and software systems that turn fragmented knowledge into reliable decisions.
           </p>
           <div className="hero-actions mt-8 flex flex-wrap items-center gap-5">
-            <Link className="inline-flex min-h-14 items-center justify-between gap-8 rounded-md bg-[#e4ebdc] px-5 text-sm font-medium text-[#17271f] transition hover:-translate-y-0.5 hover:bg-white" href="#selected-work">Selected work <span aria-hidden="true">↘</span></Link>
-            <a className="inline-flex min-h-12 items-center gap-3 text-sm text-[#e3e9df] transition hover:text-[#c5d89e]" href="mailto:hello@teregonlabs.com?subject=Talk%20with%20Teregon">Start a conversation <span aria-hidden="true">↗</span></a>
+            <Link className="inline-flex min-h-14 items-center justify-between gap-8 rounded-md bg-[#e4ebdc] px-5 text-sm font-medium text-[#17271f] transition hover:-translate-y-0.5 hover:bg-white" href="#selected-work">Explore our work <span aria-hidden="true">↗</span></Link>
+            <a className="inline-flex min-h-12 items-center gap-3 text-sm text-[#e3e9df] transition hover:text-[#c5d89e]" href={contactHref("Talk with Teregon")}>Start a conversation <span aria-hidden="true">↗</span></a>
           </div>
           <p className="mt-12 font-mono text-[10px] uppercase tracking-[.14em] text-[#aab9aa]">SUPPORT · OPERATIONS · SOFTWARE</p>
         </div>
         <aside className="hero-proof" aria-label="Selected work and practice">
           <Link className="hero-proof-card" href="/work.html">
-            <span className="hero-proof-kicker"><i aria-hidden="true" /> LIVE CLIENT BUILDS</span>
-            <strong>ERIA Events + W3 Sourcing</strong>
-            <span>Websites, content systems, and workflows</span>
+            <span className="hero-proof-kicker"><i aria-hidden="true" /> CLIENT WORK</span>
+            <strong>ERIA + W3 Sourcing</strong>
+            <span>Live websites and connected workflows</span>
             <b aria-hidden="true">↗</b>
           </Link>
-          <Link className="hero-proof-card" href="#brio-title">
-            <span className="hero-proof-kicker"><i aria-hidden="true" /> PRIOR TEAM EXPERIENCE</span>
-            <strong>BrioBot + Briopedia</strong>
-            <span>Support automation and product knowledge</span>
+          <Link className="hero-proof-card" href="#team-systems">
+            <span className="hero-proof-kicker"><i aria-hidden="true" /> PRIOR TEAM SYSTEMS</span>
+            <strong>Support AI + knowledge</strong>
+            <span>Selected over a competing AI pilot</span>
             <b aria-hidden="true">↗</b>
           </Link>
           <Link className="hero-proof-card hero-proof-card-aqua" href="/water.html">
-            <span className="hero-proof-kicker"><i aria-hidden="true" /> FOCUSED PRACTICE</span>
-            <strong>Teregon Aqua</strong>
-            <span>AI for water filtration and appliance service</span>
+            <span className="hero-proof-kicker"><i aria-hidden="true" /> WATER PRACTICE</span>
+            <strong>Water operations</strong>
+            <span>Support · service · watershed systems</span>
             <b aria-hidden="true">↗</b>
           </Link>
         </aside>
+      </section>
+
+      <section className="bg-[var(--forest)] px-5 pb-10 pt-3 text-[#f1f3ea] sm:px-8 lg:px-[8vw]" aria-labelledby="experience-logos-title">
+        <div className="mx-auto grid max-w-[1320px] gap-5 border-t border-white/15 pt-6 md:grid-cols-[.7fr_1.3fr] md:items-center">
+          <div>
+            <p className="font-mono text-[10px] uppercase tracking-[.16em] text-[#c3d5a8]">Prior team experience</p>
+            <h2 id="experience-logos-title" className="mt-2 text-lg font-medium tracking-[-.03em]">Experience across teams and institutions.</h2>
+            <p className="mt-2 max-w-[44ch] text-xs leading-5 text-[#c6d2c5]">These reflect prior team experience and collaborations. Teregon’s live client work is shown separately below.</p>
+          </div>
+          <div className="flex flex-wrap items-center justify-start gap-x-7 gap-y-5 md:justify-end" aria-label="Selected prior team experience and collaborations">
+            {experienceLogos.map((logo) => (
+              <Image
+                key={logo.name}
+                src={logo.src}
+                alt={logo.name}
+                width={logo.width}
+                height={logo.height}
+                unoptimized
+                className={`h-7 w-auto max-w-[120px] object-contain opacity-75 transition-opacity hover:opacity-100 sm:h-8 ${logo.tone === "mono" ? "brightness-0 invert" : ""}`}
+              />
+            ))}
+          </div>
+        </div>
       </section>
 
       <section className="bg-[var(--paper)] px-5 py-12 sm:px-8 md:py-16 lg:px-[8vw]">
@@ -285,7 +345,7 @@ export function HomePage() {
           <div className="mx-auto grid max-w-[1320px] gap-8 md:grid-cols-[.65fr_1.35fr] md:gap-12">
             <p className="font-mono text-[10px] uppercase tracking-[.16em] text-[var(--muted)]">WHAT WE BUILD</p>
             <div>
-              <h2 className="max-w-[16ch] text-4xl font-medium leading-[1.02] tracking-[-.07em] sm:text-5xl md:text-6xl">Put repeat work in software.</h2>
+              <h2 className="max-w-[16ch] text-4xl font-medium leading-[1.02] tracking-[-.07em] sm:text-5xl md:text-6xl">Knowledge into action.</h2>
               <div className="mt-6 flex flex-col justify-between gap-6 md:flex-row md:items-end">
                 <p className="max-w-[68ch] text-[15px] leading-7 text-[var(--muted)]">From product questions to Salesforce cases, we connect the source material, business rules, and systems a team needs to finish the job.</p>
                 <Link className="shrink-0 border-b border-[var(--line)] pb-2 text-sm hover:text-[var(--water-deep)]" href="/approach.html">How we work <span className="ml-3 text-[var(--moss)]">↗</span></Link>
@@ -298,7 +358,7 @@ export function HomePage() {
       <section className="bg-[#e9ede4] px-5 py-12 sm:px-8 md:py-16 lg:px-[8vw]" aria-labelledby="capabilities-title">
         <div className="mx-auto max-w-[1320px]">
           <Reveal className="mb-10 flex flex-col justify-between gap-5 md:flex-row md:items-end">
-            <div><p className="mb-4 font-mono text-[10px] uppercase tracking-[.16em] text-[var(--muted)]">WHAT WE BUILD</p><h2 id="capabilities-title" className="max-w-[18ch] text-4xl font-medium leading-[1.02] tracking-[-.07em] sm:text-5xl">AI inside the workflow.</h2></div>
+            <div><p className="mb-4 font-mono text-[10px] uppercase tracking-[.16em] text-[var(--muted)]">WHAT WE BUILD</p><h2 id="capabilities-title" className="max-w-[18ch] text-4xl font-medium leading-[1.02] tracking-[-.07em] sm:text-5xl">From complexity to clarity.</h2></div>
             <Link className="border-b border-[var(--line)] pb-2 text-sm" href="/work.html">All capabilities <span className="ml-3 text-[var(--moss)]">↗</span></Link>
           </Reveal>
           <div className="grid gap-4 md:grid-cols-3">
@@ -306,7 +366,7 @@ export function HomePage() {
               <Reveal key={capability.number} className="h-full">
                 <Link href={`/work.html#${capability.number === "01" ? "ai" : capability.number === "02" ? "data" : "build"}`} className="group flex h-full flex-col overflow-hidden rounded-xl border border-[var(--line)] bg-[var(--paper)] transition duration-500 hover:-translate-y-1 hover:shadow-[0_18px_48px_#18231d14]">
                   <div className="relative aspect-[1.8] overflow-hidden bg-[linear-gradient(145deg,#122823,#17343a)]">
-                    <Image src={capability.image} alt={capability.alt} fill sizes="(max-width: 767px) 100vw, 33vw" className="object-contain p-4 transition duration-500 group-hover:scale-[1.03] sm:p-6" />
+                    <Image src={capability.image} alt={capability.alt} fill sizes="(max-width: 767px) 100vw, 33vw" className="object-cover transition duration-700 group-hover:scale-[1.035]" />
                     <span className="absolute left-4 top-4 rounded-full border border-white/20 bg-[#10231dbb] px-3 py-2 font-mono text-[9px] tracking-[.12em] text-[#e7eddf]">{capability.number} / {capability.label}</span>
                   </div>
                   <div className="flex flex-1 flex-col p-5 sm:p-6">
@@ -367,11 +427,11 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="bg-[#e8ede4] px-5 py-12 sm:px-8 md:py-16 lg:px-[8vw]" aria-labelledby="brio-title">
+      <section id="team-systems" className="bg-[#e8ede4] px-5 py-12 sm:px-8 md:py-16 lg:px-[8vw]" aria-labelledby="team-systems-title">
         <div className="mx-auto max-w-[1320px]">
           <Reveal className="mb-8 grid gap-5 md:grid-cols-[1fr_.65fr] md:items-end">
-            <div><p className="mb-4 font-mono text-[10px] uppercase tracking-[.16em] text-[var(--muted)]">PRIOR BRIO TEAM PRODUCT EXPERIENCE</p><h2 id="brio-title" className="max-w-[16ch] text-4xl font-medium leading-[1.02] tracking-[-.07em] sm:text-5xl">Support and knowledge systems.</h2></div>
-            <p className="text-sm leading-6 text-[var(--muted)]">These are systems built with the Brio team before Teregon Labs. They show our team’s experience; they are not Teregon client engagements.</p>
+            <div><p className="mb-4 font-mono text-[10px] uppercase tracking-[.16em] text-[var(--muted)]">PRIOR TEAM PRODUCT EXPERIENCE</p><h2 id="team-systems-title" className="max-w-[16ch] text-4xl font-medium leading-[1.02] tracking-[-.07em] sm:text-5xl">Selected engineering experience.</h2></div>
+            <p className="text-sm leading-6 text-[var(--muted)]">Prior team product experience. These systems inform our work today; they were not Teregon client engagements.</p>
           </Reveal>
           <div className="grid gap-4 lg:grid-cols-3">
             {caseStudies.map((study) => (
@@ -385,8 +445,9 @@ export function HomePage() {
                     <h3 className="text-2xl font-medium tracking-[-.05em]">{study.title}</h3>
                     <p className="mt-2 font-medium leading-6 text-[var(--ink)]">{study.summary}</p>
                     <p className="mt-3 text-sm leading-6 text-[var(--muted)]">{study.detail}</p>
+                    {study.proof && <div className="mt-5 flex items-baseline gap-3 border-y border-[var(--line)] py-3"><strong className="text-3xl font-medium tracking-[-.06em]">{study.proof.value}</strong><span className="font-mono text-[9px] uppercase tracking-[.12em] text-[var(--muted)]">{study.proof.label}</span></div>}
                     <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 pt-5">
-                      <Link className="border-b border-[var(--line)] pb-2 text-sm" href={study.href}>{study.title === "BrioScope" ? "Discuss a similar system" : "Read the case study"} <span className="ml-2 text-[var(--moss)]">↗</span></Link>
+                      <Link className="border-b border-[var(--line)] pb-2 text-sm" href={study.href}>{study.title === "Support operations" ? "Discuss a similar system" : study.title.startsWith("Support") ? "Try the interactive demo" : "Read the case study"} <span className="ml-2 text-[var(--moss)]">↗</span></Link>
                       {study.deckHref && <Link className="border-b border-[var(--line)] pb-2 text-sm" href={study.deckHref}>View presentation <span className="ml-2 text-[var(--moss)]">↗</span></Link>}
                     </div>
                   </div>
@@ -413,7 +474,7 @@ export function HomePage() {
         <p className="eyebrow">TEREGON / START WITH THE DECISION</p>
         <div className="closing-row">
           <h2>Bring us<br />the messy part.</h2>
-          <a className="button button-dark" href="mailto:hello@teregonlabs.com?subject=I%20have%20a%20problem%20for%20Teregon">
+          <a className="button button-dark" href={contactHref("I have a problem for Teregon")}>
             Tell us what is stuck <span>↗</span>
           </a>
         </div>
@@ -422,7 +483,7 @@ export function HomePage() {
             <h3>What are you trying to move forward?</h3>
             <p>Share the business workflow, AI opportunity, or software problem you want to move forward. Water-product and watershed work has its own focused practice.</p>
           </div>
-          <form id="teregon-contact" className="contact-form" action="mailto:hello@teregonlabs.com" method="GET">
+          {contactEmail ? <form id="teregon-contact" className="contact-form" action={`mailto:${contactEmail}`} method="GET">
             <div className="contact-fields">
               <label htmlFor="contact-name">Name<input id="contact-name" name="name" autoComplete="name" required /></label>
               <label htmlFor="contact-email">Email<input id="contact-email" name="email" type="email" autoComplete="email" required /></label>
@@ -430,7 +491,7 @@ export function HomePage() {
             </div>
             <p className="contact-help" id="contact-help">This opens an email draft in your mail app. The site does not store your message.</p>
             <button className="button button-light" type="submit">Open email draft <span>↗</span></button>
-          </form>
+          </form> : <p className="contact-help">Project contact is not configured for this build.</p>}
         </div>
         <div className="closing-foot">
           <span>AI + SOFTWARE · BUILT AROUND REAL WORK</span>

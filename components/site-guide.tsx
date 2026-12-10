@@ -8,6 +8,7 @@ type Message = {
   role: "user" | "assistant";
   text: string;
   pending?: boolean;
+  retry?: boolean;
 };
 
 type ContextMessage = { role: "user" | "assistant"; content: string };
@@ -15,7 +16,6 @@ type ContextMessage = { role: "user" | "assistant"; content: string };
 const STARTERS = [
   "What does Teregon Labs build?",
   "What is Teregon Aqua?",
-  "Tell me about BrioBot and Briopedia",
   "How do I start a project?",
 ];
 
@@ -90,13 +90,13 @@ export function GuideWidget() {
       if (!response.ok) {
         let payload: { error?: string } = {};
         try { payload = await response.json(); } catch { /* show the safe fallback */ }
-        updateMessage(answerId, { text: getGuideErrorMessage(payload.error, response.headers.get("Retry-After") || undefined), pending: false });
+        updateMessage(answerId, { text: getGuideErrorMessage(payload.error, response.headers.get("Retry-After") || undefined), pending: false, retry: true });
         setDraft(question);
         setAnnouncement("The answer could not be completed. Your question is still in the input so you can retry.");
         return;
       }
       if (!response.body) {
-        updateMessage(answerId, { text: getGuideErrorMessage("unavailable"), pending: false });
+        updateMessage(answerId, { text: getGuideErrorMessage("unavailable"), pending: false, retry: true });
         setDraft(question);
         return;
       }
@@ -136,6 +136,7 @@ export function GuideWidget() {
           ? "Response stopped. Your question is still in the input; submit it again when you are ready."
           : getGuideErrorMessage((error as Error & { code?: string })?.code),
         pending: false,
+        retry: !aborted,
       });
       setDraft(question);
       setAnnouncement(aborted ? "Response stopped. Your question is still available to retry." : "The answer could not be completed. Your question is still in the input.");
@@ -216,11 +217,12 @@ export function GuideWidget() {
           </header>
 
           <div className="guide-messages" id="guide-messages" role="log" aria-live="polite" aria-relevant="additions text" ref={logRef}>
+            {messages.length === 0 && <div className="guide-welcome"><span className="guide-welcome-mark" aria-hidden="true">◒</span><p className="guide-kicker">TEREGON / SITE GUIDE</p><h3>What are you working through?</h3><p>Ask about our engineering work, water systems, or a project you want to start.</p></div>}
             {messages.map((message) => (
               <div className={`guide-message guide-message-${message.role}`} data-role={message.role} key={message.id}>
                 {message.pending && !message.text ? (
                   <span className="guide-thinking" role="status" aria-label="Teregon Guide is thinking">Thinking…</span>
-                ) : renderAnswer(message.text)}
+                ) : <>{renderAnswer(message.text)}{message.retry && <button className="guide-retry" type="button" disabled={busy} onClick={() => void ask(draft)}>Try again ↗</button>}</>}
               </div>
             ))}
           </div>
@@ -234,7 +236,7 @@ export function GuideWidget() {
                 disabled={busy}
                 onClick={() => runPrompt(question)}
               >
-                {index === 0 ? "What does Labs build?" : index === 1 ? "What is Teregon Aqua?" : index === 2 ? "Brio systems" : "Start a project"}
+                {index === 0 ? "What does Labs build?" : index === 1 ? "What is Teregon Aqua?" : "Start a project"}
               </button>
             ))}
           </div>

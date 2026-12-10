@@ -34,7 +34,7 @@ const team = [
   },
 ];
 
-const experience = ["EchoStar", "Apple", "Walmart", "Lawrence Berkeley Lab", "Honda Innovations", "UC Berkeley", "LUPFR", "Brio Water"];
+const experience = ["EchoStar", "Apple", "Walmart", "Lawrence Berkeley Lab", "Honda Innovations", "UC Berkeley", "Water product support"];
 
 export function AboutPage() {
   return (

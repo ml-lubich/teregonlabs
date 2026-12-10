@@ -10,12 +10,13 @@
     "test:python": "python3 -m unittest discover -s tests -v",
     "test:scroll": "node --test tests/scroll-stack.test.cjs",
     "test:ci": "bun run test && bun run test:python && bun run test:scroll",
-    "ci": "bun run test:ci && bun run typecheck && bun run build"
+    "ci": "bun run test:ci && bun run typecheck && bun run build && python3 scripts/smoke_built_site.py"
   },
   "dependencies": {
-    "next": "^16.4.3",
+    "next": "16.5.1",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "tw-shimmer": "^0.4.14"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.3",

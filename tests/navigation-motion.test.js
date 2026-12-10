@@ -1,0 +1,34 @@
+const { describe, expect, test } = require('bun:test');
+const { readFileSync } = require('node:fs');
+
+const header = readFileSync(require.resolve('../components/site-header.tsx'), 'utf8');
+const template = readFileSync(require.resolve('../app/template.tsx'), 'utf8');
+const styles = readFileSync(require.resolve('../app/globals.css'), 'utf8');
+const layout = readFileSync(require.resolve('../app/layout.tsx'), 'utf8');
+
+describe('site navigation motion', () => {
+  test('shared header marks the current route and closes mobile navigation after selection', () => {
+    expect(header).toContain('usePathname');
+    expect(header).toContain('aria-current');
+    expect(header).toContain('onClick={closeMenus}');
+    expect(header).toContain('ref={productsMenu}');
+    expect(header).toContain('productsMenu.current.open = false');
+    expect(header).toContain('mobileMenu.current.open = false');
+  });
+
+  test('route template uses React view transitions while the header remains a stable layout anchor', () => {
+    expect(template).toContain('ViewTransition');
+    expect(template).toContain('nav-enter');
+    expect(template).toContain('nav-exit');
+    expect(layout).toContain('<SiteHeader />');
+    expect(layout).toContain('<main id="main-content"');
+  });
+
+  test('nav states and page transitions have reduced-motion fallbacks', () => {
+    expect(styles).toMatch(/\.desktop-nav>a::after/);
+    expect(styles).toMatch(/\.desktop-nav\s*\[aria-current=page\]/);
+    expect(styles).toContain('::view-transition-new(.nav-enter)');
+    expect(styles).toContain('::view-transition-old(.nav-exit)');
+    expect(styles).toMatch(/@media\s*\(prefers-reduced-motion:\s*reduce\)[\s\S]*?::view-transition-new\(\.nav-enter\)/);
+  });
+});

@@ -67,7 +67,7 @@ function Slide({
       {title && <h1 id={`${id}-title`} className={styles.slideTitle}>{title}</h1>}
       {children}
       <footer className={styles.slideFooter}>
-        <span>TEREGON LABS · PRIOR BRIO TEAM EXPERIENCE</span>
+        <span>TEREGON LABS · PRIOR TEAM EXPERIENCE</span>
         <span>{product} / {String(index).padStart(2, "0")}</span>
       </footer>
     </section>
@@ -95,12 +95,12 @@ function Note({ children }: { children: React.ReactNode }) {
 
 export function BrioBotDeck() {
   return (
-    <DeckShell product="BrioBot" label="Salesforce support / case triage" tone="aqua" pdf="/assets/case-studies/teregon-brio-bot-case-study.pdf">
-      <Slide product="briobot" index={1} eyebrow="SUPPORT OPERATIONS / CASE TRIAGE" cover dark title={<>BrioBot<span>Case triage with evidence and checks.</span></>}>
+    <DeckShell product="Support automation" label="Salesforce support / case triage" tone="aqua" pdf="/assets/case-studies/teregon-brio-bot-case-study.pdf">
+      <Slide product="briobot" index={1} eyebrow="SUPPORT OPERATIONS / CASE TRIAGE" cover dark title={<>Support automation<span>Case triage with evidence and checks.</span></>}>
         <div className={styles.coverBody}>
           <div>
             <p className={styles.coverCopy}>A Salesforce support workflow built to gather context, find product evidence, and prepare a review-ready case update.</p>
-            <p className={styles.attribution}>Prior Brio team product experience. Not a Teregon client engagement.</p>
+            <p className={styles.attribution}>Prior team product experience. Not a Teregon client engagement.</p>
           </div>
           <figure className={styles.coverVisual}>
             <Image src="/assets/mesh/briobot.webp" width={1448} height={1086} alt="Illustrative three-dimensional flow showing a support request passing through evidence and review gates" priority />
@@ -135,7 +135,7 @@ export function BrioBotDeck() {
           ["Validation", "Python checks formats, allowed values, and records", "CHECK"],
           ["Human review", "A representative reviews before any write", "DECIDE"],
         ]} />
-        <p className={styles.smallCaption}>Workflow summarized from prior Brio team implementation notes.</p>
+        <p className={styles.smallCaption}>Workflow summarized from prior team implementation notes.</p>
       </Slide>
 
       <Slide product="briobot" index={4} eyebrow="CONTROL / BOUNDED AUTOMATION" title={<>The model proposes.<br />Rules protect the record.</>}>
@@ -150,7 +150,7 @@ export function BrioBotDeck() {
             <li><b>Safe stop</b><span>Uncertain or invalid cases stop for human review; dry-run is the default.</span></li>
           </ul>
         </div>
-        <Note>Langfuse traces supported review of the workflow. This deck does not claim a production outcome or measured business impact.</Note>
+        <Note>Langfuse traces supported review of the workflow. Prior team experience; impact from the separate retrieval-grounded knowledge assistant is described in the support knowledge presentation.</Note>
       </Slide>
 
       <Slide product="briobot" index={5} eyebrow="WHAT THE CASE ESTABLISHES" title={<>An engineering result,<br />not a revenue claim.</>}>
@@ -160,7 +160,7 @@ export function BrioBotDeck() {
           <article><span>03</span><h2>Review stays visible</h2><p>Dry-run, safe-stop, and tracing support inspection before action.</p></article>
         </div>
         <div className={styles.evidenceStrip}><b>What we can support</b><span>Workflow design · source retrieval · structured extraction · validation · human review</span></div>
-        <Note>Prior team materials include offline evaluation work. No production accuracy, time-saved, cost, or revenue result is claimed here.</Note>
+        <Note>Prior team materials include offline evaluation work. The prior team reported approximately $2 million in annual support savings; the system was selected over a competing AI pilot.</Note>
       </Slide>
 
       <Slide product="briobot" index={6} eyebrow="TEREGON LABS / APPLIED AI + SOFTWARE" dark title={<>The useful part is<br />the whole workflow.</>}>
@@ -170,7 +170,7 @@ export function BrioBotDeck() {
             <span>Map the current process</span><span>Connect approved evidence</span><span>Keep writes bounded</span><span>Measure against a team baseline</span>
           </div>
         </div>
-        <div className={styles.endLinks}><Link href="/briobot.html">Read the BrioBot case page ↗</Link><Link href="/">Explore Teregon Labs ↗</Link></div>
+        <div className={styles.endLinks}><Link href="/briobot.html">Read the support automation case page ↗</Link><Link href="/">Explore Teregon Labs ↗</Link></div>
       </Slide>
     </DeckShell>
   );
@@ -178,12 +178,12 @@ export function BrioBotDeck() {
 
 export function BriopediaDeck() {
   return (
-    <DeckShell product="Briopedia" label="Internal knowledge / grounded support search" tone="blue" pdf="/assets/case-studies/teregon-briopedia-case-study.pdf">
-      <Slide product="briopedia" index={1} eyebrow="SUPPORT KNOWLEDGE / GROUNDED SEARCH" cover dark title={<>Briopedia<span>A support library with its source attached.</span></>}>
+    <DeckShell product="Support knowledge" label="Internal knowledge / grounded support search" tone="blue" pdf="/assets/case-studies/teregon-briopedia-case-study.pdf">
+      <Slide product="briopedia" index={1} eyebrow="SUPPORT KNOWLEDGE / GROUNDED SEARCH" cover dark title={<>Support knowledge<span>A support library with its source attached.</span></>}>
         <div className={styles.coverBody}>
           <div>
             <p className={styles.coverCopy}>A versioned knowledge library paired with retrieval and conversational search for product support teams.</p>
-            <p className={styles.attribution}>Prior Brio team product experience. Not a Teregon client engagement.</p>
+            <p className={styles.attribution}>Prior team product experience. Not a Teregon client engagement.</p>
           </div>
           <figure className={styles.coverVisual}>
             <Image src="/assets/mesh/briopedia.webp" width={1448} height={1086} alt="Illustrative three-dimensional book opening into connected support knowledge" priority />
@@ -195,13 +195,13 @@ export function BriopediaDeck() {
       <Slide product="briopedia" index={2} eyebrow="THE WORK / SUPPORT KNOWLEDGE" title={<>A useful answer starts<br />with maintained material.</>}>
         <div className={styles.problemLayout}>
           <figure className={styles.productArt}>
-            <Image src="/assets/briopedia/briopedia_infographic_light.webp" width={880} height={770} alt="Briopedia brand illustration showing a support reference book, water appliance, and connected tools" />
-            <figcaption>BRAND ILLUSTRATION · NOT A PRODUCT SCREENSHOT</figcaption>
+            <Image src="/assets/mesh/briopedia.webp" width={1024} height={1024} alt="Illustrative support knowledge artwork" />
+            <figcaption>ILLUSTRATIVE ARTWORK · NOT A PRODUCT SCREENSHOT</figcaption>
           </figure>
           <div className={styles.problemCopy}>
             <p>Support material changes over time. Agents need to find the relevant guidance and know which source supports an answer.</p>
-            <p>Briopedia paired an editable, git-backed wiki with semantic retrieval and an LLM chat layer, so source material could be maintained separately from the answer interface.</p>
-            <Note>No authenticated Briopedia interface is reproduced in this presentation.</Note>
+            <p>The system paired an editable, git-backed wiki with semantic retrieval and an LLM chat layer, so source material could be maintained separately from the answer interface.</p>
+            <Note>No authenticated product interface is reproduced in this presentation.</Note>
           </div>
         </div>
       </Slide>
@@ -219,11 +219,11 @@ export function BriopediaDeck() {
       </Slide>
 
       <Slide product="briopedia" index={4} eyebrow="ILLUSTRATIVE INTERFACE / SOURCE-GROUNDED ANSWER" title={<>A clear path from question<br />back to the source.</>}>
-        <div className={styles.mockInterface} aria-label="Illustrative Briopedia support search interface, not a product screenshot">
-          <div className={styles.mockSidebar}><div className={styles.mockBrand}>Briopedia <span>SUPPORT LIBRARY</span></div><p>KNOWLEDGE</p><b>Water dispenser guide</b><span>Filter replacement</span><span>Temperature issue</span><span>Service policy</span><div className={styles.mockHistory}>VERSION HISTORY<br /><small>Product guide · updated</small></div></div>
+        <div className={styles.mockInterface} aria-label="Illustrative support search interface, not a product screenshot">
+          <div className={styles.mockSidebar}><div className={styles.mockBrand}>Knowledge <span>SUPPORT LIBRARY</span></div><p>KNOWLEDGE</p><b>Water dispenser guide</b><span>Filter replacement</span><span>Temperature issue</span><span>Service policy</span><div className={styles.mockHistory}>VERSION HISTORY<br /><small>Product guide · updated</small></div></div>
           <div className={styles.mockMain}><div className={styles.mockTop}>SUPPORT SEARCH <span>ILLUSTRATIVE UI</span></div><div className={styles.mockQuestion}>How do I prepare this unit for filter replacement?</div><div className={styles.mockAnswer}><b>Answer draft</b><p>Use the approved product guide to identify the unit’s filter procedure. Confirm the model before sharing steps.</p><div className={styles.mockSource}><span>WIKI SOURCE</span><b>Water dispenser guide / Filter replacement</b><small>Retrieved passage · review source before replying</small></div></div><div className={styles.mockInput}>Ask a product question…</div></div>
         </div>
-        <Note>Illustrative interface only. Text is generic and is not product guidance or a live Briopedia capture.</Note>
+        <Note>Illustrative interface only. Text is generic and is not product guidance or a live product capture.</Note>
       </Slide>
 
       <Slide product="briopedia" index={5} eyebrow="TECHNICAL SHAPE / PACKAGED FOR A TEAM" title={<>A replaceable model layer.<br />A retained knowledge base.</>}>
@@ -235,7 +235,7 @@ export function BriopediaDeck() {
           </div>
           <div className={styles.architectureNotes}><p><b>Source</b><span>Git-backed wiki with editable content and reviewable history.</span></p><p><b>Model</b><span>Local or cloud LLM connection, kept replaceable.</span></p><p><b>Deployment</b><span>Interface, API, and model connection packaged with Docker Compose.</span></p></div>
         </div>
-        <Note>Architecture follows the published case-study description. No performance, revenue, or customer-impact figures are asserted.</Note>
+        <Note>Architecture follows the published case-study description. Prior team experience: a retrieval-grounded support assistant for a major water filtration manufacturer was credited with approximately $2 million in annual support savings and selected over a competing AI pilot.</Note>
       </Slide>
 
       <Slide product="briopedia" index={6} eyebrow="TEREGON LABS / APPLIED AI + SOFTWARE" dark title={<>Search should lead<br />back to the source.</>}>
@@ -243,7 +243,7 @@ export function BriopediaDeck() {
           <p className={styles.takeawayLead}>The system’s durable part is the maintained knowledge. Retrieval and language models help people reach it; citations and editable history keep the answer connected to its source.</p>
           <div className={styles.nextSteps}><span>Maintain the knowledge</span><span>Retrieve before drafting</span><span>Show the source</span><span>Keep the model replaceable</span></div>
         </div>
-        <div className={styles.endLinks}><Link href="/briopedia.html">Read the Briopedia case page ↗</Link><Link href="/">Explore Teregon Labs ↗</Link></div>
+        <div className={styles.endLinks}><Link href="/briopedia.html">Read the support knowledge case page ↗</Link><Link href="/">Explore Teregon Labs ↗</Link></div>
       </Slide>
     </DeckShell>
   );

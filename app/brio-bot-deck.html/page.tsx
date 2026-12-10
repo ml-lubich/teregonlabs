@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { BrioBotDeck } from "@/components/pages/case-study-decks";
 
-const title = "BrioBot Case Study Presentation | Teregon Labs";
-const description = "A Teregon Labs case-study presentation on prior Brio team Salesforce support triage work, evidence retrieval, deterministic checks, and review boundaries.";
+const title = "Support Automation Case Study | Teregon Labs";
+const description = "A Teregon Labs case-study presentation on prior team Salesforce support triage work, evidence retrieval, deterministic checks, and review boundaries.";
 
 export const metadata: Metadata = {
   title,

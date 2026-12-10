@@ -42,35 +42,32 @@ export function BriopediaPage() {
       <section className="bp-hero">
         <div className="bp-hero-copy">
           <Link className="bp-back" href="/#team-systems">← Back to team systems</Link>
-          <p className="bp-kicker">PRIOR BRIO TEAM PRODUCT / KNOWLEDGE SYSTEMS</p>
-          <Image className="bp-wordmark" src="/assets/briopedia/briopedia-logo.png" width={658} height={236} alt="Briopedia" priority />
+          <p className="bp-kicker">PRIOR TEAM EXPERIENCE / SUPPORT KNOWLEDGE</p>
+          <p className="bp-wordmark" aria-label="Teregon support knowledge system">teregon <span>knowledge systems</span></p>
           <h1>Support knowledge,<br /><em>connected to its source.</em></h1>
           <p className="bp-lede">A support library that brings maintained product knowledge and conversational search into one place—so answers can point back to the material behind them.</p>
           <a className="bp-primary" href="#system">Follow the system <span aria-hidden="true">↓</span></a>
         </div>
-        <div className="bp-hero-art" aria-label="Briopedia product brand illustration">
+        <div className="bp-hero-art" aria-label="Original artwork representing connected support knowledge">
           <div className="bp-orbit bp-orbit-a" />
           <div className="bp-orbit bp-orbit-b" />
-          <Image src="/assets/briopedia/briopedia_infographic_dark.webp" width={880} height={791} alt="Illustration of a water dispenser, support knowledge book, and connected service symbols" priority />
-          <span className="bp-art-caption">PRODUCT BRAND ART / NOT A SCREENSHOT</span>
+          <Image src="/assets/mesh/briopedia.webp" width={1448} height={1086} alt="Illustrative reference book connected to source documents" priority />
+          <span className="bp-art-caption">ILLUSTRATIVE ARTWORK / NOT A SCREENSHOT</span>
         </div>
-        <span className="bp-hero-index" aria-hidden="true">BRIO / 02</span>
+        <span className="bp-hero-index" aria-hidden="true">TEREGON / 02</span>
       </section>
 
       <section className="bp-intro bp-reveal" aria-labelledby="bp-context-title">
         <div><p className="bp-kicker">THE CONTEXT</p><h2 id="bp-context-title">Good support depends on knowledge people can find—and keep current.</h2></div>
         <div className="bp-intro-body">
-          <p>Support teams work across manuals, troubleshooting notes, and product guidance. Briopedia was built as an internal knowledge system: a versioned wiki for maintaining material, plus retrieval and chat for bringing relevant sources into a question.</p>
-          <p className="bp-attribution">This is prior Brio team product experience. It is not a Teregon client engagement, and no business outcome is attributed here.</p>
+          <p>Support teams work across manuals, troubleshooting notes, and product guidance. This prior team knowledge system paired a versioned wiki with retrieval and chat, bringing relevant sources into each question.</p>
+          <p className="bp-attribution">Prior team product experience; not a Teregon client engagement.</p>
         </div>
       </section>
 
-      <section className="bp-path" aria-label="Briopedia knowledge path">
+      <section className="bp-path" aria-label="Support knowledge path">
         <div className="bp-path-head"><span>THE KNOWLEDGE PATH</span><span>ONE QUESTION / THREE CONNECTED LAYERS</span></div>
-        <svg className="bp-path-line" viewBox="0 0 1200 132" preserveAspectRatio="none" aria-hidden="true">
-          <path className="bp-path-track" d="M0 85 C180 85 140 38 330 38 S500 105 630 78 S820 25 930 58 S1080 92 1200 34" />
-          <path className="bp-path-glow" d="M0 85 C180 85 140 38 330 38 S500 105 630 78 S820 25 930 58 S1080 92 1200 34" />
-        </svg>
+        <div className="bp-path-line" aria-hidden="true"><span /></div>
         <div className="bp-path-stops">
           <a href="#bp-source"><span>01</span><b>Maintain</b><small>Editable source</small></a>
           <a href="#bp-retrieval"><span>02</span><b>Retrieve</b><small>Relevant passages</small></a>
@@ -84,7 +81,7 @@ export function BriopediaPage() {
           <h2 id="bp-system-title">A maintained source.<br /><em>A grounded answer.</em></h2>
           <p>Each layer has a distinct job: keep knowledge editable, find relevant passages, then use those sources to inform a response.</p>
         </div>
-        <div className="bp-flow" aria-label="Briopedia system architecture">
+        <div className="bp-flow" aria-label="Support knowledge system architecture">
           {system.map((item, index) => (
             <Fragment key={item.id}>
               <article className="bp-flow-card bp-reveal" id={item.id}>
@@ -106,7 +103,7 @@ export function BriopediaPage() {
       </section>
 
       <ProjectTimeline
-        eyebrow="PRIOR BRIO TEAM WORK / UNDATED STEPS"
+        eyebrow="PRIOR TEAM EXPERIENCE / UNDATED STEPS"
         title="Keep knowledge maintained, then bring it into the answer."
         steps={[
           { title: "Maintain the source", detail: "Keep support guidance in a git-backed wiki with reviewable history." },
@@ -119,7 +116,7 @@ export function BriopediaPage() {
       <section className="px-5 py-12 sm:px-8 md:py-16 lg:px-[8vw]" aria-labelledby="bp-company-context-title">
         <div className="mx-auto grid max-w-[1320px] gap-4 border-y border-[var(--line)] py-6 md:grid-cols-[.5fr_1fr] md:gap-10 md:py-8">
           <p className="bp-kicker">COMPANY CONTEXT</p>
-          <div><h2 id="bp-company-context-title" className="text-2xl font-medium tracking-[-.05em]">Reported company scale</h2><p className="mt-3 max-w-[68ch] text-sm leading-7 text-[var(--muted)]">At the time this material was prepared, the Brio team reported company-level ARR of approximately $2M. This is company context, not revenue attributable to Briopedia or a return from this system.</p></div>
+          <div><h2 id="bp-company-context-title" className="text-2xl font-medium tracking-[-.05em]">Company context</h2><p className="mt-3 max-w-[68ch] text-sm leading-7 text-[var(--muted)]">The manufacturer was at approximately $2M ARR during the prior team’s work; this is company-level context, not revenue attributable to the knowledge system. Related prior team work reported approximately $2M in annual support savings; the support assistant was selected over a competing AI pilot.</p></div>
         </div>
       </section>
 
@@ -144,7 +141,7 @@ export function BriopediaPage() {
           <figure className="bp-ui-card bp-ui-answer bp-reveal">
             <figcaption><span>ILLUSTRATIVE WORKFLOW / 02</span><b>Answer with context</b></figcaption>
             <div className="bp-ui-window">
-              <div className="bp-ui-topline"><span className="bp-ui-avatar">B</span><span>Briopedia / support chat concept</span><span className="bp-ui-status">ILLUSTRATIVE</span></div>
+              <div className="bp-ui-topline"><span className="bp-ui-avatar">T</span><span>Support knowledge / chat concept</span><span className="bp-ui-status">ILLUSTRATIVE</span></div>
               <div className="bp-chat-question">Where is the current guidance for a filter-change question?</div>
               <div className="bp-chat-answer"><span className="bp-chat-mark">B</span><div><b>Here is the matching support material.</b><p>A response concept grounded in retrieved passages from the maintained knowledge base.</p><span className="bp-source-chip">SOURCE · KNOWLEDGE ARTICLE</span></div></div>
               <div className="bp-chat-compose"><span>Ask about support knowledge…</span><i aria-hidden="true">↑</i></div>
@@ -165,8 +162,8 @@ export function BriopediaPage() {
 
       <section className="bp-build bp-reveal" aria-labelledby="bp-build-title">
         <div className="bp-build-art">
-          <Image src="/assets/briopedia/briopedia_infographic_light.webp" width={880} height={770} loading="lazy" decoding="async" alt="Briopedia illustration of a product guide, water dispenser, and connected support tools" />
-          <span>BRIOPEDIA BRAND ILLUSTRATION</span>
+          <Image src="/assets/mesh/briopedia.webp" width={1448} height={1086} loading="lazy" decoding="async" alt="Illustrative support knowledge book connected to maintained source documents" />
+          <span>ILLUSTRATIVE KNOWLEDGE ARTWORK</span>
         </div>
         <div className="bp-build-copy">
           <p className="bp-kicker">04 / BUILD NOTES</p>

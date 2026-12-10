@@ -15,17 +15,9 @@
 
 These are Teregon website builds, not water or AI product deployments.
 
-## Prior Brio team systems
+## Prior team product experience
 
-These describe prior Brio product experience by team members, not Teregon client engagements:
-
-- **BrioBot** — e-commerce Salesforce case triage with LangGraph, retrieval, image reading, deterministic Python write gates, dry-run/safe-stop paths, and Langfuse tracing.
-- **BrioBot presentation** — [on-page case-study deck](https://teregonlabs.com/brio-bot-deck.html) and [downloadable PDF](https://teregonlabs.com/assets/case-studies/teregon-brio-bot-case-study.pdf).
-- **Briopedia** — Next.js and FastAPI support knowledge system with a git-backed wiki, FAISS retrieval, and local or cloud LLM chat. See the [Briopedia case study](https://teregonlabs.com/briopedia.html), [on-page presentation](https://teregonlabs.com/briopedia-deck.html), or [downloadable PDF](https://teregonlabs.com/assets/case-studies/teregon-briopedia-case-study.pdf).
-- **BrioScope** — support analytics for recurring issues and service signals.
-- **Sales Navigator** — read-only Salesforce forecasting and customer analytics with SARIMAX, XGBoost, DuckDB, and Parquet.
-
-Team-reported company-level ARR context: approximately $240K during BrioBot work and approximately $2M currently for Briopedia's company. These figures are not attributed to either system and are not Teregon client results.
+These are prior team systems, separate from Teregon client engagements. A major water filtration manufacturer was at approximately $2M ARR during the team's work; that is company context, not revenue attributable to a product. The team reported approximately $2 million in annual support savings from a retrieval-grounded assistant selected over a competing AI pilot. Other prior team systems were reported to save approximately $200K and $188K annually. These are team-reported figures, not Teregon client outcomes.
 
 ## Water offerings
 
@@ -37,22 +29,22 @@ Teregon Labs configures these services with each team; they are not standalone o
 
 ## Pages
 
-- [Home](https://teregonlabs.com/): Teregon, Teregon Labs, Teregon Aqua, live client websites, and prior team systems.
+- [Home](https://teregonlabs.com/): Teregon, Teregon Labs, Teregon Aqua, live client websites, and selected prior team experience.
 - [ERIA Events case study](https://teregonlabs.com/eria.html): live client website build.
 - [What we build](https://teregonlabs.com/work.html): Applied AI, connected data systems, software engineering, and Teregon Aqua.
 - [Products and services](https://teregonlabs.com/products.html): Six configurable services, their intended use, inputs, and typical deliverables.
 - [Teregon Aqua](https://teregonlabs.com/water.html): Water filtration and appliance workflows, service systems, and watershed context.
 - [Approach](https://teregonlabs.com/approach.html): How Teregon scopes, builds, and measures useful systems.
 - [About](https://teregonlabs.com/about.html): Parent point of view, practices, principles, and team.
-- [Briopedia case study](https://teregonlabs.com/briopedia.html): Prior Brio team knowledge-system work.
-- [BrioBot case study](https://teregonlabs.com/briobot.html): Prior Brio team Salesforce support triage work.
-- [BrioBot presentation](https://teregonlabs.com/brio-bot-deck.html): on-page case-study deck with a downloadable PDF.
-- [Briopedia presentation](https://teregonlabs.com/briopedia-deck.html): on-page case-study deck with a downloadable PDF.
+- [Support knowledge case study](https://teregonlabs.com/briopedia.html): prior team experience.
+- [Support automation case study](https://teregonlabs.com/briobot.html): prior team experience.
+- [Support automation presentation](https://teregonlabs.com/brio-bot-deck.html): prior team experience.
+- [Support knowledge presentation](https://teregonlabs.com/briopedia-deck.html): prior team experience.
 - [Studio deck](https://teregonlabs.com/pitch-deck.html): On-page presentation and downloadable PDF.
 
 ## Guide and contact
 
 The Teregon Guide is a site-scoped, model-backed assistant for Teregon Labs, published work, Teregon Aqua, and starting a project. It sends visitor questions and recent conversation context to OpenRouter using the fixed free `nvidia/nemotron-3.5-super-vl:free` route. Teregon does not store chat history; OpenRouter may apply its own privacy and retention practices (https://openrouter.ai/privacy). The Guide may not know every detail. Contact forms open an email draft and do not store submissions.
 
-- General studio inquiries: hello@teregonlabs.com
-Water-industry projects: hello@teregonlabs.com
+- General studio inquiries: use the contact link on the website
+Water-industry projects: use the contact link on the website

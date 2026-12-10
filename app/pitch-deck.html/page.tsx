@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { PitchDeckPage } from "@/components/pages/pitch-deck-page";
 
 const title = "Teregon Labs Studio Deck";
-const description = "Applied AI, custom software, configurable service offerings, client website builds, and prior Brio team product experience.";
+const description = "Applied AI, custom software, configurable service offerings, client website builds, and prior team product experience.";
 
 export const metadata: Metadata = {
   title,

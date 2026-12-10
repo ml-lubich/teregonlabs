@@ -17,12 +17,14 @@ describe('active Next.js homepage motion and controls', () => {
 
   test('hero proof links distinguish live client builds, prior team work, and the water practice', () => {
     expect(home).toContain('className="hero-proof"');
-    expect(home).toContain('LIVE CLIENT BUILDS');
+    expect(home).toContain('CLIENT WORK');
     expect(home).toContain('ERIA Events');
     expect(home).toContain('W3 Sourcing');
-    expect(home).toContain('PRIOR TEAM EXPERIENCE');
-    expect(home).toContain('BrioBot + Briopedia');
-    expect(home).toContain('TEREGON AQUA');
+    expect(home).toContain('PRIOR TEAM SYSTEMS');
+    expect(home).toContain('Support AI + knowledge');
+    expect(home).toContain('WATER PRACTICE');
+    expect(home).toContain('ERIA + W3 Sourcing');
+    expect(home).toContain('Water operations');
     expect(styles).toMatch(/body:has\(\.hero-home\) \.hero-proof-card\s*\{[^}]*backdrop-filter:/);
     expect(styles).toMatch(/@media\s*\(max-width:\s*760px\)[\s\S]*?body:has\(\.hero-home\) \.hero-proof\s*\{[^}]*overflow-x:\s*auto/);
   });
@@ -36,13 +38,14 @@ describe('active Next.js homepage motion and controls', () => {
     expect(new Set(images).size).toBe(images.length);
   });
 
-  test('water service-flow scenario owns responsive layout in the active stylesheet', () => {
-    expect(water).toContain('className="outcomes section-pad water-example"');
-    expect(theme).toMatch(/\.outcomes\.water-example\s*\{[^}]*display:\s*grid/);
-    expect(theme).toMatch(/\.water-example \.outcomes-heading\s*\{[^}]*position:\s*sticky/);
-    expect(theme).toMatch(/\.water-example \.outcome-list article\s*\{[^}]*border-bottom:/);
-    expect(theme).toMatch(/\.water-example \.outcome-list article p\s*\{[^}]*font-size:\s*(1[4-9]|[2-9]\d)px/);
-    expect(theme).toMatch(/@media\s*\(max-width:\s*860px\)[\s\S]*?\.outcomes\.water-example\s*\{[^}]*grid-template-columns:\s*1fr/);
+  test('Aqua has a responsive, interactive sourced support workspace', () => {
+    expect(water).toContain('className="aqua-workspace"');
+    expect(water).toContain('setScenario(id)');
+    expect(water).toContain('RETRIEVED KNOWLEDGE');
+    expect(water).toContain('Awaiting technician review');
+    expect(theme).toContain('.aqua-workspace {');
+    expect(theme).toContain('.aqua-retrieval>div {');
+    expect(theme).toMatch(/@media\(max-width:700px\)[\s\S]*?\.aqua-workspace-head/);
   });
 
   test('hero pointer parallax is gated to wide fine-pointer, hover-capable, motion-enabled devices', () => {
@@ -63,17 +66,27 @@ describe('active Next.js homepage motion and controls', () => {
     expect(home).toContain('mesh.style.translate = "0 0"');
   });
 
-  test('hero headline is static and fully accessible', () => {
-    expect(home).toContain('aria-label="Software that flows."');
-    expect(home).toContain('className="hero-word-static" aria-hidden="true">flows.</span>');
-    expect(theme).toContain('.hero-word-static { display: block;');
-    expect(home).not.toContain('hero-word-cycle');
+  test('hero headline rotates through concrete work with an accessible static label', () => {
+    expect(home).toContain('Intelligence for a complex world.');
+    expect(home).toContain('heroHeadlines');
+    expect(home).toContain('setHeadlinePhase');
+    expect(home).toContain('aria-label="Intelligence for a complex world."');
+    expect(home).toContain('prefers-reduced-motion: reduce');
+    expect(home).toContain('APPLIED INTELLIGENCE / ENGINEERING STUDIO');
+    expect(home).toContain('We design AI and software systems that turn fragmented knowledge into reliable decisions.');
+    expect(home).toContain('className="hero-flow-visual"');
+    expect(home).toContain('Find the right source');
+    expect(home).toContain('Build a grounded answer');
+    expect(home).toContain('Route work to the right person');
+    expect(home).not.toContain('<svg');
+    expect(styles).toContain('.hero-headline-phrase[data-phase="exit"]');
   });
 
   test('hero headline can wrap within the viewport on narrow screens', () => {
-    expect(theme).toMatch(/\.hero-copy h1 \.hero-prefix\s*\{[^}]*white-space:\s*normal/);
-    expect(theme).not.toMatch(/\.hero-copy h1 \.hero-prefix\s*\{[^}]*white-space:\s*nowrap/);
-    expect(home).toContain('max-w-[16ch] text-[clamp(2.75rem,6vw,6.5rem)]');
+    expect(home).toContain('hero-headline max-w-[18ch]');
+    expect(styles).toContain('.hero-headline { min-height: 1.92em; }');
+    expect(styles).toContain('.hero-headline { min-height: 2.88em; }');
+    expect(styles).toContain('width: min(310px, 24vw, calc(100% - var(--safe-inline-start) - var(--safe-inline-end)))');
     expect(styles).toMatch(/@media \(min-width: 900px\)\s*\{[^}]*\.hero-copy\s*\{[^}]*width:\s*min\(980px, 92%\)/);
     expect(styles).toMatch(/@media \(min-width: 900px\)\s*\{[^}]*\.hero-copy\s*\{[^}]*padding-right:\s*clamp\(16px, 1vw, 24px\)/);
   });
@@ -89,7 +102,8 @@ describe('active Next.js homepage motion and controls', () => {
     expect(styles).toMatch(/@media \(max-width: 760px\) \{[\s\S]*?\.guide-close \{[^}]*width:\s*44px; height:\s*44px/);
     expect(styles).toMatch(/\.guide-prompts button\s*\{[^}]*min-height:\s*44px/);
     expect(guide).toContain('aria-label="Close Teregon Guide"');
-    expect(home).toMatch(/href="mailto:hello@teregonlabs\.com\?subject=Talk%20with%20Teregon"/);
+    expect(home).toMatch(/contactHref\("Talk with Teregon"\)/);
+    expect(home).toContain("NEXT_PUBLIC_CONTACT_EMAIL");
     expect(home).toContain('min-h-14 items-center justify-between');
     expect(home).toContain('min-h-12 items-center');
   });

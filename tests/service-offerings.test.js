@@ -1,10 +1,13 @@
 const { describe, expect, test } = require('bun:test');
 const React = require('react');
 const { renderToStaticMarkup } = require('react-dom/server');
+const { readFileSync } = require('node:fs');
 const { ServiceOfferings, offerings } = require('../components/service-offerings.tsx');
+const styles = readFileSync(require.resolve('../app/theme-subpages.css'), 'utf8');
+const globalStyles = readFileSync(require.resolve('../app/globals.css'), 'utf8');
 
 describe('Teregon service offerings', () => {
-  test('renders six named, concrete offerings with distinct decorative marks', () => {
+  test('renders six named, concrete offerings with shared particle fields', () => {
     const html = renderToStaticMarkup(React.createElement(ServiceOfferings));
     expect(offerings).toHaveLength(6);
     for (const phrase of [
@@ -13,8 +16,35 @@ describe('Teregon service offerings', () => {
       'drafts replies from approved product and policy material', 'versioned knowledge base',
       'deterministic checks', 'service demand', 'field records',
     ]) expect(html.toLowerCase()).toContain(phrase.toLowerCase());
-    expect((html.match(/<svg /g) || []).length).toBe(6);
-    expect((html.match(/aria-hidden="true"/g) || []).length).toBe(6);
+    expect((html.match(/<svg /g) || []).length).toBe(0);
+    expect((html.match(/class="service-offering-particle orbit-\d"/g) || []).length).toBe(96);
+    expect((html.match(/aria-hidden="true"/g) || []).length).toBe(13);
     expect(new Set(offerings.map((offer) => offer.name)).size).toBe(6);
+  });
+
+  test('each service is a whole-card link to its detail section', () => {
+    const html = renderToStaticMarkup(React.createElement(ServiceOfferings));
+    for (const id of ['aqua', 'oasis', 'aquifer', 'zephyr', 'equinox', 'terra']) {
+      expect(offerings.some((offer) => offer.href === `/products.html#${id}`)).toBe(true);
+      expect(html).toContain(`href="/products.html#${id}"`);
+      expect(html).toContain(`data-service="${id}"`);
+    }
+    expect((html.match(/<a /g) || [])).toHaveLength(6);
+    expect(html).not.toContain('<button');
+  });
+
+  test('service art, scroll reveals, mobile carousel, and shimmer honor motion and touch', () => {
+    const html = renderToStaticMarkup(React.createElement(ServiceOfferings));
+    expect((html.match(/class="[^"]*service-offering-field/g) || [])).toHaveLength(6);
+    expect(html).toContain('service-title-shimmer');
+    expect(globalStyles).toContain('@import "tw-shimmer";');
+    expect(styles).toContain('scroll-snap-type: x mandatory');
+    expect(styles).toContain('animation-timeline: view()');
+    expect(styles).toContain('perspective(1100px)');
+    expect(styles).toContain('service-particle-swirl');
+    expect(styles).toContain('pointer: fine');
+    expect(styles).toContain('prefers-reduced-motion: reduce');
+    expect(styles).toContain('.service-offering-field { position: absolute; z-index: 0; inset: 0; overflow: hidden;');
+    expect(styles).toContain('background-size: 18px 23px, 29px 31px');
   });
 });

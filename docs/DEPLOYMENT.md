@@ -9,7 +9,7 @@ Configure these values in both Vercel Preview and Production:
 - `OPENROUTER_FREE_MODELS` — ordered list of exactly these three approved free model IDs. Keep this routing configuration server-side; do not use a `NEXT_PUBLIC_` name.
 
 ```dotenv
-OPENROUTER_FREE_MODELS=nvidia/nemotron-3.5-super-vl:free,google/gemma-4-31b-it:free,thinkingmachines/inkling:free
+OPENROUTER_FREE_MODELS=google/gemma-4-31b-it:free,nvidia/nemotron-3.5-super-vl:free,meta/muse-ember-1.1:free
 ```
 
 Never commit or paste credential values into repository files, task notes, screenshots, or logs. Keep the existing rate limits and no-paid-fallback rule.

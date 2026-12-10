@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { BriopediaPage } from "@/components/pages/briopedia-page";
 
-const title = "Briopedia | Support Knowledge System";
-const description = "Prior Brio team product experience: a git-backed support wiki, FAISS retrieval, and local or cloud LLM chat. Not a Teregon client engagement.";
+const title = "Connected Support Knowledge | Teregon Labs";
+const description = "Prior team product experience: a git-backed support wiki, FAISS retrieval, and local or cloud LLM chat. Not a Teregon client engagement.";
 
 export const metadata: Metadata = {
   title,
@@ -13,9 +13,9 @@ export const metadata: Metadata = {
     url: "/briopedia.html",
     title,
     description,
-    images: [{ url: "/assets/briopedia/briopedia_infographic_dark.webp", alt: "Briopedia brand illustration, not a product screenshot" }],
+    images: [{ url: "/assets/mesh/briopedia.webp", alt: "Illustrative support knowledge artwork" }],
   },
-  twitter: { card: "summary_large_image", title, description, images: ["/assets/briopedia/briopedia_infographic_dark.webp"] },
+  twitter: { card: "summary_large_image", title, description, images: ["/assets/mesh/briopedia.webp"] },
 };
 
 export default function Page() {

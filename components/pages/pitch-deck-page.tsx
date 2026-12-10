@@ -2,6 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
+const contactEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "";
+
 function Slide({ number, eyebrow, title, dark = false, children }: {
   number: string;
   eyebrow: string;
@@ -35,16 +37,16 @@ export function PitchDeckPage() {
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
           <nav aria-label="Case-study presentations" className="flex flex-wrap gap-x-4 gap-y-2 text-sm text-white/75">
             <Link href="/eria.html">ERIA case study</Link>
-            <Link href="/brio-bot-deck.html">BrioBot presentation</Link>
-            <Link href="/briopedia-deck.html">Briopedia presentation</Link>
+            <Link href="/brio-bot-deck.html">Support automation presentation</Link>
+            <Link href="/briopedia-deck.html">Support knowledge presentation</Link>
           </nav>
           <a className="button button-light" href="/assets/teregon-labs-pitch-deck.pdf" download>Download PDF <span aria-hidden="true">↗</span></a>
         </div>
       </div>
 
-      <Slide number="01" eyebrow="APPLIED AI / CUSTOM SOFTWARE" dark title={<>Software<br />that <em className="font-serif text-[var(--green)]">flows.</em></>}>
+      <Slide number="01" eyebrow="APPLIED AI / CUSTOM SOFTWARE" dark title={<>Intelligence<br /><em className="font-serif text-[var(--green)]">for a complex world.</em></>}>
         <div className="mt-8 grid items-center gap-8 md:grid-cols-[1fr_.9fr]">
-          <p className="max-w-xl text-lg leading-8 text-white/75">Applied AI and custom software for business workflows, with a focused practice for water systems.</p>
+          <p className="max-w-xl text-lg leading-8 text-white/75">We design AI and software systems that turn fragmented knowledge into reliable decisions.</p>
           <Image className="max-h-72 w-full rounded-2xl object-cover opacity-80" src="/assets/mesh/ai-workflow.webp" width={1536} height={1024} alt="Three-dimensional mesh showing information moving through an AI workflow" priority />
         </div>
         <div className="mt-8 flex flex-wrap gap-x-8 gap-y-2 font-mono text-xs uppercase tracking-wider text-white/65"><span>AI ASSISTANTS</span><span>WORKFLOW AUTOMATION</span><span>CUSTOM SOFTWARE</span></div>
@@ -78,22 +80,22 @@ export function PitchDeckPage() {
         </div>
       </Slide>
 
-      <Slide number="05" eyebrow="PRIOR BRIO TEAM EXPERIENCE / BRIOBOT" dark title={<>BrioBot<br /><em className="font-serif text-[var(--green)]">support case triage.</em></>}>
+      <Slide number="05" eyebrow="PRIOR TEAM EXPERIENCE / SUPPORT AUTOMATION" dark title={<>Support automation<br /><em className="font-serif text-[var(--green)]">support case triage.</em></>}>
         <div className="mt-6 grid items-center gap-7 md:grid-cols-[.8fr_1.2fr]">
           <Image className="w-full rounded-2xl border border-white/15 object-cover" src="/assets/mesh/briobot.webp" width={1200} height={900} alt="Three-dimensional workflow path through support evidence checks and human review" />
-          <div><p className="leading-7 text-white/75">A Salesforce e-commerce support workflow gathers case context, retrieves product and policy evidence, reads attached images, and drafts structured actions.</p><ul className="mt-5 space-y-2 text-sm leading-6 text-white/75"><li>LangGraph gathers context, retrieves evidence, and proposes updates.</li><li>Deterministic Python checks validate writable fields.</li><li>Dry-run, safe-stop, and Langfuse traces support human review.</li></ul><p className="mt-5 rounded-xl border border-white/20 bg-white/5 p-4 text-sm leading-6"><b>Company-level context:</b> approximately $240K ARR at the time, as reported by the team. This revenue is not attributed to BrioBot.</p></div>
+          <div><p className="leading-7 text-white/75">A Salesforce e-commerce support workflow gathers case context, retrieves product and policy evidence, reads attached images, and drafts structured actions.</p><ul className="mt-5 space-y-2 text-sm leading-6 text-white/75"><li>LangGraph gathers context, retrieves evidence, and proposes updates.</li><li>Deterministic Python checks validate writable fields.</li><li>Dry-run, safe-stop, and Langfuse traces support human review.</li></ul><p className="mt-5 rounded-xl border border-white/20 bg-white/5 p-4 text-sm leading-6"><b>Prior team experience:</b> support automation used source retrieval, deterministic checks, and human review.</p></div>
         </div>
-        <div className="mt-6 flex flex-wrap gap-x-5 gap-y-3 text-sm"><Link className="underline underline-offset-4" href="/brio-bot-deck.html">Open BrioBot presentation ↗</Link><a className="underline underline-offset-4" href="/assets/case-studies/teregon-brio-bot-case-study.pdf" download>Download BrioBot PDF ↗</a></div>
-        <p className="mt-5 font-mono text-[10px] uppercase tracking-wider text-white/60">PRIOR BRIO TEAM PRODUCT EXPERIENCE · NOT A TEREGON CLIENT ENGAGEMENT</p>
+        <div className="mt-6 flex flex-wrap gap-x-5 gap-y-3 text-sm"><Link className="underline underline-offset-4" href="/brio-bot-deck.html">Open Support automation presentation ↗</Link><a className="underline underline-offset-4" href="/assets/case-studies/teregon-brio-bot-case-study.pdf" download>Download support automation PDF ↗</a></div>
+        <p className="mt-5 font-mono text-[10px] uppercase tracking-wider text-white/60">PRIOR TEAM PRODUCT EXPERIENCE · NOT A TEREGON CLIENT ENGAGEMENT</p>
       </Slide>
 
-      <Slide number="06" eyebrow="PRIOR BRIO TEAM EXPERIENCE / BRIOPEDIA" title={<>Briopedia<br /><em className="font-serif text-[var(--moss)]">support knowledge system.</em></>}>
+      <Slide number="06" eyebrow="PRIOR TEAM EXPERIENCE / SUPPORT KNOWLEDGE" title={<>Support knowledge<br /><em className="font-serif text-[var(--moss)]">support knowledge system.</em></>}>
         <div className="mt-6 grid items-center gap-7 md:grid-cols-[.8fr_1.2fr]">
           <Image className="w-full rounded-2xl border border-[var(--line)] object-cover" src="/assets/mesh/briopedia.webp" width={1200} height={900} alt="Three-dimensional knowledge book and source links for grounded support answers" />
-          <div><p className="leading-7 text-[var(--muted)]">An internal knowledge system paired a git-backed wiki with FAISS retrieval and local or cloud LLM chat. Answers used retrieved source material; the wiki kept editable history.</p><div className="mt-5 grid gap-3 sm:grid-cols-3"><span className="rounded-xl border border-[var(--line)] p-3 text-sm">Git-backed source</span><span className="rounded-xl border border-[var(--line)] p-3 text-sm">FAISS retrieval</span><span className="rounded-xl border border-[var(--line)] p-3 text-sm">Local + cloud LLM</span></div><p className="mt-5 rounded-xl border border-[var(--line)] bg-white/50 p-4 text-sm leading-6 text-[var(--muted)]"><b>Company-level context:</b> approximately $2M ARR now, as reported by the team. This revenue is not attributed to Briopedia.</p></div>
+          <div><p className="leading-7 text-[var(--muted)]">An internal knowledge system paired a git-backed wiki with FAISS retrieval and local or cloud LLM chat. Answers used retrieved source material; the wiki kept editable history.</p><div className="mt-5 grid gap-3 sm:grid-cols-3"><span className="rounded-xl border border-[var(--line)] p-3 text-sm">Git-backed source</span><span className="rounded-xl border border-[var(--line)] p-3 text-sm">FAISS retrieval</span><span className="rounded-xl border border-[var(--line)] p-3 text-sm">Local + cloud LLM</span></div><p className="mt-5 rounded-xl border border-[var(--line)] bg-white/50 p-4 text-sm leading-6 text-[var(--muted)]"><b>Reported result:</b> a retrieval-grounded assistant for a major water filtration manufacturer was credited with approximately $2 million in annual support savings and selected over a competing AI pilot.</p></div>
         </div>
-        <div className="mt-6 flex flex-wrap gap-x-5 gap-y-3 text-sm"><Link className="underline underline-offset-4" href="/briopedia-deck.html">Open Briopedia presentation ↗</Link><a className="underline underline-offset-4" href="/assets/case-studies/teregon-briopedia-case-study.pdf" download>Download Briopedia PDF ↗</a></div>
-        <p className="mt-5 font-mono text-[10px] uppercase tracking-wider text-[var(--muted)]">PRIOR BRIO TEAM PRODUCT EXPERIENCE · NOT A TEREGON CLIENT ENGAGEMENT</p>
+        <div className="mt-6 flex flex-wrap gap-x-5 gap-y-3 text-sm"><Link className="underline underline-offset-4" href="/briopedia-deck.html">Open support knowledge presentation ↗</Link><a className="underline underline-offset-4" href="/assets/case-studies/teregon-briopedia-case-study.pdf" download>Download support knowledge PDF ↗</a></div>
+        <p className="mt-5 font-mono text-[10px] uppercase tracking-wider text-[var(--muted)]">PRIOR TEAM PRODUCT EXPERIENCE · NOT A TEREGON CLIENT ENGAGEMENT</p>
       </Slide>
 
       <Slide number="07" eyebrow="ILLUSTRATIVE WATER + WATERSHED CONCEPTS" title={<>Water and watershed<br /><em className="font-serif text-[var(--moss)]">planning concepts.</em></>}>
@@ -109,7 +111,7 @@ export function PitchDeckPage() {
 
       <Slide number="09" eyebrow="TEREGON LABS / APPLIED AI + SOFTWARE" dark title={<>Start with a<br /><em className="font-serif text-[var(--green)]">real workflow.</em></>}>
         <p className="mt-6 max-w-xl text-lg leading-8 text-white/75">Tell us what your team is trying to automate, connect, or improve.</p>
-        <a className="mt-7 inline-flex rounded-xl bg-[var(--paper)] px-5 py-4 font-medium text-[var(--ink)]" href="mailto:hello@teregonlabs.com?subject=Talk%20with%20Teregon">hello@teregonlabs.com ↗</a>
+        <a className="mt-7 inline-flex rounded-xl bg-[var(--paper)] px-5 py-4 font-medium text-[var(--ink)]" href={contactEmail ? `mailto:${contactEmail}?subject=Talk%20with%20Teregon` : "/#contact"}>{contactEmail || "Start a conversation"} ↗</a>
       </Slide>
     </div>
   );

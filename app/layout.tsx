@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { DM_Mono, Space_Grotesk, Inter } from "next/font/google";
-import { GuideWidget, SiteFooter, SiteHeader } from "@/components/site-shell";
+import { GuideWidget, SiteFooter } from "@/components/site-shell";
+import { SiteHeader } from "@/components/site-header";
 import "./globals.css";
 import "../briopedia.css";
 
