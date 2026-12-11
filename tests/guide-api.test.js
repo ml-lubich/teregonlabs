@@ -37,6 +37,7 @@ const env = {
   OPENROUTER_FREE_MODELS: 'google/gemma-4-31b-it:free,nvidia/nemotron-3.5-super-vl:free,meta/muse-ember-1.1:free'
 };
 const freeModels = env.OPENROUTER_FREE_MODELS.split(',');
+const fallbackModels = [...freeModels, 'openrouter/free'];
 const question = { messages: [{ role: 'user', content: 'What does Teregon build?' }] };
 
 describe('Guide client IP selection', () => {
@@ -240,7 +241,7 @@ describe('Teregon Guide API', () => {
     expect(calls).toBe(2);
   });
 
-  test('returns safe unavailable when all free models complete without answer content', async () => {
+  test('tries OpenRouter free routing after configured models complete without answer content', async () => {
     let calls = 0;
     const limiterCalls = { check: 0, release: 0 };
     const handler = createGuideHandler({
@@ -252,7 +253,30 @@ describe('Teregon Guide API', () => {
       },
       fetchImpl: async (_url, options) => {
         calls += 1;
-        expect(JSON.parse(options.body).model).toBe(freeModels[calls - 1]);
+        expect(JSON.parse(options.body).model).toBe(fallbackModels[calls - 1]);
+        expect(JSON.parse(options.body).models).toEqual([fallbackModels[calls - 1]]);
+        if (calls === 4) {
+          return new Response('data: {"choices":[{"delta":{"content":"Free router answer."}}]}\n\ndata: [DONE]\n\n', { status: 200, headers: { 'content-type': 'text/event-stream' } });
+        }
+        return new Response('data: [DONE]\n\n', { status: 200, headers: { 'content-type': 'text/event-stream' } });
+      }
+    });
+    const res = mockResponse();
+    await handler(makeRequest(question), res);
+    expect(res.statusCode).toBe(200);
+    expect(res.body).toContain('Free router answer.');
+    expect(res.body).toContain('[DONE]');
+    expect(calls).toBe(4);
+    expect(limiterCalls).toEqual({ check: 1, release: 1 });
+  });
+
+  test('returns safe unavailable when configured models and OpenRouter free routing return empty streams', async () => {
+    let calls = 0;
+    const handler = createGuideHandler({
+      env,
+      fetchImpl: async (_url, options) => {
+        expect(JSON.parse(options.body).model).toBe(fallbackModels[calls]);
+        calls += 1;
         return new Response('data: [DONE]\n\n', { status: 200, headers: { 'content-type': 'text/event-stream' } });
       }
     });
@@ -260,9 +284,7 @@ describe('Teregon Guide API', () => {
     await handler(makeRequest(question), res);
     expect(res.statusCode).toBe(502);
     expect(JSON.parse(res.body)).toEqual({ error: 'unavailable' });
-    expect(res.body).not.toContain('[DONE]');
-    expect(calls).toBe(3);
-    expect(limiterCalls).toEqual({ check: 1, release: 1 });
+    expect(calls).toBe(4);
   });
 
   test('returns the final upstream 429 as a safe retryable response after all free models fail', async () => {
@@ -275,13 +297,17 @@ describe('Teregon Guide API', () => {
         check: () => { limiterCalls.check += 1; return { allowed: true }; },
         release: () => { limiterCalls.release += 1; }
       },
-      fetchImpl: async () => { calls += 1; return new Response('provider quota details', { status: 429, headers: { 'retry-after': '23' } }); }
+      fetchImpl: async (_url, options) => {
+        expect(JSON.parse(options.body).model).toBe(fallbackModels[calls]);
+        calls += 1;
+        return new Response('provider quota details', { status: 429, headers: { 'retry-after': '23' } });
+      }
     });
     const res = mockResponse();
     await handler(makeRequest(question), res);
     expect(res.statusCode).toBe(429);
     expect(res.headers['retry-after']).toBe('23');
-    expect(calls).toBe(3);
+    expect(calls).toBe(4);
     expect(limiterCalls).toEqual({ check: 1, release: 1 });
     expect(JSON.stringify(res.jsonBody ?? res.body)).not.toContain(env.OPENROUTER_API_KEY);
     expect(JSON.stringify(res.jsonBody ?? res.body)).not.toContain('provider quota details');

@@ -56,10 +56,10 @@ Use the existing `bun run ci` gate. Add regression tests for service copy, actua
 
 ## Guide model fallback
 
-- Configure exactly three approved OpenRouter free model IDs in the server-only `OPENROUTER_FREE_MODELS` environment variable, in failover order. The IDs must select free routes; do not add a paid fallback or expose this setting to browser code.
-- Retry the next model only when OpenRouter returns HTTP 429 before any stream headers or content reach the visitor. Never retry on the app's own visitor/IP limiter 429, other provider errors, or after a stream has begun.
+- Configure exactly three approved OpenRouter free model IDs in the server-only `OPENROUTER_FREE_MODELS` environment variable, in failover order. After those routes, use OpenRouter's `openrouter/free` router as a fourth free-only fallback. Do not add a paid fallback or expose routing configuration to browser code.
+- Retry the next model when OpenRouter returns HTTP 429 or a completed stream has no answer text. Never retry on the app's own visitor/IP limiter 429, other provider errors, or after answer text has begun streaming.
 - Preserve the existing visitor/IP/burst/concurrency/daily limiter, safe public error shape, and retry-after handling across a fallback chain. One visitor request consumes one app-side reservation.
-- Add regression cases for 429→429→success, all-three-429 exhaustion, no retry for non-429 provider errors, no provider call for app-side 429, and env/model validation. Document preview and production configuration in `docs/DEPLOYMENT.md` without storing secret values.
+- Add regression cases for multi-route 429→success, all-four-route 429 exhaustion, empty-stream fallback, no retry for non-429 provider errors, no provider call for app-side 429, and env/model validation. Document preview and production configuration in `docs/DEPLOYMENT.md` without storing secret values.
 
 ## Aqua experience and Guide interaction
 
