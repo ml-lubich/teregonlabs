@@ -87,7 +87,7 @@ export function GuideWidget() {
     controllerRef.current = controller;
     try {
       const messagesToSend = [...contextRef.current, userMessage].slice(-8);
-      const response = await fetch("/api/guide", {
+      const response = await fetch("/api/ai", {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "text/event-stream" },
         body: JSON.stringify({ messages: messagesToSend }),
