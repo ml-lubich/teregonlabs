@@ -122,6 +122,13 @@ def run():
             else:
                 raise RuntimeError("next start did not become ready within 45 seconds")
 
+            for route in sorted(app_page_routes() | {"/demos"}):
+                legacy = {"/": "/index.html", "/demos": "/demos/index.html"}.get(route, route + ".html")
+                status, final, _ = request(origin + legacy)
+                _, canonical, _ = request(origin + route)
+                if status != 200 or final != canonical or urlsplit(final).path.endswith(".html"):
+                    raise RuntimeError(f"Legacy redirect failed: {legacy} -> {final}, expected {canonical}")
+
             local_urls = set()
             routes = public_routes()
             for route in routes:

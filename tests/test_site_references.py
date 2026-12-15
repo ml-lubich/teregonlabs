@@ -12,7 +12,7 @@ IGNORED_PREFIXES = ("/_next/",)
 
 
 def site_routes(include_api=True):
-    routes = {"/"}
+    routes = {"/", "/demos"}
     app = ROOT / "app"
     for page in app.rglob("page.tsx"):
         relative = page.parent.relative_to(app).as_posix()
@@ -40,6 +40,13 @@ def site_references():
 
 
 class SiteReferencesTest(unittest.TestCase):
+    def test_clean_page_urls(self):
+        for source, reference in site_references():
+            self.assertFalse(reference.endswith(".html"), f"{source}: {reference}")
+        for path in ("public/sitemap.xml", "public/llms.txt", "public/llms-full.txt", "lib/guide/context.js"):
+            self.assertNotIn(".html", (ROOT / path).read_text(), path)
+        self.assertIn('rel="canonical" href="https://teregonlabs.com/demos"', (ROOT / "public/demos/index.html").read_text())
+
     def test_local_route_and_asset_references_resolve(self):
         routes = site_routes()
         missing = []
@@ -57,10 +64,16 @@ class SiteReferencesTest(unittest.TestCase):
 
     def test_app_page_routes_are_present_in_sitemap(self):
         sitemap = (ROOT / "public/sitemap.xml").read_text()
-        missing = sorted(
-            route for route in site_routes(include_api=False)
-            if f"https://teregonlabs.com{route}" not in sitemap
-        )
+        missing = []
+        for route in site_routes(include_api=False):
+            if f"<loc>https://teregonlabs.com{route}</loc>" in sitemap:
+                continue
+            route_file = ROOT / "app" / route.strip("/") / "page.tsx"
+            source = route_file.read_text() if route_file.is_file() else ""
+            if "permanentRedirect(" in source:
+                continue
+            missing.append(route)
+        missing.sort()
         self.assertEqual([], missing, "App routes missing from sitemap: " + ", ".join(missing))
 
 

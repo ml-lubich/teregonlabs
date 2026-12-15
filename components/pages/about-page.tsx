@@ -1,36 +1,42 @@
-import Image from "next/image";
+import Image from "../loading-image";
 import Link from "next/link";
 
 const team = [
   {
-    number: "01 / FOUNDING TEAM",
+    number: "01 / CEO & RESEARCH",
     name: "Misha Lubich",
     href: "https://www.mishalubich.com/",
+    linkedin: "https://www.linkedin.com/in/misha-lubich",
     image: "/assets/team-misha.webp",
-    width: 640,
-    height: 800,
+    width: 1122,
+    height: 1402,
+    framing: "object-[center_28%]",
     alt: "Misha Lubich",
-    bio: "CEO of Teregon Labs. His background includes machine-learning research using USGS stream data, ML pipeline work at Lawrence Berkeley National Laboratory (LBNL), and six research publications in machine learning for hydrology and environmental science.",
+    bio: "Misha leads Teregon Labs. He built machine learning pipelines at Berkeley Lab and has published six papers on hydrology and environmental science.",
   },
   {
-    number: "02 / FOUNDING TEAM",
+    number: "02 / AI SYSTEMS",
     name: "Joseph Heupler",
     href: "https://www.josephheupler.com/",
+    linkedin: "https://www.linkedin.com/in/joseph-heupler",
     image: "/assets/team-joseph.webp",
-    width: 480,
-    height: 584,
+    width: 896,
+    height: 1088,
+    framing: "object-top origin-top",
     alt: "Joseph Heupler",
-    bio: "Builds production agentic systems, retrieval pipelines, and evaluation workflows for business operations.",
+    bio: "Joseph builds AI agents for business operations. He works on how they find relevant sources and how teams evaluate their answers.",
   },
   {
-    number: "03 / FOUNDING TEAM",
+    number: "03 / MACHINE LEARNING",
     name: "Yuvaraj Tankala",
     href: "https://yuvarajt.com/",
+    linkedin: "https://www.linkedin.com/in/yuvaraj-tankala-725822194",
     image: "/assets/team-yuvaraj.webp",
-    width: 640,
-    height: 640,
+    width: 1600,
+    height: 1200,
+    framing: "origin-bottom scale-[1.32]",
     alt: "Yuvaraj Tankala",
-    bio: "AI and machine-learning engineer, published researcher, and builder of venture AI and production systems.",
+    bio: "Yuvaraj is a machine learning engineer and published researcher. He turns AI research into software for startups and production teams.",
   },
 ];
 
@@ -39,63 +45,66 @@ const experience = ["EchoStar", "Apple", "Walmart", "Lawrence Berkeley Lab", "Ho
 export function AboutPage() {
   return (
     <div className="w-full">
-      <section className="page-hero about-hero">
-        <p className="eyebrow">ABOUT TEREGON / THE PARENT STUDIO</p>
-        <h1>AI and software<br /><em>built for real work.</em></h1>
-        <p>Teregon is the parent studio behind Teregon Labs and Teregon Aqua. The team builds custom AI and software for business workflows, with a focused practice for water-product support and watershed systems.</p>
-        <div className="page-hero-image about-image"><span>TEREGON LABS / TEAM AND PRACTICES</span></div>
-      </section>
-
-      <section className="about-statement section-pad">
-        <p className="eyebrow">THE STUDIO</p>
-        <div>
-          <h2>Applied AI and software consulting.</h2>
-          <p>Teregon Labs builds custom assistants, workflow automation, data tools, integrations, and production software. Teregon Aqua is the focused water practice for filtration and appliance service operations, with land and watershed systems where relevant.</p>
-          <p>We ground AI in approved sources, make system limits clear, and keep people in control of important decisions.</p>
-          <Link className="arrow-link" href="/work.html">See what we build <span>↗</span></Link>
+      <section id="team" aria-labelledby="team-title" className="bg-[var(--forest)] bg-[image:var(--canopy)] px-5 py-12 text-[#f5f8ee] md:px-[7vw] md:py-20">
+        <div className="mx-auto max-w-[1200px]">
+          <div className="mb-10 grid items-end gap-6 lg:grid-cols-[1.55fr_1fr]">
+            <div>
+              <p className="font-mono text-[11px] tracking-[.16em] text-[#c6eda5]">ABOUT TEREGON / FOUNDING TEAM</p>
+              <h1 id="team-title" className="mt-5 text-[clamp(2.1rem,9.7vw,3.8rem)] lg:text-[clamp(3.5rem,5vw,5rem)] font-medium leading-[.98] tracking-[-.065em]">Meet the people<br />behind <em className="not-italic text-[#c6eda5]">Teregon.</em></h1>
+            </div>
+            <div className="max-w-[43ch] text-base leading-7 text-[#d5e6de] lg:pb-1 lg:text-lg">
+              <p>We’re a small Bay Area team of engineers and researchers. We build software that helps people find answers, review cases and manage water systems.</p>
+              <Link href="/approach" className="mt-4 inline-flex gap-6 border-b border-[#c6eda5]/60 py-2 text-sm text-[#c6eda5]">How we work <span aria-hidden="true">↗</span></Link>
+            </div>
+          </div>
+          <div className="grid gap-x-6 gap-y-10 sm:grid-cols-3">
+            {team.map(person => (
+              <article key={person.name}>
+                <a href={person.href} target="_blank" rel="noreferrer" className="group block">
+                  <div className="aspect-square overflow-hidden rounded-2xl bg-[#244636]">
+                    <Image src={person.image} alt={person.alt} width={person.width} height={person.height}
+                      loading="eager" unoptimized
+                      className={`h-full w-full object-cover ${person.framing} motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:transform-[scale(1.03)] motion-safe:group-focus-visible:transform-[scale(1.03)]`} />
+                  </div>
+                  <p className="mt-5 font-mono text-[10px] tracking-[.12em] text-[#c6eda5]">{person.number}</p>
+                  <h2 className="mt-2 flex items-center justify-between gap-2 text-[clamp(1.35rem,2.4vw,2.5rem)] font-medium leading-tight tracking-[-.05em]">{person.name} <span className="text-xl text-[#c6eda5]" aria-hidden="true">↗</span></h2>
+                </a>
+                <p className="mt-3 max-w-[42ch] text-sm leading-6 text-[#d5e6de]">{person.bio}</p>
+                <a href={person.linkedin} target="_blank" rel="noreferrer" className="mt-3 inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[.1em] text-[#c6eda5] underline-offset-4 hover:underline">
+                  LinkedIn <span aria-hidden="true">↗</span>
+                </a>
+              </article>
+            ))}
+          </div>
+          <aside className="mt-12 grid gap-5 border-t border-white/20 pt-7 text-sm text-[#d5e6de] lg:grid-cols-[1fr_2fr]" aria-label="Prior team experience">
+            <div>
+              <p className="font-mono text-[11px] tracking-[.12em] text-[#c6eda5]">PRIOR TEAM EXPERIENCE</p>
+              <p className="mt-2 text-xs">These are prior roles and research, not Teregon clients.</p>
+            </div>
+            <ul className="flex flex-wrap items-center gap-x-7 gap-y-3">
+              {experience.map(organization => <li key={organization}>{organization}</li>)}
+            </ul>
+          </aside>
         </div>
       </section>
 
-      <section className="brand-architecture section-pad" id="divisions" aria-labelledby="about-divisions-title">
-        <div className="section-head">
-          <div><p className="eyebrow">HOW THE STUDIO IS ORGANIZED</p><h2 id="about-divisions-title">One studio.<br />Two practices.</h2></div>
-          <p className="cases-intro">Teregon is the parent studio. Teregon Labs builds across industries; Teregon Aqua focuses on water systems.</p>
-        </div>
-        <div className="brand-architecture-grid">
-          <article><span>01 / PARENT STUDIO</span><h3>Teregon</h3><p>The shared studio behind Teregon Labs and Teregon Aqua.</p><Link href="/">Explore Teregon ↗</Link></article>
-          <article><span>02 / AI + SOFTWARE</span><h3>Teregon Labs</h3><p>Custom AI solutions, decision tools, integrations, and production software for business workflows.</p><Link href="/work.html">Explore Teregon Labs ↗</Link></article>
-          <article><span>03 / WATER PRACTICE</span><h3>Teregon Aqua</h3><p>AI support for water-product teams, service operations, and land or watershed systems.</p><Link href="/water.html">Explore Teregon Aqua ↗</Link></article>
-        </div>
-      </section>
-
-      <section className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-8 gap-y-3 border-y border-[var(--line)] px-6 py-6 text-sm text-[var(--muted)] md:px-10" aria-label="Selected team experience and projects">
-        <p className="eyebrow shrink-0">TEAM EXPERIENCE + PROJECTS</p>
-        <ul className="flex flex-wrap items-center gap-x-7 gap-y-2" aria-label="Organizations represented in prior team roles, research, and product work">
-          {experience.map((organization) => <li className="font-medium" key={organization}>{organization}</li>)}
-        </ul>
-        <p className="basis-full text-xs leading-5 text-[var(--muted)]">Prior team roles, research, and product work. This is not a Teregon client or partner list.</p>
-      </section>
-
-      <section className="about-values" aria-label="How we work">
-        <article><span>01</span><h3>Start with the real work</h3><p>Software must fit the workflow and the decision it supports.</p></article>
-        <article><span>02</span><h3>Keep evidence close</h3><p>AI answers should point to their sources and make limits visible.</p></article>
-        <article><span>03</span><h3>Build for the wider context</h3><p>Water, infrastructure, and communities connect across systems.</p></article>
-      </section>
-
-      <section className="team section-pad" id="team" aria-labelledby="team-title">
-        <div className="section-head">
-          <div><p className="eyebrow">THE TEREGON LABS TEAM</p><h2 id="team-title">People who build<br />and ship the work.</h2></div>
-          <p className="cases-intro">Applied AI, software engineering, research, and operations experience across the team.</p>
-        </div>
-        <div className="team-grid">
-          {team.map((person) => (
-            <article key={person.name}>
-              <span className="team-number">{person.number}</span>
-              <Image className="team-photo" src={person.image} alt={person.alt} width={person.width} height={person.height} sizes="(max-width: 700px) 85vw, 28vw" />
-              <h3><a href={person.href} target="_blank" rel="noreferrer">{person.name} <span aria-hidden="true">↗</span></a></h3>
-              <p>{person.bio}</p>
-            </article>
-          ))}
+      <section id="divisions" aria-labelledby="about-divisions-title" className="bg-[#f4f7ee] px-5 py-14 text-[#142e27] md:px-[7vw] md:py-24">
+        <div className="mx-auto grid max-w-[1340px] gap-9 lg:grid-cols-[1fr_1.3fr]">
+          <div>
+            <p className="eyebrow">THE TEREGON STUDIO</p>
+            <h2 id="about-divisions-title" className="mt-4 text-[clamp(2.6rem,4.5vw,5rem)] font-medium leading-none tracking-[-.06em]">One studio.<br />Two practices.</h2>
+          </div>
+          <div>
+            {[
+              {name: "Teregon Labs", href: "/work", copy: "We connect manuals, case history and business software so teams can check sources and review AI drafts before they go out."},
+              {name: "Teregon Aqua", href: "/water", copy: "Our water practice helps service teams troubleshoot filtration equipment and brings watershed data into operational decisions."},
+            ].map(practice => (
+              <Link key={practice.href} href={practice.href} className="scroll-panel group block border-t border-[#142e27]/25 py-6">
+                <h3 className="flex justify-between text-3xl tracking-[-.04em]">{practice.name}<span aria-hidden="true" className="motion-safe:transition-transform motion-safe:group-hover:translate-x-1">↗</span></h3>
+                <p className="mt-3 max-w-[60ch] leading-7 text-[#496057]">{practice.copy}</p>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 

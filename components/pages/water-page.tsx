@@ -1,5 +1,6 @@
 "use client";
 
+import styles from "./water-page.module.css";
 import Link from "next/link";
 import { useState } from "react";
 
@@ -62,14 +63,17 @@ export function WaterPage() {
   const active = scenarios[scenario as keyof typeof scenarios];
   return (
     <div className="w-full">
-      <section className="aqua-hero">
-        <div className="aqua-hero-top"><Link href="/water.html" aria-label="Teregon Aqua home">teregon <b>aqua.</b></Link><span>BY TEREGON LABS</span></div>
-        <div className="aqua-hero-photo"><span>WATER / LAND / OPERATIONS</span></div>
-        <div className="aqua-hero-copy"><p className="eyebrow">APPLIED INTELLIGENCE FOR WATER</p><h1>Better knowledge.<br /><em>Better water systems.</em></h1><p>Intelligent support, connected product knowledge, and operational insight for the water industry.</p></div>
+      <section className={styles.hero} aria-labelledby="water-title">
+        <div className={styles.copy}>
+          <p className={styles.label}>Teregon Aqua</p>
+          <h1 id="water-title">AI for water<br /><em>service teams.</em></h1>
+          <p className={styles.intro}>Find the right manual, check service history, and draft an answer a technician can review before it reaches a customer.</p>
+          <a className={styles.action} href="#support-example">Try a sample case <span aria-hidden="true">↓</span></a>
+        </div>
       </section>
 
       <section className="aqua-capabilities section-pad" aria-labelledby="aqua-cap-title">
-        <p className="eyebrow">CONNECTED CAPABILITIES</p><h2 id="aqua-cap-title">One ecosystem. Three capabilities.</h2>
+        <p className="eyebrow">CONNECTED CAPABILITIES</p><h2 id="aqua-cap-title">How a service case moves forward.</h2>
         <div className="aqua-cap-grid">
           <a href="#water-assistant"><span className="aqua-cap-mark">01 / SUPPORT AUTOMATION</span><div className="aqua-preview aqua-preview-chat"><span>CASE / 001</span><b>Low water flow</b><i>Manual matched</i><i>Draft ready for review</i></div><h3>Oasis</h3><p>Support automation</p></a>
           <a href="#water-knowledge"><span className="aqua-cap-mark">02 / CONNECTED KNOWLEDGE</span><div className="aqua-preview aqua-preview-library"><span>KNOWLEDGE INDEX</span><b>Product manuals <i>128</i></b><b>Service policies <i>42</i></b><b>Case notes <i>1,204</i></b></div><h3>Aquifer</h3><p>Connected knowledge</p></a>
@@ -94,7 +98,7 @@ export function WaterPage() {
         ))}
       </section>
 
-      <section className="aqua-workspace-wrap" aria-labelledby="aqua-demo-title">
+      <section id="support-example" tabIndex={-1} className="aqua-workspace-wrap" aria-labelledby="aqua-demo-title">
         <div className="aqua-workspace-head"><p className="eyebrow">ILLUSTRATIVE SUPPORT WORKSPACE</p><h2 id="aqua-demo-title">From a customer question<br />to a reviewed next step.</h2><p>A concept showing how approved product guidance can support a service decision.</p></div>
         <div className="aqua-workspace">
           <header><div><span className="aqua-live-dot" /> Teregon Aqua <small>ILLUSTRATIVE WORKSPACE</small></div><span>CASE / 001</span></header>
@@ -103,15 +107,6 @@ export function WaterPage() {
           <div className="aqua-retrieval"><p className="eyebrow">RETRIEVED KNOWLEDGE</p><div><span className="aqua-doc-icon">▤</span><p><b>Product installation manual</b><small>{active.source}</small></p><i>✓</i></div><div><span className="aqua-doc-icon">▤</span><p><b>Service policy</b><small>{active.policy}</small></p><i>✓</i></div></div>
           <div className="aqua-proposal"><span>PROPOSED RESPONSE</span><p>{active.draft}</p><footer><b aria-hidden="true">{reviewed ? "✓" : "◉"}</b><span aria-live="polite">{reviewed ? "Reviewed · no case update sent" : "Awaiting technician review"}</span><button onClick={() => setReviewed((value) => !value)}>{reviewed ? "Undo review" : "Mark reviewed ↗"}</button></footer></div>
           <div className="aqua-workspace-note">Sample content for demonstration. Sources, checks, and approval steps are configured for each team.</div>
-        </div>
-      </section>
-
-      <section className="brand-architecture section-pad">
-        <div className="section-head"><div><p className="eyebrow">PART OF TEREGON LABS</p><h2>Water is one practice<br />in a broader studio.</h2></div></div>
-        <div className="brand-architecture-grid">
-          <article><span>PARENT STUDIO</span><h3>Teregon</h3><p>The parent studio behind Teregon Labs and Teregon Aqua.</p><Link href="/about.html">About Teregon ↗</Link></article>
-          <article><span>APPLIED AI + SOFTWARE</span><h3>Teregon Labs</h3><p>Custom AI and software for customer workflows and complex operations.</p><Link href="/work.html">Explore Teregon Labs ↗</Link></article>
-          <article><span>WATER PRACTICE</span><h3>Teregon Aqua</h3><p>AI and software for water-product support, service, and watershed planning.</p><Link href="/water.html">You are here ↗</Link></article>
         </div>
       </section>
 

@@ -1,29 +1,205 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07151b"><title>Teregon Labs — Interactive Concepts</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102620">
+<link rel="canonical" href="https://teregonlabs.com/demos">
+<title>Inside a support case · Teregon Labs</title>
 <style>
-:root{--bg:#07151b;--panel:#0d2027;--panel2:#102a33;--line:#23424a;--ink:#edf5ef;--muted:#9cb4ae;--mint:#b9e5c9;--aqua:#65d6d2;--gold:#ffc46d;--serif:Georgia,'Times New Roman',serif}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 78% 10%,#12343a 0,transparent 38%),var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,sans-serif}button,input{font:inherit;color:inherit}button{cursor:pointer}.top{height:72px;border-bottom:1px solid #213a40;display:flex;align-items:center;padding:0 clamp(18px,5vw,76px);justify-content:space-between;background:#07151bdc;position:sticky;top:0;z-index:4;backdrop-filter:blur(14px)}.brand{font:27px var(--serif);letter-spacing:-1.4px}.brand i{color:var(--aqua);font-style:normal}.top small{color:var(--muted);letter-spacing:.12em;text-transform:uppercase}.wrap{max-width:1440px;margin:auto;padding:34px clamp(18px,4vw,58px) 80px}.eyebrow{color:var(--aqua);text-transform:uppercase;letter-spacing:.2em;font-size:11px;font-weight:650}.intro{display:flex;align-items:end;justify-content:space-between;gap:32px;margin:22px 0 30px}.intro h1{font:clamp(38px,6vw,70px)/.98 var(--serif);font-weight:400;letter-spacing:-.045em;margin:12px 0}.intro h1 em{color:var(--mint);font-style:italic}.intro p{max-width:430px;color:var(--muted);margin:0 0 8px}.tabs{display:flex;gap:8px;border-bottom:1px solid var(--line);margin-bottom:18px}.tab{border:0;background:none;color:var(--muted);padding:12px 16px;border-bottom:2px solid transparent}.tab.active{color:var(--ink);border-color:var(--aqua)}.demo{display:none;animation:rise .4s ease both}.demo.active{display:block}@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}.kb{min-height:640px;border:1px solid #24444d;border-radius:20px;overflow:hidden;display:grid;grid-template-columns:245px minmax(0,1fr);background:#0a1821;box-shadow:0 28px 90px #0005}.side{padding:20px 14px;border-right:1px solid #203943;background:#101f2b}.sidehead{font-size:10px;letter-spacing:.16em;color:#90aaa8;margin:4px 7px 18px}.navitem{display:flex;justify-content:space-between;align-items:center;padding:10px 11px;border-radius:8px;color:#9bb5b3;font-size:12px;letter-spacing:.075em}.navitem.current,.navitem:hover{background:#1a313c;color:#ebf6ed}.sub{padding:5px 10px 6px 26px;color:#789494;font-size:12px}.sub:hover{color:var(--aqua);cursor:pointer}.main{position:relative;padding:20px 26px 26px;min-width:0}.search{height:47px;display:flex;align-items:center;gap:12px;border:1px solid #28444c;border-radius:9px;padding:0 15px;color:#839f9f;background:#0b1922}.search input{border:0;background:none;outline:0;flex:1;min-width:50px}.content{padding:24px 0}.hero{border:1px solid #244852;border-radius:16px;min-height:460px;background:radial-gradient(ellipse at 80% 50%,#1a5360 0,#0d3040 29%,#0b2131 68%);position:relative;overflow:hidden;padding:42px;display:grid;grid-template-columns:1.15fr .85fr;align-items:center}.hero:before,.hero:after{content:'';position:absolute;width:460px;height:460px;border:1px solid #3e899455;border-radius:50%;right:4%;top:4%;box-shadow:0 0 0 36px #22647812,0 0 0 76px #2264780c}.hero:after{width:340px;height:340px;right:9%;top:16%;border-color:#58b8be44}.copy{position:relative;z-index:1}.wordmark{font:clamp(38px,5vw,60px) var(--serif);color:#44c6d4;letter-spacing:-.06em;margin-bottom:22px}.wordmark span{font-size:12px;vertical-align:top}.tag{color:#80d8d5;text-transform:uppercase;letter-spacing:.24em;font-size:12px}.hero h2{font-size:clamp(40px,5vw,68px);letter-spacing:-.05em;line-height:1.02;max-width:650px;margin:15px 0}.hero h2 b{color:#53c7d4;font-weight:500}.hero p{color:#b1c9ce;max-width:500px;font-size:16px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}.pill{border:1px solid #3b6976;background:#163344;border-radius:999px;padding:12px 18px}.pill.primary{background:linear-gradient(110deg,#ffb72e,#ffd479);border:0;color:#17252a;font-weight:650;box-shadow:0 9px 24px #ffb72e33}.art{z-index:1;position:relative;display:grid;place-items:center;min-height:310px}.art img{width:min(100%,410px);height:auto;filter:drop-shadow(0 25px 30px #0007);animation:float 6s ease-in-out infinite}@keyframes float{50%{transform:translateY(-9px)}}.stats{display:flex;gap:48px;margin-top:26px}.stats strong{display:block;font-size:24px;font-weight:500}.stats span{font-size:10px;letter-spacing:.12em;color:#8baeb3}.popular{color:#8ca9ad;font-size:12px;margin-top:20px}.chips{display:inline-flex;gap:7px;flex-wrap:wrap;margin-left:10px}.chip{background:#142634;border:1px solid #233e4d;border-radius:999px;padding:7px 11px;color:#adc0c2;cursor:pointer}.chip:hover{border-color:var(--aqua)}.bot{position:absolute;right:22px;bottom:22px;border:1px solid #317f8d;background:#0b2832;border-radius:50%;width:50px;height:50px;font-size:22px;box-shadow:0 5px 20px #0006}.chat{display:none;position:fixed;z-index:8;right:25px;bottom:24px;width:min(410px,calc(100vw - 30px));height:min(670px,calc(100vh - 100px));background:#0b1723;border:1px solid #29495a;border-radius:20px;box-shadow:0 24px 80px #000a;overflow:hidden;grid-template-rows:60px 1fr auto}.chat.open{display:grid;animation:rise .3s ease}.chathead{display:flex;align-items:center;padding:0 17px;border-bottom:1px solid #233e4b;gap:10px}.avatar{width:32px;height:32px;border-radius:50%;background:#54b8c8;display:grid;place-items:center}.chathead button{margin-left:auto;background:none;border:0;color:#9db6c2;font-size:22px}.messages{padding:16px;overflow:auto}.msg{max-width:91%;margin:0 0 14px;padding:12px 14px;border-radius:13px;background:#14283a;color:#d9e6eb}.msg.user{margin-left:auto;background:#12444a}.sources{display:flex;flex-direction:column;gap:7px;margin-top:12px}.source{border:1px solid #274658;background:#172b3c;border-radius:999px;text-align:left;padding:8px 11px;font-size:12px;color:#adc0cf}.source:hover{border-color:#55cad1}.composer{padding:12px;border-top:1px solid #243d4c;display:flex;gap:8px}.composer input{flex:1;border:1px solid #294859;background:#0a1520;border-radius:999px;padding:12px;outline:none}.composer button{border:0;border-radius:50%;width:43px;background:#1e5263}.chat-note{font-size:10px;color:#7794a3;text-align:center;padding:0 10px 10px}.manuals{margin-top:28px;border:1px solid #233b47;border-radius:14px;padding:20px}.manuals h3{font:22px var(--serif);margin:0 0 7px}.manuals p{color:var(--muted);font-size:13px;margin:0}.toast{position:fixed;left:50%;bottom:25px;transform:translateX(-50%);z-index:10;background:#d0f1df;color:#12302b;padding:10px 18px;border-radius:999px;opacity:0;transition:.2s;pointer-events:none}.toast.show{opacity:1}.smallnote{color:#718c8b;font-size:11px;margin:15px 2px}.foot{margin-top:44px;border-top:1px solid #1b343a;padding-top:18px;color:#66817f;font-size:11px;display:flex;justify-content:space-between}
-@media(max-width:850px){.kb{grid-template-columns:180px 1fr}.side{padding:14px 8px}.main{padding:15px}.hero{padding:30px 25px;grid-template-columns:1fr}.art{position:absolute;right:-18px;bottom:35px;opacity:.35;width:45%}.copy{max-width:75%}.hero h2{font-size:48px}.intro{align-items:start;flex-direction:column;gap:5px}}@media(max-width:620px){.top{height:60px}.top small{font-size:9px}.wrap{padding-top:25px}.intro h1{font-size:44px}.tabs{overflow:auto}.tab{white-space:nowrap;padding:10px}.kb{display:block;min-height:600px}.side{display:none}.main{padding:12px}.hero{min-height:500px;padding:24px 20px}.copy{max-width:100%}.hero h2{font-size:43px}.hero p{max-width:82%;font-size:14px}.art{width:48%;right:-22px;bottom:14px;opacity:.55}.stats{gap:25px}.popular{max-width:95%}.chips{margin:8px 0 0}.chat{right:10px;bottom:10px;height:calc(100dvh - 80px)}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
-</style></head>
+*{box-sizing:border-box}
+:root{--forest:#102620;--lime:#c3ee93;--aqua:#95e7da;--rule:#cfded4}
+body{margin:0;background:#f6f9f2;color:var(--forest);font:16px/1.55 Inter,system-ui,sans-serif}
+button,input,textarea{font:inherit;color:inherit}
+button,a{cursor:pointer;touch-action:manipulation}
+button{background:transparent;border:1px solid var(--rule);border-radius:12px;padding:12px 16px;font-weight:550}
+button:hover{border-color:#47826d}
+a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid #3eaeaa;outline-offset:3px}
+header{background:var(--forest);color:white}
+.wrap{width:min(1160px,90%);margin:auto}
+.top,.actions,.row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.top{min-height:74px;border-bottom:1px solid #ffffff33;font-size:14px}
+.top a{text-decoration:none}
+.brand{letter-spacing:-.055em;font-size:23px;font-weight:600}
+.brand span,em{color:var(--lime);font-style:normal}
+.intro{display:grid;grid-template-columns:1.3fr 1fr;align-items:center;gap:26px;padding:42px 0 64px}
+.intro img{width:100%;height:clamp(210px,23vw,316px);object-fit:cover;border-radius:65px 12px 12px}
+small,label,.kicker{display:block;font:600 11px/1.6 ui-monospace,monospace;letter-spacing:.11em;text-transform:uppercase}
+.kicker{color:var(--aqua)}
+h1,h2,h3,p{margin:0}
+h1,h2{font-weight:500;letter-spacing:-.055em;line-height:1.05;text-wrap:balance}
+h1{font-size:clamp(40px,5.2vw,74px);margin:16px 0}
+.intro p{max-width:53ch;color:#dae9e1}
+.workspace{position:relative;margin-top:-26px;background:white;border-radius:22px;overflow:hidden;box-shadow:0 14px 54px #17393111;border:1px solid var(--rule)}
+nav{display:grid;grid-template-columns:repeat(3,1fr);background:#edf4ef}
+nav button{border:0;border-radius:0;border-bottom:3px solid transparent;color:#36594f}
+nav button[aria-pressed=true]{border-color:#1e816b;background:#daf4e7;color:#12382e}
+nav button:focus-visible{outline-offset:-5px}
+section{padding:clamp(19px,3.3vw,46px)}
+section:not([hidden]){animation:reveal .35s ease-out}
+@keyframes reveal{from{opacity:.6;transform:translateY(7px)}}
+h2{font-size:clamp(28px,3vw,44px);margin:6px 0 18px}
+h3{font-size:20px;letter-spacing:-.03em;line-height:1.3;margin:10px 0}
+.grid{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(16px,3vw,38px)}
+input,textarea{border:1px solid #b3cabe;padding:14px;width:100%;border-radius:11px;margin:8px 0;resize:vertical;background:#fbfdf9}
+#list{display:grid;gap:6px}
+#list button{text-align:left;font-size:15px}
+#list button[aria-pressed=true]{background:#e9f9d9;border-color:#9bc578}
+.evidence{background:radial-gradient(ellipse at 100% 0,#20685c,transparent 80%),var(--forest);padding:clamp(20px,3vw,36px);border-radius:16px;color:white}
+.evidence p{color:#e2f3eb;margin:16px 0}
+.actions{margin-top:24px}
+.primary{background:var(--lime);border-color:transparent;color:var(--forest)}
+.primary:hover{background:#d4f7ac}
+.note{color:#50695f;font-size:14px}
+#draftText{min-height:170px}
+#reply{white-space:pre-wrap;overflow-wrap:anywhere}
+#status{font-weight:600;color:#176451}
+.outcomes{padding-inline:0;margin:20px auto 50px}
+.outcomes article{border-top:1px solid #91aa9a;padding-top:24px}
+strong{display:block;font-size:clamp(38px,5vw,64px);letter-spacing:-.065em;font-weight:500;line-height:1.1}
+.outcomes p{margin:10px 0 20px}
+.outcomes a{font-size:14px;font-weight:600}
+@media(max-width:740px){
+.intro,.grid{grid-template-columns:1fr}
+.intro{padding:28px 0 46px;gap:20px}
+.intro img{height:142px;border-radius:28px 8px 8px}
+nav button{font-size:13px;padding:14px 4px}
+.top{min-height:60px}
+.outcomes .grid{gap:32px}
+}
+@media(prefers-reduced-motion:reduce){section:not([hidden]){animation:none}}
+</style>
+</head>
 <body>
-<header class="top"><div class="brand">Teregon <i>Labs</i></div><small>Interactive concepts · 01 / 03</small></header>
-<main class="wrap"><div class="eyebrow">Product concepts / support systems</div><div class="intro"><div><h1>Useful systems,<br><em>made tangible.</em></h1></div><p>Explore three small, clickable interface studies for product support and service operations. These are illustrative demos, built with original artwork.</p></div>
-<nav class="tabs" aria-label="Choose demo"><button class="tab active" data-tab="pedia">Knowledge library</button><button class="tab" data-tab="chat">Support chat</button><button class="tab" data-tab="answer">Answer view</button></nav>
-<section class="demo active" id="pedia"><div class="kb"><aside class="side"><div class="sidehead">SUPPORT KNOWLEDGE BASE</div><div class="navitem">◇ &nbsp;PRODUCTS <span>›</span></div><div class="navitem current">△ &nbsp;TROUBLESHOOTING <span>⌄</span></div><div class="sub">◉ &nbsp;LEAKS　›</div><div class="sub">▱ &nbsp;POWER & STARTUP　›</div><div class="sub">↪ &nbsp;DISPENSING　›</div><div class="sub">♧ &nbsp;TEMPERATURE　›</div><div class="sub">▱ &nbsp;FILTERS & WATER QUALITY</div><div class="sub">✧ &nbsp;CARBONATION　›</div><div class="sub">▱ &nbsp;SETUP & CONTROLS　›</div><div class="navitem" style="margin-top:14px">▣ &nbsp;MANUALS <span>⌄</span></div><div class="sub">CLBL320 Manual</div><div class="sub">CLBL420V2 Manual</div><div class="sub">CLBL720SC Manual</div><div class="sub">CLBL130 Manual</div></aside>
-<div class="main"><label class="search"><span>⌕</span><input id="search" placeholder="Search manuals, error codes, parts, troubleshooting…"><kbd>⌘K</kbd></label><div class="content"><div class="hero"><div class="copy"><div class="wordmark">Support library</div><div class="tag">Product support / knowledge systems</div><h2>Every answer,<br><b>straight from the source.</b></h2><p>Find clear, practical guidance for installation, troubleshooting, and maintenance of water dispensers.</p><div class="actions"><button class="pill primary" id="explore">⌕ &nbsp;Explore articles</button><button class="pill" data-open-chat>💧 &nbsp;Ask support</button></div><div class="stats"><div><strong>3,183</strong><span>ARTICLES</span></div><div><strong>9</strong><span>CATEGORIES</span></div><div><strong>24/7</strong><span>SELF-SERVICE</span></div></div></div>
-<div class="art" aria-label="Original product support artwork"><img src="/assets/mesh/briopedia.webp" alt="Illustration of a knowledge book connected to source documents" loading="eager"></div></div><div class="popular">Popular searches <span class="chips"><button class="chip" data-search="740 error codes">740 error codes</button><button class="chip" data-search="Adjust probe">Adjust probe</button><button class="chip" data-search="CLBL320 manual">CLBL320 manual</button><button class="chip" data-search="Water leaking">Water leaking</button><button class="chip" data-search="Filter reset">Filter reset</button></span></div><div class="manuals" id="article-list"><h3>Browse the knowledge base</h3><p>Choose a category or search a symptom to find a relevant guide. Try “water leaking” or “filter reset”.</p></div></div></div></div><div class="smallnote">Illustrative concept. The interface is illustrative; artwork is from a prior team project.</div></section>
-<section class="demo" id="chat"><div class="kb" style="display:block;min-height:520px"><div class="main"><div class="eyebrow">SUPPORT CHAT CONCEPT</div><div class="manuals" style="margin-top:18px"><h3>Ask a practical question.</h3><p>Try “My sparkling water is flat” or “How do I reset the filter light?” The chat below shows a sample grounded answer with linked sources.</p></div><div class="actions"><button class="pill" data-prompt="My sparkling water is flat">Flat sparkling water</button><button class="pill" data-prompt="How do I reset the filter light?">Reset filter light</button></div><div style="height:270px"></div><button class="pill primary" data-open-chat>Open support chat</button></div></div><div class="smallnote">Conceptual support conversation; not connected to a live knowledge system.</div></section>
-<section class="demo" id="answer"><div class="kb" style="display:block;min-height:520px"><div class="main"><div class="eyebrow">ANSWER + SOURCES CONCEPT</div><article class="manuals" style="max-width:850px;margin:28px auto"><h3>Why won’t my sparkling water stay bubbly?</h3><p style="margin:20px 0;color:#d5e2e8;font-size:16px">A few common causes can make sparkling water taste flat: the water may not be fully chilled, the CO₂ cylinder may need to be reseated, or the injector may need cleaning.</p><h3 style="font-size:18px;margin-top:24px">Try these checks in order</h3><ol style="color:#c4d5db;line-height:2"><li>Confirm the water is cold before carbonation.</li><li>Switch the unit off, then reseat the cylinder securely.</li><li>Check the injector for scale or debris and clean it if needed.</li><li>If the issue continues, review the model-specific carbonation guide.</li></ol><div class="eyebrow" style="margin-top:24px">SOURCES</div><div class="sources"><button class="source" data-toast="Opening source: Carbonation issues guide">01 &nbsp; Carbonation Issues — Sparkling water is not bubbly</button><button class="source" data-toast="Opening source: Quick symptom finder">02 &nbsp; Troubleshooting — Quick Symptom Finder</button></div></article><div class="smallnote">Sample answer for interface exploration. Always follow the manual for your exact model.</div></div></div></section>
-<div class="foot"><span>TEREGON LABS · INTERACTIVE STUDIES</span><span>Original concepts · v0.1</span></div></main>
-<div class="chat" id="chatbox" role="dialog" aria-label="Support chat"><div class="chathead"><div class="avatar">⌕</div><strong>Support assistant <span style="font-weight:400;color:#829daa">· Demo</span></strong><button id="closeChat" aria-label="Close chat">×</button></div><div class="messages" id="messages"><div class="msg">Hi, I’m your support assistant. Tell me what your dispenser is doing and I’ll point you to a few documented checks.</div><div class="msg">You can ask about flat sparkling water, filter resets, leaks, or error codes.</div></div><div><form class="composer" id="chatForm"><input id="chatInput" placeholder="Describe the issue…" autocomplete="off"><button aria-label="Send message">➜</button></form><div class="chat-note">Demo answers are examples and aren’t connected to live support.</div></div></div><div class="toast" id="toast"></div>
+<header><div class="wrap">
+<div class="top"><a href="/" class="brand">Teregon <span>Labs</span></a><a href="/work">View our work ↗</a></div>
+<div class="intro">
+<div><small class="kicker">Interactive demo / Support operations</small>
+<h1>One question.<br><em>Which manual?</em></h1>
+<p>A customer needs help with a water dispenser. The answer depends on the model, but the support team has to search several guides. Find the relevant passage, edit a reply, and decide whether it’s ready.</p></div>
+<img alt="Illustration of an open book connected to a network of source documents" src="/assets/mesh/support-knowledge.webp">
+</div></div></header>
+<main class="wrap">
+<div class="workspace">
+<nav aria-label="Case workflow">
+<button data-tab="pedia" aria-pressed="true">01 · Find a guide</button>
+<button data-tab="chat" aria-pressed="false">02 · Draft reply</button>
+<button data-tab="answer" aria-pressed="false">03 · Review</button>
+</nav>
+<section id="pedia">
+<small>Illustrative cases · Local demo</small>
+<h2 tabindex="-1">What did the customer ask?</h2>
+<div class="grid"><div>
+<label for="search">Search sample cases</label>
+<input id="search" type="search" placeholder="Try filter, leak, bubbles or startup">
+<div id="list"></div>
+</div>
+<div class="evidence" aria-live="polite">
+<small class="kicker">Matching source</small><h3 id="guide"></h3><p id="excerpt"></p>
+<button class="primary" data-next="chat">Draft from this guide →</button>
+</div></div>
+</section>
+<section id="chat" hidden>
+<small>Support chat · Editable example</small>
+<h2 tabindex="-1">Write a reply using the source.</h2>
+<div class="grid"><div class="evidence"><small class="kicker">Customer</small><h3 class="question"></h3><p class="source"></p></div>
+<div><label for="draftText">Suggested reply</label><textarea id="draftText" maxlength="1500"></textarea>
+<div class="actions"><button id="restore">Restore draft</button><button class="primary" data-next="answer">Review reply →</button></div></div></div>
+</section>
+<section id="answer" hidden>
+<small>Human review · Nothing is sent</small>
+<h2 tabindex="-1">Does the reply match the guide?</h2>
+<div class="grid">
+<div><small>Customer</small><h3 class="question"></h3><p id="reply"></p></div>
+<div class="evidence"><small class="kicker">Source passage</small><p class="source"></p></div>
+</div>
+<div class="actions"><button data-next="chat">Edit reply</button><button id="escalate">Flag for specialist</button><button class="primary" id="approve">Approve sample reply</button></div>
+<div class="actions"><p id="status" role="status"></p><button id="reset">Try another case ↺</button></div>
+</section>
+</div>
+<section class="outcomes">
+<small>Prior team experience</small>
+<h2>What the teams reported</h2>
+<p class="note">These estimates come from previous projects. They are separate from this illustrative demo and from Teregon Labs client work.</p>
+<div class="grid">
+<article><strong>≈ $200K</strong><h3>Support knowledge</h3><p>The prior team reported annual savings from making maintained guidance searchable in support chat.</p><a href="/support-knowledge">Explore the knowledge project ↗</a></article>
+<article><strong>≈ $2M</strong><h3>Support automation</h3><p>The prior team reported annual support savings from an assistant that helped staff prepare and review case updates.</p><a href="/support-automation">Explore the automation project ↗</a></article>
+</div>
+</section>
+</main>
 <script>
-const tabs=[...document.querySelectorAll('.tab')];tabs.forEach(t=>t.addEventListener('click',()=>{tabs.forEach(x=>x.classList.toggle('active',x===t));document.querySelectorAll('.demo').forEach(d=>d.classList.toggle('active',d.id===t.dataset.tab));}));
-const chat=document.getElementById('chatbox'), input=document.getElementById('chatInput'), msgs=document.getElementById('messages');function openChat(prompt){chat.classList.add('open');if(prompt){input.value=prompt;send(prompt)}else setTimeout(()=>input.focus(),100)}document.querySelectorAll('[data-open-chat]').forEach(b=>b.addEventListener('click',()=>openChat()));document.getElementById('closeChat').onclick=()=>chat.classList.remove('open');
-function answer(q){let s=q.toLowerCase();if(s.includes('flat')||s.includes('bubb'))return 'For flat sparkling water, first make sure the water is fully chilled. Then reseat the CO₂ cylinder securely and check the carbonation injector for scale. If it continues, use the model-specific carbonation guide.';if(s.includes('filter'))return 'To reset the filter reminder, check the controls for your exact model. Many units require holding the filter or reset control for several seconds after installing a new filter. The manual has the model-specific sequence.';if(s.includes('leak'))return 'For a leak, note where the water appears first. Check that the bottle or reservoir is seated, then inspect accessible connections for moisture. Unplug the unit if water is near electrical parts and consult the leak troubleshooting guide.';return 'Let’s narrow it down. Note the model number and any lights or error codes, then check the troubleshooting guide for that symptom. I can help with leaks, filter resets, carbonation, and startup issues.'}
-function send(q){if(!q.trim())return;const u=document.createElement('div');u.className='msg user';u.textContent=q;msgs.append(u);input.value='';setTimeout(()=>{const a=document.createElement('div');a.className='msg';a.textContent=answer(q);const ss=document.createElement('div');ss.className='sources';['Troubleshooting — Quick Symptom Finder','Product manual and setup guide'].forEach((label,i)=>{const b=document.createElement('button');b.className='source';b.textContent=`0${i+1}  ${label}`;b.onclick=()=>toast('Source preview opened');ss.append(b)});a.append(ss);msgs.append(a);msgs.scrollTop=msgs.scrollHeight},420);msgs.scrollTop=msgs.scrollHeight}
-document.getElementById('chatForm').addEventListener('submit',e=>{e.preventDefault();send(input.value)});document.querySelectorAll('[data-prompt]').forEach(b=>b.onclick=()=>openChat(b.dataset.prompt));
-const search=document.getElementById('search');function doSearch(q){search.value=q;document.getElementById('article-list').innerHTML=`<h3>Results for “${q.replace(/[<>]/g,'')}”</h3><p>3 helpful guides found in troubleshooting and product manuals.</p><div class="sources"><button class="source" data-toast="Opening article preview">Troubleshooting — ${q}</button><button class="source" data-toast="Opening article preview">Product manual — setup and maintenance</button><button class="source" data-toast="Opening article preview">Quick Symptom Finder</button></div>`;document.querySelectorAll('[data-toast]').forEach(b=>b.onclick=()=>toast(b.dataset.toast))}search.addEventListener('keydown',e=>{if(e.key==='Enter')doSearch(search.value)});document.querySelectorAll('[data-search]').forEach(b=>b.onclick=()=>doSearch(b.dataset.search));document.getElementById('explore').onclick=()=>{document.getElementById('article-list').scrollIntoView({behavior:'smooth',block:'center'});search.focus()};
-let timer;function toast(s){const t=document.getElementById('toast');t.textContent=s;t.classList.add('show');clearTimeout(timer);timer=setTimeout(()=>t.classList.remove('show'),1900)}document.querySelectorAll('[data-toast]').forEach(b=>b.onclick=()=>toast(b.dataset.toast));document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();search.focus()}if(e.key==='Escape')chat.classList.remove('open')});
-</script></body></html>
+const cases = [
+  ["Why is the filter light still on?", "Filter replacement · Reminder controls", "A new filter does not automatically clear the reminder. The reset sequence varies by model.", "Thanks for replacing the filter. The reminder needs a separate reset. Could you share your model number so I can find the right instructions?"],
+  ["Why does my sparkling water taste flat?", "Carbonation · Weak bubbles", "The carbonation check starts with the water temperature. If chilled water still tastes flat, route the case to product support.", "Was the water fully chilled when you tried it? If it was and there are still no bubbles, I can refer the case to our product support team."],
+  ["My dispenser has a leak. What now?", "Service intake · Leaks", "A leak requires a specialist. Record the model and where water first appeared. Do not ask customers to open the unit.", "We’ll need a service specialist to review this leak. Please tell us the model and where you first noticed the water. Leave the unit closed."],
+  ["What does this startup code mean?", "Startup · Display codes", "Code meanings differ between models. Collect the full code and model before choosing a troubleshooting guide.", "Could you send the exact code on the display and your model number? I’ll use both to check the right troubleshooting guide."]
+];
+const byId = id => document.getElementById(id);
+const draft = byId("draftText"), search = byId("search"), statusLine = byId("status");
+let current = 0;
+function choose(index) {
+  current = index;
+  const [question, title, passage, text] = cases[index];
+  byId("guide").textContent = title;
+  byId("excerpt").textContent = passage;
+  document.querySelectorAll(".question").forEach(node => node.textContent = question);
+  document.querySelectorAll(".source").forEach(node => node.textContent = title + " — " + passage);
+  draft.value = text;
+  statusLine.textContent = "Awaiting review";
+}
+function filter() {
+  const query = search.value.toLowerCase().trim();
+  const list = byId("list");
+  list.replaceChildren();
+  const matches = cases.map((item,index) => index).filter(index => cases[index].join(" ").toLowerCase().includes(query));
+  if (!matches.length) list.textContent = "No match. Clear the search or try another term. Your current case remains selected.";
+  else if (!matches.includes(current)) choose(matches[0]);
+  for (const index of matches) {
+    const button = document.createElement("button");
+    button.textContent = cases[index][0];
+    button.setAttribute("aria-pressed", String(current === index));
+    button.onclick = () => {
+      if (current !== index) choose(index);
+      for (const item of list.children) item.setAttribute("aria-pressed",String(item === button));
+    };
+    list.append(button);
+  }
+}
+function show(id) {
+  if (id === "answer" && !draft.value.trim()) id = "chat";
+  for (const button of document.querySelectorAll("[data-tab]")) {
+    const active = button.dataset.tab === id;
+    button.setAttribute("aria-pressed", String(active));
+    byId(button.dataset.tab).hidden = !active;
+  }
+  byId("reply").textContent = draft.value;
+  byId(id).querySelector("h2").focus({preventScroll:true});
+  document.querySelector(".workspace").scrollIntoView({block:"nearest"});
+  if (id === "chat" && !draft.value.trim()) {
+    draft.focus();
+    draft.setCustomValidity("Add a reply or restore the suggested draft.");
+    draft.reportValidity();
+  }
+}
+for (const button of document.querySelectorAll("[data-tab],[data-next]")) {
+  button.onclick = () => show(button.dataset.tab || button.dataset.next);
+}
+search.oninput = filter;
+draft.oninput = () => {draft.setCustomValidity(""); statusLine.textContent = "Awaiting review";};
+byId("restore").onclick = () => {choose(current);draft.setCustomValidity("");};
+byId("approve").onclick = () => statusLine.textContent = "Approved in this demo. No message was sent.";
+byId("escalate").onclick = () => statusLine.textContent = "Flagged for specialist review in this demo.";
+byId("reset").onclick = () => {search.value = ""; choose((current + 1) % cases.length); filter(); show("pedia");};
+document.addEventListener("keydown", event => {
+  if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+    event.preventDefault();
+    show("pedia");
+    search.focus();
+  }
+});
+choose(0);
+filter();
+</script>
+</body>
+</html>

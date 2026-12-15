@@ -12,10 +12,10 @@ export function SiteFooter() {
           <span>teregon<small>LABS</small></span>
         </Link>
         <nav aria-label="Footer navigation">
-          <Link href="/work.html">Work</Link>
-          <Link href="/approach.html">Approach</Link>
-          <Link href="/about.html">About Teregon</Link>
-          <Link href="/water.html">Water</Link>
+          <Link href="/work">Work</Link>
+          <Link href="/approach">Approach</Link>
+          <Link href="/about">About Teregon</Link>
+          <Link href="/water">Water</Link>
         </nav>
         <span className="footer-copyright">© 2026 TEREGON LABS</span>
         <a className="footer-email" href={contactEmail ? `mailto:${contactEmail}` : "/#contact"}>{contactEmail ? `EMAIL ${contactEmail}` : "CONTACT TEREGON"} ↗</a>

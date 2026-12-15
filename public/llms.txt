@@ -10,7 +10,7 @@
 
 ## Live client website builds
 
-- **ERIA Events** — https://www.eria.co/ — a Bay Area venue and events site with discovery, event stories, and private-event and corporate inquiry. Built with Next.js 16, React 19, and Sanity CMS. [Case study](https://teregonlabs.com/eria.html).
+- **ERIA Events** — https://www.eria.co/ — a Bay Area venue and events site with discovery, event stories, and private-event and corporate inquiry. Built with Next.js 16, React 19, and Sanity CMS. [Case study](https://teregonlabs.com/eria).
 - **W3 Sourcing** — https://www.w3sourcing.com/ — an executive-search site explaining technology, legal, and finance practices, methodology, results, leadership, and inquiry. Built with Next.js 16, React 19, and TypeScript.
 
 These are Teregon website builds, not water or AI product deployments.
@@ -25,22 +25,23 @@ Teregon Aqua can build or configure grounded support assistants for approved man
 
 ## Configurable services
 
-Teregon Labs configures these services with each team; they are not standalone off-the-shelf products: **Teregon Aqua** (water-industry practice), **Teregon Oasis** (support automation), **Teregon Aquifer** (grounded knowledge search), **Teregon Zephyr** (workflow agents), **Teregon Equinox** (forecasting and planning), and **Teregon Terra** (land and watershed systems). [Offerings](https://teregonlabs.com/products.html).
+Teregon Labs configures these services with each team; they are not standalone off-the-shelf products: **Teregon Aqua** (water-industry practice), **Teregon Oasis** (support automation), **Teregon Aquifer** (grounded knowledge search), **Teregon Zephyr** (workflow agents), **Teregon Equinox** (forecasting and planning), and **Teregon Terra** (land and watershed systems). [Offerings](https://teregonlabs.com/products).
 
 ## Pages
 
 - [Home](https://teregonlabs.com/): Teregon, Teregon Labs, Teregon Aqua, live client websites, and selected prior team experience.
-- [ERIA Events case study](https://teregonlabs.com/eria.html): live client website build.
-- [What we build](https://teregonlabs.com/work.html): Applied AI, connected data systems, software engineering, and Teregon Aqua.
-- [Products and services](https://teregonlabs.com/products.html): Six configurable services, their intended use, inputs, and typical deliverables.
-- [Teregon Aqua](https://teregonlabs.com/water.html): Water filtration and appliance workflows, service systems, and watershed context.
-- [Approach](https://teregonlabs.com/approach.html): How Teregon scopes, builds, and measures useful systems.
-- [About](https://teregonlabs.com/about.html): Parent point of view, practices, principles, and team.
-- [Support knowledge case study](https://teregonlabs.com/briopedia.html): prior team experience.
-- [Support automation case study](https://teregonlabs.com/briobot.html): prior team experience.
-- [Support automation presentation](https://teregonlabs.com/brio-bot-deck.html): prior team experience.
-- [Support knowledge presentation](https://teregonlabs.com/briopedia-deck.html): prior team experience.
-- [Studio deck](https://teregonlabs.com/pitch-deck.html): On-page presentation and downloadable PDF.
+- [ERIA Events case study](https://teregonlabs.com/eria): live client website build.
+- [Interactive demos](https://teregonlabs.com/demos): Illustrative support workflows.
+- [What we build](https://teregonlabs.com/work): Applied AI, connected data systems, software engineering, and Teregon Aqua.
+- [Products and services](https://teregonlabs.com/products): Six configurable services, their intended use, inputs, and typical deliverables.
+- [Teregon Aqua](https://teregonlabs.com/water): Water filtration and appliance workflows, service systems, and watershed context.
+- [Approach](https://teregonlabs.com/approach): How Teregon scopes, builds, and measures useful systems.
+- [About](https://teregonlabs.com/about): Parent point of view, practices, principles, and team.
+- [Support automation case study](https://teregonlabs.com/support-automation): prior team experience.
+- [Support knowledge case study](https://teregonlabs.com/support-knowledge): prior team experience.
+- [Support automation presentation](https://teregonlabs.com/support-automation-deck): prior team experience.
+- [Support knowledge presentation](https://teregonlabs.com/support-knowledge-deck): prior team experience.
+- [Studio deck](https://teregonlabs.com/pitch-deck): On-page presentation and downloadable PDF.
 
 ## Guide and contact
 

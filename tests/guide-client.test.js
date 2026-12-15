@@ -52,9 +52,9 @@ describe('Teregon Guide stream client', () => {
   });
 
   test('links only same-site destinations and approved external sites', () => {
-    const segments = safeGuideLinks('Work at /work.html; [contact](#contact); https://www.eria.co/; https://evil.example/x; javascript:alert(1)');
+    const segments = safeGuideLinks('Work at /work; [contact](#contact); https://www.eria.co/; https://evil.example/x; javascript:alert(1)');
     const hrefs = segments.filter((part) => part.href).map((part) => part.href);
-    expect(hrefs).toContain('/work.html');
+    expect(hrefs).toContain('/work');
     expect(hrefs).toContain('#contact');
     expect(hrefs).toContain('https://www.eria.co/');
     expect(hrefs).not.toContain('https://evil.example/x');

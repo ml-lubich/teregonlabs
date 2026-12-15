@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "../loading-image";
 import Link from "next/link";
 import { ProjectTimeline } from "../project-timeline";
 
@@ -104,7 +104,7 @@ export function EriaCaseStudy() {
       <section className="eria-next-section">
         <p className="eria-kicker">BUILT BY TEREGON LABS</p>
         <h2>Have a workflow<br />that needs its own system?</h2>
-        <div className="eria-next-actions"><Link className="eria-button" href="/#contact">Talk through a build <span aria-hidden="true">↗</span></Link><Link className="eria-text-link" href="/work.html">More studio work <span aria-hidden="true">↗</span></Link></div>
+        <div className="eria-next-actions"><Link className="eria-button" href="/#contact">Talk through a build <span aria-hidden="true">↗</span></Link><Link className="eria-text-link" href="/work">More studio work <span aria-hidden="true">↗</span></Link></div>
       </section>
     </article>
   );

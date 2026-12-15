@@ -19,7 +19,7 @@ const STARTERS = [
   "How do I start a project?",
 ];
 
-function renderAnswer(text: string) {
+function renderAnswer(text: string, streaming = false) {
   return safeGuideLinks(text).map((part, index) =>
     part.href ? (
       <a
@@ -31,7 +31,11 @@ function renderAnswer(text: string) {
         {part.text}
       </a>
     ) : (
-      <span key={`text-${index}`}>{part.text}</span>
+      <span key={`text-${index}`}>
+        {streaming ? part.text.split(/(\s+)/).map((word, i) =>
+          i % 2 ? word : <span className="guide-word" key={i}>{word}</span>
+        ) : part.text}
+      </span>
     ),
   );
 }
@@ -46,13 +50,14 @@ export function GuideWidget() {
   const triggerRef = useRef<HTMLButtonElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const logRef = useRef<HTMLDivElement>(null);
+  const followRef = useRef(true);
   const controllerRef = useRef<AbortController | null>(null);
   const contextRef = useRef<ContextMessage[]>([]);
   const messageIdRef = useRef(0);
 
   useEffect(() => {
     const log = logRef.current;
-    if (log) log.scrollTop = log.scrollHeight;
+    if (log && followRef.current) log.scrollTop = log.scrollHeight;
   }, [messages]);
 
   useEffect(() => () => controllerRef.current?.abort(), []);
@@ -65,6 +70,8 @@ export function GuideWidget() {
     const question = rawQuestion.trim().slice(0, 1200);
     if (!question || controllerRef.current) return;
 
+    followRef.current = true;
+    setDraft("");
     const userMessage: ContextMessage = { role: "user", content: question };
     const userId = ++messageIdRef.current;
     const answerId = ++messageIdRef.current;
@@ -73,7 +80,7 @@ export function GuideWidget() {
       { id: userId, role: "user", text: question },
       { id: answerId, role: "assistant", text: "", pending: true },
     ]);
-    setAnnouncement("Question sent. Teregon Guide is preparing an answer.");
+    setAnnouncement("Question sent. TeregonAI is preparing an answer.");
     setBusy(true);
 
     const controller = new AbortController();
@@ -174,7 +181,7 @@ export function GuideWidget() {
   };
 
   const runPrompt = (question: string) => {
-    setDraft(question);
+    inputRef.current?.focus();
     void ask(question);
   };
 
@@ -184,14 +191,16 @@ export function GuideWidget() {
         className="guide-trigger"
         id="guide-open"
         type="button"
+        aria-label="Open TeregonAI"
         aria-controls="teregon-guide"
         aria-expanded={open}
         onClick={openGuide}
         ref={triggerRef}
       >
-        <span className="guide-trigger-dot" aria-hidden="true" />
-        Teregon Guide
-        <span aria-hidden="true">↗</span>
+        <svg className="guide-trigger-leaf" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+          <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+        </svg>
       </button>
 
       <dialog
@@ -207,37 +216,47 @@ export function GuideWidget() {
         <div className="guide-panel">
           <header className="guide-header">
             <div>
-              <p className="guide-kicker">TEREGON / SITE GUIDE</p>
-              <h2 id="teregon-guide-title">Ask about Teregon.</h2>
-              <p>Learn about our work, water practice, and how to start a project.</p>
+              <h2 id="teregon-guide-title">TeregonAI</h2>
+              <p className="guide-kicker">AI assistant</p>
             </div>
-            <button className="guide-close" type="button" aria-label="Close Teregon Guide" onClick={() => dialogRef.current?.close()}>
+            <button className="guide-close" type="button" aria-label="Close TeregonAI" onClick={() => dialogRef.current?.close()}>
               <span aria-hidden="true">×</span>
             </button>
           </header>
 
-          <div className="guide-messages" id="guide-messages" role="log" aria-live="polite" aria-relevant="additions text" ref={logRef}>
-            {messages.length === 0 && <div className="guide-welcome"><span className="guide-welcome-mark" aria-hidden="true">◒</span><p className="guide-kicker">TEREGON / SITE GUIDE</p><h3>What are you working through?</h3><p>Ask about our engineering work, water systems, or a project you want to start.</p></div>}
-            {messages.map((message) => (
-              <div className={`guide-message guide-message-${message.role}`} data-role={message.role} key={message.id}>
-                {message.pending && !message.text ? (
-                  <span className="guide-thinking" role="status" aria-label="Teregon Guide is thinking">Thinking…</span>
-                ) : <>{renderAnswer(message.text)}{message.retry && <button className="guide-retry" type="button" disabled={busy} onClick={() => void ask(draft)}>Try again ↗</button>}</>}
+          <div className="guide-messages" id="guide-messages" role="log" aria-live="polite"
+            aria-busy={busy} aria-relevant="additions text" ref={logRef}
+            onScroll={({ currentTarget: log }) => {
+              followRef.current = log.scrollHeight - log.scrollTop - log.clientHeight < 32;
+            }}>
+            {messages.length === 0 && (
+              <div className="guide-welcome">
+                <h3>What are you working through?</h3>
+                <p>Ask about our work, Teregon Aqua, or a project you have in mind.</p>
+                <div className="guide-prompts" role="group" aria-label="Suggested questions">
+                  {STARTERS.map(question => (
+                    <button className="guide-prompt" type="button" key={question} onClick={() => runPrompt(question)}>
+                      {question}<span aria-hidden="true">↗</span>
+                    </button>
+                  ))}
+                </div>
               </div>
-            ))}
-          </div>
-
-          <div className="guide-prompts" role="group" aria-label="Suggested questions">
-            {STARTERS.map((question, index) => (
-              <button
-                className="guide-prompt"
-                type="button"
-                key={question}
-                disabled={busy}
-                onClick={() => runPrompt(question)}
-              >
-                {index === 0 ? "What does Labs build?" : index === 1 ? "What is Teregon Aqua?" : "Start a project"}
-              </button>
+            )}
+            {messages.map((message, index) => (
+              <div className={`guide-message guide-message-${message.role}`} data-role={message.role} key={message.id}>
+                <span className="sr-only">{message.role === "user" ? "You" : "TeregonAI"}</span>
+                {message.pending && !message.text ? (
+                  <span className="guide-thinking" role="status" aria-label="TeregonAI is thinking">
+                    <i /><i /><i />
+                  </span>
+                ) : (
+                  <>
+                    {renderAnswer(message.text, message.pending)}
+                    {message.retry && <button className="guide-retry" type="button" disabled={busy}
+                      onClick={() => void ask(messages[index - 1].text)}>Try again ↗</button>}
+                  </>
+                )}
+              </div>
             ))}
           </div>
 
@@ -250,14 +269,18 @@ export function GuideWidget() {
                 maxLength={1200}
                 name="question"
                 onChange={(event) => setDraft(event.target.value)}
-                placeholder="What would you like to know?"
+                placeholder={busy ? "Waiting for a reply…" : "Message TeregonAI"}
+                readOnly={busy}
                 ref={inputRef}
-                required
+                required={!busy}
                 value={draft}
               />
               <button className="guide-submit" type="submit" disabled={!busy && !draft.trim()}>
-                {busy ? "Stop" : "Ask"}
-                <span aria-hidden="true">{busy ? "×" : "↗"}</span>
+                <span className="sr-only">{busy ? "Stop response" : "Send question"}</span>
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22">
+                  {busy ? <rect x="5" y="5" width="14" height="14" rx="3" fill="currentColor" /> :
+                    <path d="M12 20V4m-7 7 7-7 7 7" stroke="currentColor" fill="none" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />}
+                </svg>
               </button>
             </div>
             <span className="guide-status" role="status" aria-live="polite">{announcement}</span>

@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "../loading-image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
@@ -36,9 +36,9 @@ export function PitchDeckPage() {
         <p className="font-mono text-xs uppercase tracking-[.14em]">TEREGON LABS / STUDIO DECK</p>
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
           <nav aria-label="Case-study presentations" className="flex flex-wrap gap-x-4 gap-y-2 text-sm text-white/75">
-            <Link href="/eria.html">ERIA case study</Link>
-            <Link href="/brio-bot-deck.html">Support automation presentation</Link>
-            <Link href="/briopedia-deck.html">Support knowledge presentation</Link>
+            <Link href="/eria">ERIA case study</Link>
+            <Link href="/support-automation-deck">Support automation presentation</Link>
+            <Link href="/support-knowledge-deck">Support knowledge presentation</Link>
           </nav>
           <a className="button button-light" href="/assets/teregon-labs-pitch-deck.pdf" download>Download PDF <span aria-hidden="true">↗</span></a>
         </div>
@@ -71,7 +71,7 @@ export function PitchDeckPage() {
         <div className="mt-7 grid gap-5 md:grid-cols-2">
           <article className="overflow-hidden rounded-2xl border border-[var(--line)] bg-white/60">
             <a href="https://www.eria.co/" target="_blank" rel="noreferrer"><Image className="aspect-[1.8] w-full object-cover" src="/assets/project-eria.jpg" width={1440} height={960} alt="Current ERIA Events website homepage" /></a>
-            <div className="p-5"><p className="eyebrow">HOSPITALITY / EVENTS · LIVE</p><h3 className="mt-3 text-2xl">ERIA Events</h3><p className="mt-2 leading-7 text-[var(--muted)]">Venue discovery, event stories, and press context lead to private-event and corporate inquiries.</p><p className="mt-4 font-mono text-xs text-[var(--muted)]">NEXT.JS · REACT · SANITY CMS</p><div className="mt-4 flex flex-wrap gap-x-5 gap-y-2"><Link className="underline underline-offset-4" href="/eria.html">Read the case study ↗</Link><a className="underline underline-offset-4" href="https://www.eria.co/" target="_blank" rel="noreferrer">Visit live site ↗</a></div></div>
+            <div className="p-5"><p className="eyebrow">HOSPITALITY / EVENTS · LIVE</p><h3 className="mt-3 text-2xl">ERIA Events</h3><p className="mt-2 leading-7 text-[var(--muted)]">Venue discovery, event stories, and press context lead to private-event and corporate inquiries.</p><p className="mt-4 font-mono text-xs text-[var(--muted)]">NEXT.JS · REACT · SANITY CMS</p><div className="mt-4 flex flex-wrap gap-x-5 gap-y-2"><Link className="underline underline-offset-4" href="/eria">Read the case study ↗</Link><a className="underline underline-offset-4" href="https://www.eria.co/" target="_blank" rel="noreferrer">Visit live site ↗</a></div></div>
           </article>
           <article className="overflow-hidden rounded-2xl border border-[var(--line)] bg-white/60">
             <a href="https://www.w3sourcing.com/" target="_blank" rel="noreferrer"><Image className="aspect-[1.8] w-full object-cover" src="/assets/project-w3sourcing.jpg" width={1440} height={960} alt="Current W3 Sourcing website homepage" /></a>
@@ -82,19 +82,19 @@ export function PitchDeckPage() {
 
       <Slide number="05" eyebrow="PRIOR TEAM EXPERIENCE / SUPPORT AUTOMATION" dark title={<>Support automation<br /><em className="font-serif text-[var(--green)]">support case triage.</em></>}>
         <div className="mt-6 grid items-center gap-7 md:grid-cols-[.8fr_1.2fr]">
-          <Image className="w-full rounded-2xl border border-white/15 object-cover" src="/assets/mesh/briobot.webp" width={1200} height={900} alt="Three-dimensional workflow path through support evidence checks and human review" />
+          <Image className="w-full rounded-2xl border border-white/15 object-cover" src="/assets/mesh/support-triage.webp" width={1200} height={900} alt="Three-dimensional workflow path through support evidence checks and human review" />
           <div><p className="leading-7 text-white/75">A Salesforce e-commerce support workflow gathers case context, retrieves product and policy evidence, reads attached images, and drafts structured actions.</p><ul className="mt-5 space-y-2 text-sm leading-6 text-white/75"><li>LangGraph gathers context, retrieves evidence, and proposes updates.</li><li>Deterministic Python checks validate writable fields.</li><li>Dry-run, safe-stop, and Langfuse traces support human review.</li></ul><p className="mt-5 rounded-xl border border-white/20 bg-white/5 p-4 text-sm leading-6"><b>Prior team experience:</b> support automation used source retrieval, deterministic checks, and human review.</p></div>
         </div>
-        <div className="mt-6 flex flex-wrap gap-x-5 gap-y-3 text-sm"><Link className="underline underline-offset-4" href="/brio-bot-deck.html">Open Support automation presentation ↗</Link><a className="underline underline-offset-4" href="/assets/case-studies/teregon-brio-bot-case-study.pdf" download>Download support automation PDF ↗</a></div>
+        <div className="mt-6 flex flex-wrap gap-x-5 gap-y-3 text-sm"><Link className="underline underline-offset-4" href="/support-automation-deck">Open Support automation presentation ↗</Link><a className="underline underline-offset-4" href="/assets/case-studies/teregon-support-automation-case-study.pdf" download>Download support automation PDF ↗</a></div>
         <p className="mt-5 font-mono text-[10px] uppercase tracking-wider text-white/60">PRIOR TEAM PRODUCT EXPERIENCE · NOT A TEREGON CLIENT ENGAGEMENT</p>
       </Slide>
 
       <Slide number="06" eyebrow="PRIOR TEAM EXPERIENCE / SUPPORT KNOWLEDGE" title={<>Support knowledge<br /><em className="font-serif text-[var(--moss)]">support knowledge system.</em></>}>
         <div className="mt-6 grid items-center gap-7 md:grid-cols-[.8fr_1.2fr]">
-          <Image className="w-full rounded-2xl border border-[var(--line)] object-cover" src="/assets/mesh/briopedia.webp" width={1200} height={900} alt="Three-dimensional knowledge book and source links for grounded support answers" />
+          <Image className="w-full rounded-2xl border border-[var(--line)] object-cover" src="/assets/mesh/support-knowledge.webp" width={1200} height={900} alt="Three-dimensional knowledge book and source links for grounded support answers" />
           <div><p className="leading-7 text-[var(--muted)]">An internal knowledge system paired a git-backed wiki with FAISS retrieval and local or cloud LLM chat. Answers used retrieved source material; the wiki kept editable history.</p><div className="mt-5 grid gap-3 sm:grid-cols-3"><span className="rounded-xl border border-[var(--line)] p-3 text-sm">Git-backed source</span><span className="rounded-xl border border-[var(--line)] p-3 text-sm">FAISS retrieval</span><span className="rounded-xl border border-[var(--line)] p-3 text-sm">Local + cloud LLM</span></div><p className="mt-5 rounded-xl border border-[var(--line)] bg-white/50 p-4 text-sm leading-6 text-[var(--muted)]"><b>Reported result:</b> a retrieval-grounded assistant for a major water filtration manufacturer was credited with approximately $2 million in annual support savings and selected over a competing AI pilot.</p></div>
         </div>
-        <div className="mt-6 flex flex-wrap gap-x-5 gap-y-3 text-sm"><Link className="underline underline-offset-4" href="/briopedia-deck.html">Open support knowledge presentation ↗</Link><a className="underline underline-offset-4" href="/assets/case-studies/teregon-briopedia-case-study.pdf" download>Download support knowledge PDF ↗</a></div>
+        <div className="mt-6 flex flex-wrap gap-x-5 gap-y-3 text-sm"><Link className="underline underline-offset-4" href="/support-knowledge-deck">Open support knowledge presentation ↗</Link><a className="underline underline-offset-4" href="/assets/case-studies/teregon-support-knowledge-case-study.pdf" download>Download support knowledge PDF ↗</a></div>
         <p className="mt-5 font-mono text-[10px] uppercase tracking-wider text-[var(--muted)]">PRIOR TEAM PRODUCT EXPERIENCE · NOT A TEREGON CLIENT ENGAGEMENT</p>
       </Slide>
 

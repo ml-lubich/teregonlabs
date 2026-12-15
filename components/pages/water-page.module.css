@@ -1,0 +1,82 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  min-height: clamp(540px, 74svh, 820px);
+  padding: clamp(56px, 7vw, 120px) max(7vw, (100vw - 1320px) / 2);
+  color: #f4f8f2;
+  background: #0b211f;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 22%;
+  z-index: -1;
+  background: linear-gradient(90deg, #0b211f, #0b211fb3 23%, transparent 58%),
+    url('/assets/water-droplet-pond.webp') center 57% / cover;
+}
+
+.copy .label {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 28px;
+  color: #b4e7e3;
+  font: 500 12px/1.5 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .18em;
+}
+
+.label::before {
+  content: "";
+  width: 44px;
+  height: 1px;
+  background: currentColor;
+}
+
+.copy h1 {
+  margin: 0;
+  font: 500 clamp(52px, 6.6vw, 106px)/.99 var(--display);
+  letter-spacing: -.065em;
+}
+
+.copy em { color: #adede4; font-style: normal; }
+
+.copy .intro {
+  max-width: min(42ch, 40vw);
+  margin: 26px 0 32px;
+  font-size: clamp(16px, 1.35vw, 20px);
+  line-height: 1.6;
+  color: #e2efea;
+}
+
+.action {
+  display: inline-flex;
+  align-items: center;
+  gap: 28px;
+  padding: 14px 22px;
+  background: #b8f0df;
+  color: #0b2823;
+  border-radius: 100px;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.action span { font-size: 18px; }
+.action:hover, .action:focus-visible { background: white; }
+
+@media (max-width: 760px) {
+  .hero { min-height: 0; padding: clamp(220px, 61vw, 340px) 6vw 48px; }
+  .hero::before {
+    inset: 0 0 auto;
+    height: clamp(300px, 85vw, 460px);
+    background: linear-gradient(transparent 48%, #0b211f 99%),
+      url('/assets/water-droplet-pond.webp') center 73% / cover;
+  }
+  .copy h1 { font-size: clamp(38px, 12vw, 72px); }
+  .copy .label { margin-bottom: 16px; }
+  .copy .intro { max-width: 44ch; margin: 20px 0 24px; }
+}

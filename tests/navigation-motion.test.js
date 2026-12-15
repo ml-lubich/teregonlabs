@@ -32,3 +32,15 @@ describe('site navigation motion', () => {
     expect(styles).toMatch(/@media\s*\(prefers-reduced-motion:\s*reduce\)[\s\S]*?::view-transition-new\(\.nav-enter\)/);
   });
 });
+
+test('page and image loading share motion-safe placeholders without delaying content', () => {
+  const loading = readFileSync(require.resolve('../app/loading.tsx'), 'utf8');
+  const image = readFileSync(require.resolve('../components/loading-image.tsx'), 'utf8');
+  expect(loading).toContain('role="status"');
+  expect(loading).toContain('shimmer-bg');
+  expect(image).toContain('shimmer-bg');
+  expect(image).toContain('onLoad=');
+  expect(image).toContain('onError=');
+  expect(loading + image).not.toContain('setTimeout');
+  expect(styles).toMatch(/prefers-reduced-motion: reduce\)\s*\{\s*\.shimmer-bg\s*\{\s*animation: none/);
+});

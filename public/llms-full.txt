@@ -27,7 +27,7 @@ Teregon Aqua is a focused specialization that applies software and AI to water f
 
 ## Configurable services
 
-Teregon Labs offers six named services configured around a team's workflow, data, and review needs. They are not standalone off-the-shelf products. **Teregon Aqua** is the focused water-industry practice. **Teregon Oasis** covers support automation; **Teregon Aquifer**, grounded search across approved knowledge; **Teregon Zephyr**, repeatable workflow agents; **Teregon Equinox**, forecasting and planning; and **Teregon Terra**, land and watershed systems. Their scope and deliverables are agreed with each team. See https://teregonlabs.com/products.html.
+Teregon Labs offers six named services configured around a team's workflow, data, and review needs. They are not standalone off-the-shelf products. **Teregon Aqua** is the focused water-industry practice. **Teregon Oasis** covers support automation; **Teregon Aquifer**, grounded search across approved knowledge; **Teregon Zephyr**, repeatable workflow agents; **Teregon Equinox**, forecasting and planning; and **Teregon Terra**, land and watershed systems. Their scope and deliverables are agreed with each team. See https://teregonlabs.com/products.
 
 Illustrative low-flow service scenario: a case arrives with a product model and customer description; the assistant retrieves relevant manual and service-policy sections; the technician reviews the draft and approves any next action. This is a proposed workflow, not a deployed water customer system.
 
@@ -37,7 +37,7 @@ Illustrative low-flow service scenario: a case arrives with a product model and 
 
 A deployed site for ERIA’s Bay Area venues and event experiences. It connects venue discovery, event stories, press context, and private-event or corporate inquiries. Built with Next.js 16, React 19, and Sanity CMS. The current public site lists Forbes among its press features. This is a website build, not an AI or water-system deployment.
 
-Case study: https://teregonlabs.com/eria.html
+Case study: https://teregonlabs.com/eria
 
 ### W3 Sourcing — https://www.w3sourcing.com/
 
@@ -72,19 +72,20 @@ The Teregon Guide is a bounded, model-backed assistant for Teregon Labs, its pub
 ## Pages
 
 - Home: https://teregonlabs.com/
-- What we build: https://teregonlabs.com/work.html
-- Teregon Aqua: https://teregonlabs.com/water.html
-- Products and services: https://teregonlabs.com/products.html
-- Approach: https://teregonlabs.com/approach.html
-- About: https://teregonlabs.com/about.html
-- Support knowledge case study (prior team work): https://teregonlabs.com/briopedia.html
-- Support automation case study (prior team work): https://teregonlabs.com/briobot.html
-- ERIA Events case study (live client website build): https://teregonlabs.com/eria.html
-- Support automation presentation: https://teregonlabs.com/brio-bot-deck.html
-- Support automation downloadable PDF: https://teregonlabs.com/assets/case-studies/teregon-brio-bot-case-study.pdf
-- Support knowledge presentation: https://teregonlabs.com/briopedia-deck.html
-- Support knowledge downloadable PDF: https://teregonlabs.com/assets/case-studies/teregon-briopedia-case-study.pdf
-- Studio deck and PDF: https://teregonlabs.com/pitch-deck.html
+- Interactive demos: https://teregonlabs.com/demos
+- What we build: https://teregonlabs.com/work
+- Teregon Aqua: https://teregonlabs.com/water
+- Products and services: https://teregonlabs.com/products
+- Approach: https://teregonlabs.com/approach
+- About: https://teregonlabs.com/about
+- Support automation case study (prior team work): https://teregonlabs.com/support-automation
+- Support knowledge case study (prior team work): https://teregonlabs.com/support-knowledge
+- ERIA Events case study (live client website build): https://teregonlabs.com/eria
+- Support automation presentation: https://teregonlabs.com/support-automation-deck
+- Support automation downloadable PDF: https://teregonlabs.com/assets/case-studies/teregon-support-automation-case-study.pdf
+- Support knowledge presentation: https://teregonlabs.com/support-knowledge-deck
+- Support knowledge downloadable PDF: https://teregonlabs.com/assets/case-studies/teregon-support-knowledge-case-study.pdf
+- Studio deck and PDF: https://teregonlabs.com/pitch-deck
 
 General studio inquiries: use the contact link on the website
 Water-industry inquiries: use the contact link on the website

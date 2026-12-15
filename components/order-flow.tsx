@@ -1,0 +1,78 @@
+"use client";
+
+import { useState } from "react";
+import styles from "./order-flow.module.css";
+
+const cases = [
+  {
+    name: "Standard order", input: "Carton order", source: "Inventory", check: "Stock available",
+    outcome: "Reserve the cartons and send a pick list to the warehouse.",
+  },
+  {
+    name: "Low stock", input: "Carton order", source: "Inventory", check: "Short shipment", review: true,
+    outcome: "Hold the order. A planner checks the next delivery and decides whether to split the shipment.",
+  },
+  {
+    name: "Replacement filter", input: "Filter request", source: "Parts catalog", check: "Model matches",
+    outcome: "Match the purifier model to its approved cartridge and send the available part to the picking queue.",
+  },
+  {
+    name: "Part lookup", input: "Pump request", source: "Service manual", check: "Model missing", review: true,
+    outcome: "The manual lists two pump variants. A technician asks for the model number before selecting a part.",
+  },
+];
+
+const icons = {
+  order: "M3 7l9-5 9 5v10l-9 5-9-5z M3 7l9 5 9-5M12 12v10M7.5 4.5l9 5",
+  source: "M4 3h13a2 2 0 0 1 2 2v16H6a2 2 0 0 1-2-2z M4 19a2 2 0 0 1 2-2h13M8 8h7M8 12h4",
+  check: "M12 2l10 10-10 10L2 12z M8 12l3 3 5-6",
+  ship: "M2 17V5h13v12H8M2 17h2M15 9h4l3 5v3h-1M15 17h2 M8 17a2 2 0 1 1-4 0 2 2 0 0 1 4 0M21 17a2 2 0 1 1-4 0 2 2 0 0 1 4 0",
+  review: "M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1",
+};
+
+function Node({ icon, text, active = true }: { icon: keyof typeof icons; text: string; active?: boolean }) {
+  return (
+    <div className={styles.node} aria-hidden={!active}>
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true">
+        <path d={icons[icon]} />
+      </svg>
+      {text}
+    </div>
+  );
+}
+
+export function OrderFlow() {
+  const [selected, setSelected] = useState(0);
+  const example = cases[selected];
+  return (
+    <section id="order-flow" className={styles.section} aria-labelledby="flow-title">
+      <div className={styles.inner}>
+        <p className={styles.label}>Order processing / Interactive example</p>
+        <h2 id="flow-title">Where does the order go?</h2>
+        <div className={styles.controls} role="group" aria-label="Choose a sample order">
+          {cases.map(({name}, i) => (
+            <button key={name} type="button" aria-pressed={selected === i} onClick={() => setSelected(i)}>{name}</button>
+          ))}
+        </div>
+        <div className={styles.board} data-review={!!example.review} aria-live="polite" aria-atomic="true">
+          <div className={styles.diagram} key={example.name}>
+            <Node icon="order" text={example.input} />
+            <span className={styles.wire} />
+            <Node icon="source" text={example.source} />
+            <span className={styles.wire} />
+            <Node icon="check" text={example.check} />
+            <svg className={styles.fork} viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <path pathLength="1" d="M0 50 C58 50 42 1 100 1" />
+              <path pathLength="1" d="M0 50 C58 50 42 99 100 99" />
+            </svg>
+            <div className={styles.routes}>
+              <Node icon="ship" text="Warehouse" active={!example.review} />
+              <Node icon="review" text="Human review" active={example.review} />
+            </div>
+          </div>
+          <p className={styles.outcome}>{example.outcome}</p>
+        </div>
+      </div>
+    </section>
+  );
+}

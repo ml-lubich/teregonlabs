@@ -7,15 +7,16 @@ A responsive site for Teregon Labs, a broad applied AI and custom software consu
 The canonical positioning, visual, responsive, and motion requirements are in [`docs/DESIGN.md`](docs/DESIGN.md).
 
 - `/` — studio overview, selected systems, and case studies
-- `/pitch-deck.html` — on-page studio presentation with downloadable PDF
-- `/eria.html` — live ERIA Events website build case study
-- `/briopedia.html` — prior team support knowledge case study
-- `/briobot.html` — prior team support automation case study
-- `/briopedia-deck.html` and `/brio-bot-deck.html` — visual case-study presentations with downloadable PDFs
-- `/water.html` — Teregon Aqua services for filtration/appliance support, service operations, and watershed systems
-- `/work.html` — applied AI, data and decision systems, software engineering, and water systems
-- `/approach.html` — the observation-to-action process
-- `/about.html` — parent studio, practices, working principles, and team
+- `/products` — six configurable services
+- `/demos` — interactive support examples
+- `/pitch-deck` — on-page studio presentation with downloadable PDF
+- `/eria` — live ERIA Events website build case study
+- `/support-automation` and `/support-knowledge` — selected prior team experience, presented under generic system names
+- `/support-automation-deck` and `/support-knowledge-deck` — visual case-study presentations with downloadable PDFs
+- `/water` — Teregon Aqua services for filtration/appliance support, service operations, and watershed systems
+- `/work` — applied AI, data and decision systems, software engineering, and water systems
+- `/approach` — the observation-to-action process
+- `/about` — parent studio, practices, working principles, and team
 
 - `/sitemap.xml` — public page index for search engines
 - `/robots.txt` — crawler access and sitemap location

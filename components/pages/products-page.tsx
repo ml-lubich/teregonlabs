@@ -1,3 +1,8 @@
+"use client";
+
+import { useState } from "react";
+import meshes from "./product-meshes.json";
+import { MeshIcon } from "../mesh-icon";
 import Link from "next/link";
 import { offerings } from "@/components/service-offerings";
 import styles from "./products-page.module.css";
@@ -54,25 +59,28 @@ const serviceDetails = [
 ];
 
 export function ProductsPage() {
+  const [active, setActive] = useState(0);
+  const selected = offerings[active];
   return (
     <div className={styles.page}>
       <section className={styles.hero} aria-labelledby="products-title">
         <div className={styles.heroCopy}>
           <p className={styles.eyebrow}>TEREGON LABS / SERVICES</p>
-          <h1 id="products-title">Configured for the work <em>your team already does.</em></h1>
-          <p className={styles.heroDescription}>We build applied AI and software around your team’s data, tools, and workflows. These services are configured with your team, not standalone products.</p>
-          <a className={styles.heroLink} href="#offerings">Explore the services <span aria-hidden="true">↓</span></a>
+          <h1 id="products-title">Less chasing.<br /><em>More answers.</em></h1>
+          <p className={styles.heroDescription}>Find the right part, check an order or plan the next delivery. We connect the records your team already uses. These are six services configured with your team, not standalone products.</p>
+          <a className={styles.heroLink} href="#offerings">Explore all six services <span aria-hidden="true">↓</span></a>
         </div>
-        <div className={styles.heroVisual} aria-hidden="true">
-          <div className={styles.serviceMap}>
-            <span className={styles.mapOrbit} />
-            <span className={styles.mapCore}>Teregon<br /><small>BUILT AROUND YOUR WORK</small></span>
-            <span className={`${styles.mapNode} ${styles.nodeAqua}`}>Aqua</span>
-            <span className={`${styles.mapNode} ${styles.nodeOasis}`}>Oasis</span>
-            <span className={`${styles.mapNode} ${styles.nodeZephyr}`}>Zephyr</span>
-            <span className={`${styles.mapNode} ${styles.nodeTerra}`}>Terra</span>
-            <span className={`${styles.mapNode} ${styles.nodeAquifer}`}>Aquifer</span>
-            <span className={`${styles.mapNode} ${styles.nodeEquinox}`}>Equinox</span>
+        <div className={styles.heroVisual}>
+          <div className={styles.stage} key={selected.mark}>
+            <MeshIcon label={selected.name} shape={meshes[selected.mark]} pitch={selected.mark === "aqua" ? -.1 : undefined} />
+          </div>
+          <div className={styles.controls}>
+            <button aria-label="Previous service" onClick={() => setActive((active + offerings.length - 1) % offerings.length)}>←</button>
+            <a aria-live="polite" href={`#${selected.mark}`}>
+              <small>0{active + 1} / {selected.category}</small>
+              {selected.name} ↘
+            </a>
+            <button aria-label="Next service" onClick={() => setActive((active + 1) % offerings.length)}>→</button>
           </div>
         </div>
       </section>
@@ -90,11 +98,12 @@ export function ProductsPage() {
             <article className={styles.service} id={detail.id} key={offer.name} aria-labelledby={`${detail.id}-title`}>
               <div className={styles.serviceTop}>
                 <p className={styles.eyebrow}>0{index + 1} / {offer.category}</p>
-                <span className={styles.mark} aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
               </div>
               <div className={styles.serviceHeading}>
                 <h2 id={`${detail.id}-title`}>{offer.name}</h2>
                 <p>{offer.summary}</p>
+                <MeshIcon label={offer.name} shape={meshes[offer.mark]} pitch={offer.mark === "aqua" ? .02 : undefined} />
+                <span className={styles.hint}>Drag to rotate</span>
               </div>
               <div className={styles.serviceBody}>
                 <p className={styles.description}>{offer.detail}</p>
@@ -113,7 +122,7 @@ export function ProductsPage() {
 
       <section className={styles.waterPractice} aria-labelledby="aqua-practice-title">
         <div><p className={styles.eyebrow}>FOCUSED PRACTICE / WATER</p><h2 id="aqua-practice-title">Aqua brings the work<br />closer to water.</h2></div>
-        <div><p>Teregon Aqua applies these services to water filtration and appliances, support operations, and watershed planning. Teregon Labs also builds custom AI and software for other industries.</p><Link href="/water.html">Explore Teregon Aqua <span aria-hidden="true">↗</span></Link></div>
+        <div><p>Teregon Aqua applies these services to water filtration and appliances, support operations, and watershed planning. Teregon Labs also builds custom AI and software for other industries.</p><Link href="/water">Explore Teregon Aqua <span aria-hidden="true">↗</span></Link></div>
       </section>
     </div>
   );

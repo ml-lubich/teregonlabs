@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "../loading-image";
 import Link from "next/link";
 import { Fragment } from "react";
 import { ProjectTimeline } from "../project-timeline";
@@ -45,23 +45,24 @@ export function BriopediaPage() {
           <p className="bp-kicker">PRIOR TEAM EXPERIENCE / SUPPORT KNOWLEDGE</p>
           <p className="bp-wordmark" aria-label="Teregon support knowledge system">teregon <span>knowledge systems</span></p>
           <h1>Support knowledge,<br /><em>connected to its source.</em></h1>
-          <p className="bp-lede">A support library that brings maintained product knowledge and conversational search into one place—so answers can point back to the material behind them.</p>
+          <p className="bp-lede">A filter change sounds simple until two models have different instructions. Support specialists could ask a question, find the relevant guidance and check the source before replying.</p>
           <a className="bp-primary" href="#system">Follow the system <span aria-hidden="true">↓</span></a>
+          <a className="ml-4 inline-flex min-h-12 items-center gap-3 text-sm underline underline-offset-4" href="/demos">Try the knowledge demo <span aria-hidden="true">↗</span></a>
         </div>
         <div className="bp-hero-art" aria-label="Original artwork representing connected support knowledge">
           <div className="bp-orbit bp-orbit-a" />
           <div className="bp-orbit bp-orbit-b" />
-          <Image src="/assets/mesh/briopedia.webp" width={1448} height={1086} alt="Illustrative reference book connected to source documents" priority />
+          <Image src="/assets/mesh/support-knowledge.webp" width={1448} height={1086} alt="Illustrative reference book connected to source documents" priority />
           <span className="bp-art-caption">ILLUSTRATIVE ARTWORK / NOT A SCREENSHOT</span>
         </div>
         <span className="bp-hero-index" aria-hidden="true">TEREGON / 02</span>
       </section>
 
       <section className="bp-intro bp-reveal" aria-labelledby="bp-context-title">
-        <div><p className="bp-kicker">THE CONTEXT</p><h2 id="bp-context-title">Good support depends on knowledge people can find—and keep current.</h2></div>
+        <div><p className="bp-kicker">THE CONTEXT</p><h2 id="bp-context-title">Which instructions apply to this model?</h2></div>
         <div className="bp-intro-body">
-          <p>Support teams work across manuals, troubleshooting notes, and product guidance. This prior team knowledge system paired a versioned wiki with retrieval and chat, bringing relevant sources into each question.</p>
-          <p className="bp-attribution">Prior team product experience; not a Teregon client engagement.</p>
+          <p>A specialist might have to compare a manual with a revised troubleshooting note to answer one question. The prior team built a searchable wiki with a history of edits, so specialists could trace an answer back to the guidance behind it.</p>
+          <p className="bp-attribution">The prior team reported approximately $200K in annual savings from this knowledge system. This was not a Teregon client engagement.</p>
         </div>
       </section>
 
@@ -115,8 +116,8 @@ export function BriopediaPage() {
 
       <section className="px-5 py-12 sm:px-8 md:py-16 lg:px-[8vw]" aria-labelledby="bp-company-context-title">
         <div className="mx-auto grid max-w-[1320px] gap-4 border-y border-[var(--line)] py-6 md:grid-cols-[.5fr_1fr] md:gap-10 md:py-8">
-          <p className="bp-kicker">COMPANY CONTEXT</p>
-          <div><h2 id="bp-company-context-title" className="text-2xl font-medium tracking-[-.05em]">Company context</h2><p className="mt-3 max-w-[68ch] text-sm leading-7 text-[var(--muted)]">The manufacturer was at approximately $2M ARR during the prior team’s work; this is company-level context, not revenue attributable to the knowledge system. Related prior team work reported approximately $2M in annual support savings; the support assistant was selected over a competing AI pilot.</p></div>
+          <p className="bp-kicker">REPORTED IMPACT</p>
+          <div><h2 id="bp-company-context-title" className="text-2xl font-medium tracking-[-.05em]">≈ $200K in annual savings</h2><p className="mt-3 max-w-[68ch] text-sm leading-7 text-[var(--muted)]">The prior team reported this estimate for the knowledge system. It reported approximately $2M in annual support savings for a separate <Link className="underline" href="/support-automation">support assistant</Link> selected over a competing AI pilot. The manufacturer’s approximately $2M ARR describes the business and is separate from both estimates.</p></div>
         </div>
       </section>
 
@@ -143,7 +144,7 @@ export function BriopediaPage() {
             <div className="bp-ui-window">
               <div className="bp-ui-topline"><span className="bp-ui-avatar">T</span><span>Support knowledge / chat concept</span><span className="bp-ui-status">ILLUSTRATIVE</span></div>
               <div className="bp-chat-question">Where is the current guidance for a filter-change question?</div>
-              <div className="bp-chat-answer"><span className="bp-chat-mark">B</span><div><b>Here is the matching support material.</b><p>A response concept grounded in retrieved passages from the maintained knowledge base.</p><span className="bp-source-chip">SOURCE · KNOWLEDGE ARTICLE</span></div></div>
+              <div className="bp-chat-answer"><span className="bp-chat-mark">B</span><div><b>Here is the matching support material.</b><p>Check the model number against the filter-change article before sharing instructions. If the models differ, ask the customer to confirm the unit.</p><span className="bp-source-chip">SOURCE · KNOWLEDGE ARTICLE</span></div></div>
               <div className="bp-chat-compose"><span>Ask about support knowledge…</span><i aria-hidden="true">↑</i></div>
               <div className="bp-ui-footnote">Diagram illustrates the source-grounded interaction pattern</div>
             </div>
@@ -155,14 +156,14 @@ export function BriopediaPage() {
         <div><p className="bp-kicker">03 / WHY THE ARCHITECTURE MATTERS</p><h2 id="bp-guardrails-title">Knowledge can change.<br /><em>Its history stays visible.</em></h2></div>
         <div className="bp-guardrail-list">
           <article><span>01</span><div><h3>Maintain the source</h3><p>Support material lives in a wiki that can be edited and reviewed over time.</p></div></article>
-          <article><span>02</span><div><h3>Retrieve before responding</h3><p>FAISS search finds relevant corpus material to provide context to the chat layer.</p></div></article>
+          <article><span>02</span><div><h3>Retrieve before responding</h3><p>FAISS finds passages for the draft. A specialist can check the source and decide whether the answer fits the customer’s model.</p></div></article>
           <article><span>03</span><div><h3>Choose the model environment</h3><p>The provider-agnostic design supports local or cloud model options behind the backend.</p></div></article>
         </div>
       </section>
 
       <section className="bp-build bp-reveal" aria-labelledby="bp-build-title">
         <div className="bp-build-art">
-          <Image src="/assets/mesh/briopedia.webp" width={1448} height={1086} loading="lazy" decoding="async" alt="Illustrative support knowledge book connected to maintained source documents" />
+          <Image src="/assets/mesh/support-knowledge.webp" width={1448} height={1086} loading="lazy" decoding="async" alt="Illustrative support knowledge book connected to maintained source documents" />
           <span>ILLUSTRATIVE KNOWLEDGE ARTWORK</span>
         </div>
         <div className="bp-build-copy">
@@ -170,7 +171,7 @@ export function BriopediaPage() {
           <h2 id="bp-build-title">A practical stack for an internal tool.</h2>
           <p>The interface, API, searchable knowledge, and model connection are packaged as a Docker Compose deployment. The architecture keeps the library and answer workflow connected while leaving the model provider replaceable.</p>
           <div className="bp-tech-list"><span>Next.js</span><span>FastAPI</span><span>Git-backed wiki</span><span>FAISS</span><span>Local + cloud LLM</span><span>Docker Compose</span></div>
-          <p className="bp-smallprint">Architecture summary from verified project documentation. No performance, revenue, or customer-impact figures are claimed.</p>
+          <p className="bp-smallprint">The demo uses illustrative content. It does not connect to the prior team’s internal library.</p>
         </div>
       </section>
 

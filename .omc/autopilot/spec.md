@@ -165,3 +165,25 @@ In `~/dev/.worktrees/teregon-portfolio` only (never touch the dirty original che
 - Teregon Guide fallback and desktop hero fit are implemented in local commit `461e571`. `bun run ci` passes; Guide handler line coverage is 94.37%; service-offering line coverage is 100%.
 - Portfolio BrioBot, Briopedia, and BrioScope entries and original illustrative 3D covers are pushed in `00e6980` to the personal portfolio repository. Portfolio `bun run ci` passes (2,162 tests, 2 skipped, production build); Playwright passes (255 passed, 24 skipped). The personal Vercel check is successful and the live site shows all three entries after the projects section loads.
 - Teregon Guide is pushed at `461e571` and deployed to the personal Vercel project. `OPENROUTER_API_KEY` was verified against OpenRouter and set as a Vercel Secret for Preview and Production; `GUIDE_RATE_SECRET` is present in both; the three approved free model IDs are configured as a server-side Vercel Config value in both. Production `/api/guide` returned a streamed answer with HTTP 200. The stale key was replaced without exposing its value. GitHub CI passed; the production deployment is READY and aliases `teregonlabs.com`.
+
+# Service-card motion and local review (2026-11-06)
+
+## Goal
+Make all six homepage service offerings whole-card links to matching `/products.html#<id>` details. Fill each full card with a fine-grain aqua/green/blue particle field that gently swirls on desktop hover/focus, restrained 3D hover depth, scroll-linked text/art reveals, and a mobile swipe carousel. User explicitly wants local preview before commit, push, or production deployment.
+
+## Constraints
+- Preserve service facts, palette, keyboard focus, and readable copy.
+- Replace service-specific SVG illustrations and icons with a consistent green/blue particle field on every card.
+- Build the particle field in CSS/HTML; keep the existing assistant-ui `tw-shimmer` text highlight, with no copied composition or loading decoration.
+- Animate transform/opacity. Restrict 3D to fine-pointer desktop. Mobile uses native scroll-snap and a visible swipe cue. Reduced motion removes shimmer/reveal/3D while leaving all copy and art visible.
+
+## Disjoint packages
+1. `components/service-offerings.tsx`: stable IDs and hrefs, whole-card links, particle field, mobile swipe cue.
+2. `app/theme-subpages.css`: card grid/snap row, shared particle colors, hover swirl/depth/shimmer, scroll reveal, focus and reduced-motion states.
+3. `tests/service-offerings.test.js`, `docs/DESIGN.md`: assert all six cards link to existing detail anchors; document and test snap/motion/accessibility contracts.
+
+## Acceptance
+Exactly six whole-card links target real detail IDs. Desktop is a balanced 3-column grid; mobile is a snap carousel with cue and no page overflow. Motion uses transform/opacity and reduced-motion is static. Run `bun run ci` and `bun test --coverage tests/service-offerings.test.js` (retain 90%+ line coverage), then show desktop/mobile local preview. Do not commit, push, or deploy before user review.
+
+## Skill-catalog note
+`superai-skills` discovers installable skills only at `skills/<slug>/SKILL.md`, so nested `skills/ui/misc/` will not register. If the reusable shimmer recipe is added after UI review, place it at shallow `skills/ui-misc/SKILL.md` and verify catalog install discovery. The catalog tree has unrelated dirty submodules; do not stage or modify them.

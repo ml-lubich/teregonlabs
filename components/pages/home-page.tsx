@@ -1,6 +1,8 @@
 "use client";
 
-import Image from "next/image";
+import { OrderFlow } from "../order-flow";
+import { MeshIcon } from "../mesh-icon";
+import Image from "../loading-image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { useEffect, useRef, useState } from "react";
@@ -14,7 +16,7 @@ const capabilities = [
     number: "01",
     label: "KNOWLEDGE",
     title: "Make information accessible.",
-    copy: "Bring manuals, policies, and case history into one searchable, source-linked workspace.",
+    copy: "Search manuals, policies, and past cases together. Open the exact passage behind each answer.",
     image: "/assets/mesh/ai-workflow.webp",
     alt: "Three-dimensional mesh with luminous points moving across a flowing information landscape",
   },
@@ -22,7 +24,7 @@ const capabilities = [
     number: "02",
     label: "AUTOMATION",
     title: "Make workflows reliable.",
-    copy: "Gather context, run deterministic checks, and route uncertain steps to a person.",
+    copy: "Check each request against your rules and send exceptions to the person who can resolve them.",
     image: "/assets/mesh/support-automation.webp",
     alt: "Original support automation artwork representing a case moving through evidence checks",
   },
@@ -30,7 +32,7 @@ const capabilities = [
     number: "03",
     label: "INTELLIGENCE",
     title: "Make decisions informed.",
-    copy: "Connect data and expertise so teams can act with the right context in view.",
+    copy: "Group recurring issues across support conversations so your team can see what needs attention.",
     image: "/assets/mesh/software-architecture.webp",
     alt: "Original software architecture artwork representing connected business systems",
   },
@@ -48,37 +50,32 @@ const experienceLogos = [
 
 const heroHeadlines = [
   ["Intelligence for", "a complex world."],
-  ["Knowledge into", "better decisions."],
-  ["AI grounded in", "real evidence."],
-  ["Automation for", "human workflows."],
-  ["Software built", "around your team."],
-  ["Complex systems", "made clearer."],
   ["Support answers", "with sources."],
-  ["Better workflows", "built to last."],
+  ["Software built", "around your team."],
 ];
 
 const caseStudies = [
   {
     title: "Support automation",
     category: "PRIOR TEAM / SUPPORT AUTOMATION",
-    summary: "A support assistant built for a major water filtration manufacturer.",
-    detail: "A retrieval-grounded assistant for a major water filtration manufacturer, selected over a competing AI pilot.",
-    proof: { value: "≈ $2M ARR", label: "manufacturer company context during prior team work" },
-    image: "/assets/mesh/briobot.webp",
+    summary: "A support assistant selected over a competing AI pilot.",
+    detail: "The prior team reported about $2M in annual support savings. The manufacturer’s roughly $2M ARR was company context, not revenue attributable to the assistant.",
+    proof: { value: "≈ $2M / year", label: "prior team reported support savings" },
+    image: "/assets/mesh/support-triage.webp",
     alt: "Illustrative workflow mesh for support case evidence checks and human review",
-    href: "/demos/index.html",
-    deckHref: "/brio-bot-deck.html",
+    href: "/support-automation",
+    deckHref: "/support-automation-deck",
   },
   {
     title: "Support knowledge",
     category: "PRIOR TEAM / SUPPORT KNOWLEDGE",
     summary: "Keep support knowledge editable, searchable, and sourced.",
-    detail: "A git-backed wiki holds maintained guidance; FAISS retrieval brings relevant passages into a support chat with local or cloud model options.",
+    detail: "When guidance changes, a copied answer can go stale. Editors update one shared library. Reps see the relevant passage and can open the original before replying.",
     proof: { value: "≈ $200K", label: "prior team reported annual savings" },
-    image: "/assets/mesh/briopedia.webp",
+    image: "/assets/mesh/support-knowledge.webp",
     alt: "Illustrative knowledge book connected to source documents",
-    href: "/demos/index.html",
-    deckHref: "/briopedia-deck.html",
+    href: "/support-knowledge",
+    deckHref: "/support-knowledge-deck",
   },
   {
     title: "Support operations",
@@ -86,7 +83,7 @@ const caseStudies = [
     summary: "See recurring support issues across customer conversations.",
     detail: "A shared view groups service events so teams can follow recurring customer issues over time.",
     proof: { value: "≈ $188K", label: "prior team reported annual savings" },
-    image: "/assets/mesh/brioscope.webp",
+    image: "/assets/mesh/support-operations.webp",
     alt: "Illustrative mesh grouping customer support events into issue patterns",
     href: contactHref("Discuss service intelligence"),
   },
@@ -103,83 +100,220 @@ function Reveal({ children, className = "" }: { children: ReactNode; className?:
   );
 }
 
+function SupportStory() {
+  const [age, setAge] = useState(8);
+  const [step, setStep] = useState(0);
+  const inPeriod = age <= 12;
+  const shape = step === 2 ? "globe" : step === 1 ? "orbit" : "drop";
+  const stages = [
+    ["Find the right source", "Model A · Warranty §2", "The standard warranty covers parts for 12 months from purchase. A technician must confirm the cause of failure."],
+    ["Build a grounded answer", "Draft reply · Based on §2", inPeriod
+      ? "Your pump is within the 12-month warranty period. Please send your receipt and serial number so our technician can check the fault."
+      : "The standard 12-month period has ended. If you bought an extended plan, please send the agreement so we can check your coverage."],
+    ["Route work to the right person", inPeriod ? "Technician review" : "Service plan review", inPeriod
+      ? "The technician gets the draft, warranty clause and purchase date together. They check the fault before approving a repair."
+      : "A specialist checks for extended coverage before quoting a repair. The draft stays on hold until review."],
+  ];
+  return (
+    <section className="support-story" id="support-demo" aria-labelledby="demo-title">
+      <div className="story-layout" data-period={inPeriod ? "standard" : "expired"}>
+        <div className="story-art">
+          <div className="story-model">
+            <MeshIcon key={age} label={`${shape} model`} shape={shape} />
+            <span aria-hidden="true">↔ Drag to rotate</span>
+          </div>
+          <div className="story-caption">
+            <p className="eyebrow">SUPPORT / INTERACTIVE EXAMPLE</p>
+            <h2 id="demo-title">“Is my repair covered?”</h2>
+            <p>Change the purchase date to see how the draft reply and review process change.</p>
+          </div>
+        </div>
+        <div className="story-console">
+          <div className="story-label">PUMP FAILURE / PURCHASE DATE</div>
+          <div className="story-options" role="group" aria-label="Time since purchase">
+            {[8, 16].map(months => <button key={months} aria-pressed={age === months}
+              onClick={() => { setAge(months); setStep(1); }}>{months} months ago</button>)}
+          </div>
+          <p className="story-status" role="status">
+            {inPeriod ? `${12 - age} months left on the warranty` : `Standard warranty ended ${age - 12} months ago`}
+          </p>
+          <div className="story-stages">
+            {stages.map(([title, label, text], i) => (
+              <div key={title}>
+                <button type="button" aria-expanded={step === i} aria-controls={`stage-${i}`} onClick={() => setStep(step === i ? -1 : i)}>
+                  <span>0{i + 1}</span>{title}<span aria-hidden="true">{step === i ? "−" : "+"}</span>
+                </button>
+                <div id={`stage-${i}`} hidden={step !== i} aria-live="polite">
+                  <strong>{label}</strong><p>{text}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+          <div className="story-links">
+            <a href="/demos">Open interactive demos ↗</a>
+            <Link href="/support-automation">Read the case study ↗</Link>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function WaterDropMotion() {
-  const stageRef = useRef<HTMLDivElement>(null);
-  const dropRef = useRef<HTMLSpanElement>(null);
-  const ringsRef = useRef<HTMLSpanElement[]>([]);
-
+  const pondRef = useRef<HTMLCanvasElement>(null);
+  const photoRef = useRef<HTMLImageElement>(null);
   useEffect(() => {
-    const stage = stageRef.current;
-    const drop = dropRef.current;
-    const rings = ringsRef.current;
-    if (!stage || !drop || rings.length === 0) return;
-
+    const canvas = pondRef.current;
+    const photo = photoRef.current;
+    if (!canvas || !photo) return;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const setRestingState = () => {
-      drop.style.opacity = "1";
-      drop.style.transform = "translate(-50%, -50%) rotate(-45deg) scale(.9)";
-      rings.forEach((ring, index) => {
-        ring.style.opacity = index === 0 ? ".7" : index === 1 ? ".38" : ".2";
-        ring.style.transform = `translate(-50%, -50%) scale(${1 + index * .22}, .62)`;
-      });
+    let visible = false;
+    let disposed = false;
+    let loading = false;
+    let pond: ReturnType<typeof import("../pond").createPond>;
+    const sync = () => {
+      const active = visible && !reducedMotion.matches && !document.hidden;
+      if (pond) pond.run(active);
+      else if (active && !loading && photo.naturalWidth) {
+        loading = true;
+        import("../pond").then(({ createPond }) => {
+          if (disposed) return;
+          pond = createPond(canvas, photo);
+          sync();
+        }).catch(() => { /* The forest photo remains visible. */ });
+      }
     };
-
-    if (reducedMotion.matches || !("animate" in drop)) {
-      setRestingState();
-      return;
-    }
-
-    const duration = 3600;
-    const fall = Math.round(Math.min(stage.clientHeight * 0.43, 180));
-    const animations: Animation[] = [drop.animate([
-      { offset: 0, opacity: 0, transform: "translate(-50%, -50%) translateY(-12px) rotate(-45deg) scale(.65)" },
-      { offset: 0.08, opacity: 1, transform: "translate(-50%, -50%) translateY(0) rotate(-45deg) scale(.85)" },
-      { offset: 0.55, opacity: 1, transform: `translate(-50%, -50%) translateY(${fall}px) rotate(-45deg) scale(.85)` },
-      { offset: 0.62, opacity: 0, transform: `translate(-50%, -50%) translateY(${fall + 12}px) rotate(-45deg) scale(.55)` },
-      { offset: 1, opacity: 0, transform: `translate(-50%, -50%) translateY(${fall + 12}px) rotate(-45deg) scale(.55)` },
-    ], { duration, iterations: Infinity, easing: "linear" })];
-
-    rings.forEach((ring, index) => {
-      const delay = index * 110;
-      animations.push(ring.animate([
-        { offset: 0, opacity: 0, transform: "translate(-50%, -50%) scale(.12, .12)" },
-        { offset: 0.56 + delay / duration, opacity: 0, transform: "translate(-50%, -50%) scale(.12, .12)" },
-        { offset: 0.64 + delay / duration, opacity: index === 0 ? .8 : .55, transform: "translate(-50%, -50%) scale(.72, .42)" },
-        { offset: 0.84 + delay / duration, opacity: 0, transform: "translate(-50%, -50%) scale(1.42, .78)" },
-        { offset: 1, opacity: 0, transform: "translate(-50%, -50%) scale(1.42, .78)" },
-      ], { duration, iterations: Infinity, easing: "ease-out" }));
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
     });
-
-    const onMotionChange = () => {
-      if (!reducedMotion.matches) return;
-      animations.forEach((animation) => animation.cancel());
-      setRestingState();
-    };
-    reducedMotion.addEventListener("change", onMotionChange);
+    function lost(event: Event) {
+      event.preventDefault();
+      pond?.run(false);
+      pond?.destroy();
+      pond = undefined;
+    }
+    function restored() {
+      loading = false;
+      sync();
+    }
+    observer.observe(canvas);
+    canvas.addEventListener("webglcontextlost", lost);
+    canvas.addEventListener("webglcontextrestored", restored);
+    photo.addEventListener("load", sync);
+    reducedMotion.addEventListener("change", sync);
+    document.addEventListener("visibilitychange", sync);
     return () => {
-      reducedMotion.removeEventListener("change", onMotionChange);
-      animations.forEach((animation) => animation.cancel());
+      disposed = true;
+      observer.disconnect();
+      canvas.removeEventListener("webglcontextlost", lost);
+      canvas.removeEventListener("webglcontextrestored", restored);
+      photo.removeEventListener("load", sync);
+      reducedMotion.removeEventListener("change", sync);
+      document.removeEventListener("visibilitychange", sync);
+      pond?.destroy();
     };
   }, []);
 
   return (
-    <div ref={stageRef} className="relative min-h-[300px] overflow-hidden rounded-[1.4rem] border border-white/15 shadow-[0_25px_70px_#07120e55] sm:min-h-[400px]">
-      <Image src="/assets/water-droplet-pond.webp" alt="A water droplet falling into a forest pond and forming ripples" fill sizes="(max-width: 767px) 100vw, 52vw" className="object-cover" />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#091b17e6] via-transparent to-[#0a181633]" />
-      <span ref={dropRef} aria-hidden="true" className="absolute left-1/2 top-[18%] z-10 h-6 w-6 rounded-bl-[70%] rounded-br-[50%] rounded-tl-[50%] rounded-tr-[8%] border border-[#c4e9f2] bg-[#7ac4d6]/90 shadow-[0_0_28px_#60b8cbcc]" />
-      {Array.from({ length: 3 }, (_, index) => <span key={index} ref={(element) => { if (element) ringsRef.current[index] = element; }} aria-hidden="true" className="absolute left-1/2 top-[61%] z-10 h-14 w-28 rounded-[50%] border border-[#a6dfec]/75 shadow-[0_0_20px_#55b0c766]" />)}
-      <span className="absolute bottom-5 left-5 z-20 font-mono text-[10px] uppercase tracking-[.15em] text-white/90 sm:bottom-7 sm:left-7">WATER / SERVICE SYSTEMS</span>
-      <span className="sr-only">The droplet falls, lands on the pond, and sends expanding ripples across the surface.</span>
+    <div className="relative min-h-[300px] overflow-hidden rounded-[1.4rem] border border-white/15 shadow-[0_25px_70px_#07120e55] sm:min-h-[400px]">
+      <Image ref={photoRef} src="/assets/water-droplet-pond.webp" alt="A water droplet falling into a forest pond and forming ripples" fill sizes="(max-width: 767px) 100vw, 52vw" className="object-cover" />
+      <canvas ref={pondRef} tabIndex={-1} role="button" aria-label="Make a ripple in the pond" className="peer absolute inset-0 h-full w-full touch-pan-y invisible opacity-0 data-active:visible data-active:cursor-crosshair focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-lime-200" />
+      <span aria-hidden="true" className="pointer-events-none absolute bottom-5 left-5 hidden rounded-full border border-white/30 bg-[#071c18bb] p-3 text-lime-100 peer-data-active:block">
+        <svg width="26" height="26" viewBox="0 0 28 28" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M5 9a6 6 0 1 1 12 0M7.5 8a3.6 3.6 0 1 1 7 0" opacity=".7" />
+          <path d="M9.4 16V7a1.6 1.6 0 0 1 3.2 0v7-2a1.7 1.7 0 0 1 3.4 0v2-1a1.7 1.7 0 0 1 3.4 0v2a1.7 1.7 0 0 1 3.4 0v3c0 5-2.5 8-7 8-3 0-5-1-7-4l-4-6c-.9-1.6 1-3.2 2.5-2Z" />
+        </svg>
+      </span>
     </div>
   );
 }
 
 export function HomePage() {
+  const [paused, setPaused] = useState(false);
   const [headlineIndex, setHeadlineIndex] = useState(0);
   const [headlinePhase, setHeadlinePhase] = useState("shown");
   const heroRef = useRef<HTMLElement>(null);
   const heroVisualRef = useRef<HTMLDivElement>(null);
   const heroMeshRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const canvas = heroMeshRef.current?.querySelector("canvas");
+    const ctx = canvas?.getContext("2d");
+    if (!canvas || !ctx) return;
+
+    const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    let visible = false;
+    let frame = 0;
+    let last = 0;
+    let time = 0;
+
+    function draw(now: number) {
+      if (!canvas || !ctx) return;
+      if (!motion.matches) frame = requestAnimationFrame(draw);
+      if (last && now - last < 32) return;
+      time += Math.min(now - last, 50) / 1000;
+      last = now;
+      const { width, height } = canvas;
+      ctx.clearRect(0, 0, width, height);
+      const columns = Math.ceil(width / 22);
+      let previous: number[][] = [];
+      for (let row = 0; row <= 26; row++) {
+        const z = row / 26;
+        const depth = 1 / (1.65 - z * .65);
+        const points = [];
+        ctx.beginPath();
+        for (let i = 0; i <= columns; i++) {
+          const x = i / columns - .5;
+          const wave = Math.sin(10*x + 4*z - time*.65) + .45*Math.cos(17*x - 6*z + time*.8);
+          const px = width * (.5 + x * depth * 1.7);
+          const py = height * (.38 + depth * (.42*z + .105*wave));
+          points.push([px, py]);
+          ctx.lineTo(px, py);
+          if (row && i % 2 === 0) {
+            ctx.lineTo(previous[i][0], previous[i][1]);
+            ctx.moveTo(px, py);
+          }
+        }
+        ctx.strokeStyle = "rgb(184 255 224 / " + (.16 + .48*Math.sin(Math.PI*z)) + ")";
+        ctx.stroke();
+        ctx.fillStyle = "#e1ffc0";
+        if (row % 5 === 0) {
+          for (let i = row % 8; i <= columns; i += 8) {
+            ctx.beginPath();
+            ctx.arc(points[i][0], points[i][1], 2.5, 0, 2*Math.PI);
+            ctx.fill();
+          }
+        }
+        previous = points;
+      }
+    }
+
+    const refresh = () => {
+      cancelAnimationFrame(frame);
+      if (!visible || document.hidden) return;
+      const scale = Math.min(devicePixelRatio, 2);
+      canvas.width = Math.round(canvas.clientWidth * scale);
+      canvas.height = Math.round(canvas.clientHeight * scale);
+      last = 0;
+      draw(performance.now());
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      refresh();
+    });
+    observer.observe(canvas);
+    window.addEventListener("resize", refresh);
+    document.addEventListener("visibilitychange", refresh);
+    motion.addEventListener("change", refresh);
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      window.removeEventListener("resize", refresh);
+      document.removeEventListener("visibilitychange", refresh);
+      motion.removeEventListener("change", refresh);
+    };
+  }, []);
 
   useEffect(() => {
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -200,7 +334,7 @@ export function HomePage() {
             schedule();
           }, 40);
         }, 280);
-      }, 3400);
+      }, 5800);
     };
     const stopForReducedMotion = () => {
       if (!motion.matches) return;
@@ -249,10 +383,15 @@ export function HomePage() {
       const bounds = hero.getBoundingClientRect();
       const x = (event.clientX - bounds.left) / bounds.width - 0.5;
       const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+      visual.style.setProperty("--pan-x", `${-x * 48}px`);
+      visual.style.setProperty("--pan-y", `${-y * 32}px`);
+      visual.style.setProperty("--glow-x", `${x * 100}%`);
+      visual.style.setProperty("--glow-y", `${y * 100}%`);
       visual.style.translate = `${x * -7}px ${y * -6}px`;
       mesh.style.translate = `${x * 13}px ${y * 10}px`;
     };
     const reset = () => {
+      for (const key of ["--pan-x", "--pan-y", "--glow-x", "--glow-y"]) visual.style.removeProperty(key);
       visual.style.translate = "0 0";
       mesh.style.translate = "0 0";
     };
@@ -269,12 +408,8 @@ export function HomePage() {
   return (
     <div className="w-full">
       <section ref={heroRef} className="hero hero-home">
-        <div ref={heroVisualRef} className="hero-visual" role="img" aria-label="Conceptual aerial view of a forest watershed">
-          <div ref={heroMeshRef} className="hero-flow-visual" aria-hidden="true">
-            <div className="hero-flow-card hero-flow-source"><span>01 / KNOWLEDGE</span><b>Find the right source</b><small>Product manuals · policies · case history</small></div>
-            <div className="hero-flow-card hero-flow-decision"><span>02 / GUIDANCE</span><b>Build a grounded answer</b><small>Context · evidence · business rules</small></div>
-            <div className="hero-flow-card hero-flow-review"><span>03 / ACTION</span><b>Route work to the right person</b><small>Review · escalation · clear ownership</small></div>
-          </div>
+        <div ref={heroVisualRef} className="hero-visual" role="img" aria-label="Highlands landscape with a flowing wire mesh">
+          <div ref={heroMeshRef} className="hero-flow-visual" aria-hidden="true"><canvas /></div>
           <div className="visual-shade" />
         </div>
 
@@ -286,30 +421,32 @@ export function HomePage() {
               <span className="hero-headline-accent">{heroHeadlines[headlineIndex][1]}</span>
             </span>
           </h1>
-          <p className="lede mt-7 max-w-[45ch] text-base leading-7 text-[#d2ddd4] sm:text-lg sm:leading-8">
-            Practical AI, automation, and custom software for small businesses—built by a small SF Bay Area studio, without big-consultancy overhead.
+          <p className="lede mt-7 max-w-[44ch] text-[1.0625rem] font-normal leading-[1.65] tracking-[-0.01em] text-[#dde7df] sm:text-[1.1875rem] sm:leading-[1.6]">
+            Practical AI, automation, and custom software for growing teams. Search your docs, draft sourced replies, and route edge cases to the right person.
           </p>
           <div className="hero-actions mt-8 flex flex-wrap items-center gap-5">
             <Link className="inline-flex min-h-14 items-center justify-between gap-8 rounded-md bg-[#e4ebdc] px-5 text-sm font-medium text-[#17271f] transition hover:-translate-y-0.5 hover:bg-white" href="#selected-work">Explore our work <span aria-hidden="true">↗</span></Link>
             <a className="inline-flex min-h-12 items-center gap-3 text-sm text-[#e3e9df] transition hover:text-[#c5d89e]" href={contactHref("Talk with Teregon")}>Start a conversation <span aria-hidden="true">↗</span></a>
           </div>
-          <p className="mt-12 font-mono text-[10px] uppercase tracking-[.14em] text-[#aab9aa]">SUPPORT · OPERATIONS · SOFTWARE</p>
         </div>
         <aside className="hero-proof" aria-label="Selected work and practice">
-          <Link className="hero-proof-card" href="/work.html">
-            <span className="hero-proof-kicker"><i aria-hidden="true" /> CLIENT WORK</span>
+          <Link className="hero-proof-card" href="/work">
+            <MeshIcon shape="globe" />
+            <span className="hero-proof-kicker">CLIENT WORK</span>
             <strong>ERIA + W3 Sourcing</strong>
             <span>Live websites and connected workflows</span>
             <b aria-hidden="true">↗</b>
           </Link>
           <Link className="hero-proof-card" href="#team-systems">
-            <span className="hero-proof-kicker"><i aria-hidden="true" /> PRIOR TEAM SYSTEMS</span>
+            <MeshIcon shape="orbit" />
+            <span className="hero-proof-kicker">PRIOR TEAM SYSTEMS</span>
             <strong>Support AI + knowledge</strong>
-            <span>Selected over a competing AI pilot</span>
+            <span>Source-linked support tools</span>
             <b aria-hidden="true">↗</b>
           </Link>
-          <Link className="hero-proof-card hero-proof-card-aqua" href="/water.html">
-            <span className="hero-proof-kicker"><i aria-hidden="true" /> WATER PRACTICE</span>
+          <Link className="hero-proof-card hero-proof-card-aqua" href="/water">
+            <MeshIcon shape="drop" />
+            <span className="hero-proof-kicker">WATER PRACTICE</span>
             <strong>Water operations</strong>
             <span>Support · service · watershed systems</span>
             <b aria-hidden="true">↗</b>
@@ -320,51 +457,42 @@ export function HomePage() {
       <section className="bg-[var(--forest)] px-5 pb-10 pt-3 text-[#f1f3ea] sm:px-8 lg:px-[8vw]" aria-labelledby="experience-logos-title">
         <div className="mx-auto grid max-w-[1320px] gap-5 border-t border-white/15 pt-6 md:grid-cols-[.7fr_1.3fr] md:items-center">
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-[.16em] text-[#c3d5a8]">The experience behind Teregon Labs</p>
-            <h2 id="experience-logos-title" className="mt-2 text-lg font-medium tracking-[-.03em]">Prior team work and collaborations.</h2>
-            <p className="mt-2 max-w-[44ch] text-xs leading-5 text-[#c6d2c5]">These logos reflect prior team experience and collaborations, not Teregon Labs clients. Teregon’s client work is shown separately.</p>
+            <p className="font-mono text-[10px] uppercase tracking-[.16em] text-[#c3d5a8]">TEAM EXPERIENCE</p>
+            <h2 id="experience-logos-title" className="mt-2 text-lg font-medium tracking-[-.03em]">Where our team has worked.</h2>
+            <p className="mt-2 max-w-[44ch] text-xs leading-5 text-[#c6d2c5]">Prior team experience and collaborations, not Teregon Labs clients.</p>
           </div>
-          <div className="flex flex-wrap items-center justify-start gap-x-7 gap-y-5 md:justify-end" aria-label="Selected prior team experience and collaborations">
-            {experienceLogos.map((logo) => (
-              <Image
-                key={logo.name}
-                src={logo.src}
-                alt={logo.name}
-                width={logo.width}
-                height={logo.height}
-                unoptimized
-                className={`h-7 w-auto max-w-[120px] object-contain opacity-75 transition-opacity hover:opacity-100 sm:h-8 ${logo.tone === "mono" ? "brightness-0 invert" : ""}`}
-              />
-            ))}
+          <div className="experience-reel" data-paused={paused}>
+            <div className="logo-window">
+              <div className="logo-track">
+                {[0, 1].map(copy => (
+                  <div className="logo-set" key={copy} aria-hidden={copy === 1}>
+                    {experienceLogos.map(logo => (
+                      <Image key={logo.name} src={logo.src} alt={logo.name} width={logo.width}
+                        height={logo.height} loading="eager" unoptimized className={logo.tone} />
+                    ))}
+                  </div>
+                ))}
+              </div>
+            </div>
+            <button type="button" aria-label={paused ? "Play logos" : "Pause logos"}
+              onClick={() => setPaused(!paused)}>{paused ? "▶" : "Ⅱ"}</button>
           </div>
         </div>
       </section>
 
-      <section className="bg-[var(--paper)] px-5 py-12 sm:px-8 md:py-16 lg:px-[8vw]">
-        <Reveal>
-          <div className="mx-auto grid max-w-[1320px] gap-8 md:grid-cols-[.65fr_1.35fr] md:gap-12">
-            <p className="font-mono text-[10px] uppercase tracking-[.16em] text-[var(--muted)]">WHAT WE BUILD</p>
-            <div>
-              <h2 className="max-w-[16ch] text-4xl font-medium leading-[1.02] tracking-[-.07em] sm:text-5xl md:text-6xl">Knowledge into action.</h2>
-              <div className="mt-6 flex flex-col justify-between gap-6 md:flex-row md:items-end">
-                <p className="max-w-[68ch] text-[15px] leading-7 text-[var(--muted)]">From product questions to Salesforce cases, we connect the source material, business rules, and systems a team needs to finish the job.</p>
-                <Link className="shrink-0 border-b border-[var(--line)] pb-2 text-sm hover:text-[var(--water-deep)]" href="/approach.html">How we work <span className="ml-3 text-[var(--moss)]">↗</span></Link>
-              </div>
-            </div>
-          </div>
-        </Reveal>
-      </section>
+      <SupportStory />
+      <OrderFlow />
 
       <section className="bg-[#e9ede4] px-5 py-12 sm:px-8 md:py-16 lg:px-[8vw]" aria-labelledby="capabilities-title">
         <div className="mx-auto max-w-[1320px]">
           <Reveal className="mb-10 flex flex-col justify-between gap-5 md:flex-row md:items-end">
-            <div><p className="mb-4 font-mono text-[10px] uppercase tracking-[.16em] text-[var(--muted)]">WHAT WE BUILD</p><h2 id="capabilities-title" className="max-w-[18ch] text-4xl font-medium leading-[1.02] tracking-[-.07em] sm:text-5xl">From complexity to clarity.</h2></div>
-            <Link className="border-b border-[var(--line)] pb-2 text-sm" href="/work.html">All capabilities <span className="ml-3 text-[var(--moss)]">↗</span></Link>
+            <div><p className="mb-4 font-mono text-[10px] uppercase tracking-[.16em] text-[var(--muted)]">WHAT WE BUILD</p><h2 id="capabilities-title" className="max-w-[18ch] text-4xl font-medium leading-[1.02] tracking-[-.07em] sm:text-5xl">What your team can do.</h2></div>
+            <Link className="border-b border-[var(--line)] pb-2 text-sm" href="/work">All capabilities <span className="ml-3 text-[var(--moss)]">↗</span></Link>
           </Reveal>
           <div className="grid gap-4 md:grid-cols-3">
             {capabilities.map((capability) => (
-              <Reveal key={capability.number} className="h-full">
-                <Link href={`/work.html#${capability.number === "01" ? "ai" : capability.number === "02" ? "data" : "build"}`} className="group flex h-full flex-col overflow-hidden rounded-xl border border-[var(--line)] bg-[var(--paper)] transition duration-500 hover:-translate-y-1 hover:shadow-[0_18px_48px_#18231d14]">
+              <Reveal key={capability.number} className="h-full scroll-panel">
+                <Link href={`/work#${capability.number === "01" ? "ai" : capability.number === "02" ? "data" : "build"}`} {...cardMotion} className="capability-card group flex h-full flex-col overflow-hidden rounded-xl border border-[var(--line)] bg-[#102a28] transition duration-500 hover:-translate-y-1 hover:shadow-[0_18px_48px_#18231d14]">
                   <div className="relative aspect-[1.8] overflow-hidden bg-[linear-gradient(145deg,#122823,#17343a)]">
                     <Image src={capability.image} alt={capability.alt} fill sizes="(max-width: 767px) 100vw, 33vw" className="object-cover transition duration-700 group-hover:scale-[1.035]" />
                     <span className="absolute left-4 top-4 rounded-full border border-white/20 bg-[#10231dbb] px-3 py-2 font-mono text-[9px] tracking-[.12em] text-[#e7eddf]">{capability.number} / {capability.label}</span>
@@ -394,15 +522,15 @@ export function HomePage() {
       <section id="selected-work" className="scroll-mt-24 bg-[var(--paper)] px-5 py-12 sm:px-8 md:py-16 lg:px-[8vw]" aria-labelledby="projects-title">
         <div className="mx-auto max-w-[1320px]">
           <Reveal className="mb-10 flex flex-col justify-between gap-5 md:flex-row md:items-end">
-            <div><p className="mb-4 font-mono text-[10px] uppercase tracking-[.16em] text-[var(--muted)]">LIVE CLIENT BUILDS</p><h2 id="projects-title" className="max-w-[15ch] text-4xl font-medium leading-[1.02] tracking-[-.07em] sm:text-5xl md:text-6xl">Websites built for the business behind them.</h2></div>
-            <p className="max-w-[40ch] text-sm leading-6 text-[var(--muted)]">ERIA Events and W3 Sourcing are live builds. Each has its own case study and public site.</p>
+            <div><p className="mb-4 font-mono text-[10px] uppercase tracking-[.16em] text-[var(--muted)]">LIVE CLIENT BUILDS</p><h2 id="projects-title" className="max-w-[15ch] text-4xl font-medium leading-[1.02] tracking-[-.07em] sm:text-5xl md:text-6xl">Two businesses, two live sites.</h2></div>
+            <p className="max-w-[40ch] text-sm leading-6 text-[var(--muted)]">Explore how ERIA handles venue inquiries and how W3 Sourcing connects founders with executive recruiters.</p>
           </Reveal>
           <div className="grid gap-5 lg:grid-cols-2">
             <Reveal className="h-full">
               <ProjectCard
                 title="ERIA Events"
                 url="https://www.eria.co/"
-                caseHref="/eria.html"
+                caseHref="/eria"
                 image="/assets/project-eria.jpg"
                 alt="Screenshot of the live ERIA Events website"
                 eyebrow="HOSPITALITY & EVENTS / LIVE CLIENT BUILD"
@@ -430,13 +558,13 @@ export function HomePage() {
       <section id="team-systems" className="bg-[#e8ede4] px-5 py-12 sm:px-8 md:py-16 lg:px-[8vw]" aria-labelledby="team-systems-title">
         <div className="mx-auto max-w-[1320px]">
           <Reveal className="mb-8 grid gap-5 md:grid-cols-[1fr_.65fr] md:items-end">
-            <div><p className="mb-4 font-mono text-[10px] uppercase tracking-[.16em] text-[var(--muted)]">PRIOR TEAM PRODUCT EXPERIENCE</p><h2 id="team-systems-title" className="max-w-[16ch] text-4xl font-medium leading-[1.02] tracking-[-.07em] sm:text-5xl">Selected engineering experience.</h2></div>
+            <div><p className="mb-4 font-mono text-[10px] uppercase tracking-[.16em] text-[var(--muted)]">PRIOR TEAM PRODUCT EXPERIENCE</p><h2 id="team-systems-title" className="max-w-[16ch] text-4xl font-medium leading-[1.02] tracking-[-.07em] sm:text-5xl">Inside three support systems.</h2></div>
             <p className="text-sm leading-6 text-[var(--muted)]">Prior team product experience. These systems inform our work today; they were not Teregon client engagements.</p>
           </Reveal>
           <div className="grid gap-4 lg:grid-cols-3">
             {caseStudies.map((study) => (
-              <Reveal key={study.title} className="h-full">
-                <article className="group flex h-full flex-col overflow-hidden rounded-xl border border-[var(--line)] bg-[var(--paper)]">
+              <Reveal key={study.title} className="h-full scroll-panel">
+                <article {...cardMotion} className="group flex h-full flex-col overflow-hidden rounded-xl border border-[var(--line)] bg-[var(--paper)]">
                   <div className="relative aspect-[1.32] overflow-hidden bg-[#142923]">
                     <Image src={study.image} alt={study.alt} fill sizes="(max-width: 1023px) 100vw, 33vw" className="object-cover transition duration-700 group-hover:scale-[1.04]" />
                     <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0b1712cc] to-transparent px-4 pb-4 pt-12 font-mono text-[9px] uppercase tracking-[.12em] text-white/85">{study.category}</span>
@@ -447,7 +575,7 @@ export function HomePage() {
                     <p className="mt-3 text-sm leading-6 text-[var(--muted)]">{study.detail}</p>
                     {study.proof && <div className="mt-5 flex items-baseline gap-3 border-y border-[var(--line)] py-3"><strong className="text-3xl font-medium tracking-[-.06em]">{study.proof.value}</strong><span className="font-mono text-[9px] uppercase tracking-[.12em] text-[var(--muted)]">{study.proof.label}</span></div>}
                     <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 pt-5">
-                      <Link className="border-b border-[var(--line)] pb-2 text-sm" href={study.href}>{study.title === "Support operations" ? "Discuss a similar system" : study.title.startsWith("Support") ? "Try the interactive demo" : "Read the case study"} <span className="ml-2 text-[var(--moss)]">↗</span></Link>
+                      <Link className="border-b border-[var(--line)] pb-2 text-sm" href={study.href}>{study.title === "Support operations" ? "Discuss a similar system" : "Read the case study"} <span className="ml-2 text-[var(--moss)]">↗</span></Link>
                       {study.deckHref && <Link className="border-b border-[var(--line)] pb-2 text-sm" href={study.deckHref}>View presentation <span className="ml-2 text-[var(--moss)]">↗</span></Link>}
                     </div>
                   </div>
@@ -464,7 +592,7 @@ export function HomePage() {
             <p className="mb-4 font-mono text-[10px] uppercase tracking-[.16em] text-[#c3d5a8]">TEREGON AQUA / WATER PRACTICE</p>
             <h2 id="aqua-title" className="max-w-[12ch] text-4xl font-medium leading-[1.02] tracking-[-.07em] sm:text-5xl md:text-6xl">AI for water-product service.</h2>
             <p className="mt-5 max-w-[49ch] text-sm leading-7 text-[#cbd6cb]">We configure support automation for filtration and appliance teams: search product manuals, retrieve policy, draft evidence-based replies, and review recurring service questions.</p>
-            <Link className="mt-7 inline-flex min-h-12 items-center gap-8 rounded-md border border-white/30 px-5 text-sm transition hover:border-[#bed19e] hover:text-[#d1e0b7]" href="/water.html">Explore Teregon Aqua <span aria-hidden="true">↗</span></Link>
+            <Link className="mt-7 inline-flex min-h-12 items-center gap-8 rounded-md border border-white/30 px-5 text-sm transition hover:border-[#bed19e] hover:text-[#d1e0b7]" href="/water">Explore Teregon Aqua <span aria-hidden="true">↗</span></Link>
           </Reveal>
           <Reveal><WaterDropMotion /></Reveal>
         </div>
@@ -514,7 +642,7 @@ function ProjectCard({ title, url, caseHref, image, alt, eyebrow, body, tags, st
   stack: string;
 }) {
   return (
-    <article className="h-full overflow-hidden rounded-xl border border-[var(--line)] bg-[#f7f8f2] transition duration-500 hover:-translate-y-1 hover:shadow-[0_18px_48px_#18231d14]">
+    <article {...cardMotion} className="h-full overflow-hidden rounded-xl border border-[var(--line)] bg-[#f7f8f2] transition duration-500 hover:-translate-y-1 hover:shadow-[0_18px_48px_#18231d14]">
       <a href={url} target="_blank" rel="noreferrer" className="group relative block aspect-[1.8] overflow-hidden bg-[#142923]" aria-label={`Visit the live ${title} website`}>
         <Image src={image} alt={alt} fill sizes="(max-width: 1023px) 100vw, 50vw" className="object-cover transition duration-700 group-hover:scale-[1.035]" />
         <span className="absolute bottom-4 right-4 rounded-md bg-[#11231bbd] px-3 py-2 font-mono text-[9px] uppercase tracking-[.12em] text-white">LIVE / {title.toUpperCase()} ↗</span>
@@ -535,3 +663,16 @@ function ProjectCard({ title, url, caseHref, image, alt, eyebrow, body, tags, st
     </article>
   );
 }
+
+const cardMotion = {
+  onPointerMove({currentTarget: card, pointerType, clientX, clientY}: React.PointerEvent<HTMLElement>) {
+    if (pointerType !== "mouse" || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const rect = card.getBoundingClientRect();
+    card.style.setProperty("--mx", String((clientX - rect.left) / rect.width));
+    card.style.setProperty("--my", String((clientY - rect.top) / rect.height));
+  },
+  onPointerLeave({currentTarget: card}: React.PointerEvent<HTMLElement>) {
+    card.style.removeProperty("--mx");
+    card.style.removeProperty("--my");
+  },
+};

@@ -18,14 +18,14 @@ Use confident editorial hierarchy, strong project proof, composed photography or
 - The homepage identifies practical AI, automation, and custom software for small businesses in direct language, gives concrete examples, and distinguishes live client builds from prior team experience and illustrative concepts. Each service offering card is one keyboard-accessible link to its detailed service anchor; on phones the cards use a native horizontal snap row with a visible swipe cue.
 - Service cards use one shared fine-grain field of green and blue particles across the full card rather than individual service illustrations. The field rests in a stable composition and drifts into a slow swirl on desktop hover or keyboard focus. Keep it low-contrast behind readable copy, static on touch, and still when reduced motion is requested. Shimmer can emphasize the service title; do not animate copy in a way that delays reading.
 - The six service offerings explain their use cases and typical deliverables. Each card uses the same decorative CSS particle field, with restrained hover/reveal motion. The Products hero uses a compact two-column layout with a custom service map; service rows reveal gently on scroll, with clear anchor links and reduced-motion support.
-- `/work.html` capability panels use actual local visual assets with descriptive alt text and an explicit illustrative label when artwork is conceptual. Never leave pale blank art panels.
+- `/work` capability panels use actual local visual assets with descriptive alt text and an explicit illustrative label when artwork is conceptual. Never leave pale blank art panels.
 - Do not reuse the same image between homepage capability cards and case-study cards; give each story its own visual asset.
 - Scenario and service-flow sections use a deliberate desktop content grid, readable step copy, and a stacked mobile layout; their active Next stylesheet must own the styles.
 - The homepage hero headline is fully visible at desktop widths from 1024px through ultrawide and at mobile widths; no line is clipped by its container or the hero art. It may rotate among concise descriptions of Teregon's work with a restrained opacity/translate transition, a stable reserved height, a clear static accessible label, and a static first phrase when reduced motion is requested. Pointer parallax runs only on desktop fine pointers with motion enabled.
 - Navigation remains compact, keyboard accessible, and touch friendly. Content order and legibility take priority over decorative composition on small screens.
 - Navigation links show a clear active state and a short underline/arrow response on hover and keyboard focus. Keep the shared header visually anchored during route changes; animate route content with a brief opacity and small vertical shift, and disable motion for reduced-motion preferences. Mobile navigation must remain touch-sized and close after choosing a destination.
 - On the homepage, use a full-bleed hero, put navigation over the image, and keep a forest-green canvas behind it so no paper-white gutters frame the header. Keep the mobile menu simple and its links touch-sized. Other pages retain their own surface colors and navigation treatment.
-- Give the homepage hero a compact proof stack on desktop and a horizontal, touch-scrollable proof row on mobile. Keep every card within the viewport, use concise labels and verified project names, and keep live client builds distinct from prior team product work; do not use unsupported performance metrics.
+- Give the homepage hero a compact proof row on desktop and a horizontal, touch-scrollable proof row on mobile. Keep every card within the viewport, use concise labels and verified project names, and keep live client builds distinct from prior team product work; do not use unsupported performance metrics.
 - Small labels and footer text on pale backgrounds must retain readable text contrast.
 - Use motion on opacity and transforms, preserve reduced-motion preferences, and avoid layout shifts. No new animation dependency without measured need.
 
@@ -35,22 +35,22 @@ Use the existing `bun run ci` gate. Add regression tests for service copy, actua
 
 ## Products and project stories
 
-- `/products.html` lists Teregon Aqua, Oasis, Aquifer, Zephyr, Equinox, and Terra. Describe each as a configurable service, with its intended use, likely inputs, deliverables, and human review or operating boundary. State that these are not standalone off-the-shelf products.
+- `/products` lists Teregon Aqua, Oasis, Aquifer, Zephyr, Equinox, and Terra. Describe each as a configurable service, with its intended use, likely inputs, deliverables, and human review or operating boundary. State that these are not standalone off-the-shelf products.
 - Link Products from the shared desktop and mobile navigation. The disclosure must work with keyboard and touch, expose its state accessibly, preserve visible focus, and fit narrow viewports without clipping.
-- ERIA, W3 Sourcing, BrioBot, and Briopedia project stories may use ordered timeline steps to explain the verified sequence from need through implementation and use. Do not invent dates; label undated sequences as steps or phases.
-- Keep live client website work distinct from prior Brio team experience. Do not imply BrioBot or Briopedia were Teregon client engagements.
+- ERIA and W3 Sourcing project stories may use ordered timeline steps to explain the verified sequence from need through implementation and use. Do not invent dates; label undated sequences as steps or phases.
+- Keep live client website work distinct from prior-team systems. Describe prior systems by their capability, not by their former product or employer brand names.
 - Do not invent or misattribute client results. Prior team experience includes user-reported context of approximately $2M ARR for a major water filtration manufacturer, approximately $2M in annual support savings from a retrieval-grounded assistant selected over a competing AI pilot, and approximately $200K and $188K in annual savings from other prior-team systems. Label these as prior team reports, never as Teregon client outcomes; the ARR figure is company context, not a product result.
 - Timelines must remain readable without animation, avoid horizontal overflow, and stack naturally on mobile. Reveals may use opacity and transform only; honor `prefers-reduced-motion` with an immediate static presentation and keep mobile motion low-compute.
 - Add focused regression tests for the Products route and metadata, all six offering descriptions, navigation accessibility, project-story timeline coverage, and revenue-attribution wording. Keep `bun run ci` as the repository verification gate.
 
 ## Case-study presentations and ERIA
 
-- BrioBot and Briopedia each have a dedicated, Teregon-styled presentation route with an editable HTML source and a downloadable PDF generated from that source. Keep the presentations useful on screen and cleanly paginated in print.
+- Support automation and support knowledge each have a dedicated, Teregon-styled presentation route with an editable HTML source and a downloadable PDF generated from that source. Keep the presentations useful on screen and cleanly paginated in print.
 - Use a clear story arc: operating context, workflow, architecture and controls, known limits, and what the experience informs at Teregon. Use verified implementation details; avoid unsupported customer, performance, or financial outcomes.
-- Label BrioBot and Briopedia as prior Brio team product experience, not Teregon client work. Do not attribute company revenue figures to either product.
-- Briopedia visuals must remain original illustrations or public, authorized captures. Never expose authenticated product UI, private portal URLs, customer records, or internal-only screenshots.
+- Label these systems as prior team experience, not Teregon client work. Present ARR as company context only; attribute the reported annual support savings to the prior assistant and keep the separate ~$200K and ~$188K savings labeled as prior-team reports.
+- Keep prior-system visuals as original illustrations or public, authorized captures. Never expose authenticated product UI, private portal URLs, customer records, or internal-only screenshots.
 - ERIA is a live client website case study linked to its public production site. Public screenshots may illustrate the venue and event experience. Describe content management, private workflows, or automation only when supported by project records; do not publish portal URLs or private screens.
-- Keep ERIA and W3 Sourcing clearly distinct from prior Brio team projects. Company-level financial context must remain explicitly sourced and must not imply project causation or return.
+- Keep ERIA and W3 Sourcing clearly distinct from prior-team systems. Company-level financial context must remain explicitly sourced and must not imply project causation or return.
 - Flock Safety may inform general hierarchy, clarity, and interaction pacing. Teregon must keep its own compositions, wording, assets, and visual identity.
 - Case-study motion should support the story rather than delay reading. PDFs must remain understandable without animation, and print styles must honor reduced-motion and accessibility requirements.
 
@@ -63,7 +63,29 @@ Use the existing `bun run ci` gate. Add regression tests for service copy, actua
 
 ## Aqua experience and Guide interaction
 
-- `/water.html` keeps the Teregon forest palette while using a distinct water-practice hero, a three-capability overview, and a realistic illustrative support workspace. The workspace lets visitors switch among example cases and see retrieved sources, a proposed response, and its human-review state.
+- `/water` keeps the Teregon forest palette while using a distinct water-practice hero, a three-capability overview, and a realistic illustrative support workspace. The workspace lets visitors switch among example cases and see retrieved sources, a proposed response, and its human-review state.
 - Capability cards show small interface previews for support automation, connected knowledge, and case review; the illustrative review control changes state locally and never submits a case update.
 - Label the support workspace as illustrative. Do not imply that its sample cases are deployed or attribute customer outcomes without project evidence.
 - The Guide opens with a useful welcome state and short suggested questions, keeps the input available after errors, and offers a direct retry. Keep its starter prompts within Teregon's current public scope.
+
+The homepage pairs the Highlands photograph and a transparent animated wire mesh with three illustrated proof links. The example below shows how a support question progresses from source lookup to human review. The mesh is decorative and represents no measured data.
+
+The prior experience marquee pauses on hover or by button. Wireframe icons rotate as cards enter view and respond to hover. Reduced motion shows static icons and a wrapped logo list.
+
+The Approach page illustrates discovery, implementation, and review with scroll-driven panels and rotating examples. Shared mesh icons and gradient lighting connect the homepage and Approach. Keep the photo visible and motion optional.
+
+Shared navigation uses a forest header, a lime contact button and consistent side margins. The homepage keeps the natural landscape visible above a row of project links. Work pairs each capability with a concrete example. About leads with the team, Aqua with water photography and Products with a service map.
+
+Public case-study images use support-triage, support-knowledge and support-operations filenames across pages, demos and decks.
+
+The homepage warranty example pairs draggable wireframes that change with each step with a local, interactive review. Changing the purchase age changes the suggested response. Sample terms are illustrative. No customer data or replies leave the page. The landscape and wire mesh move at separate rates on scroll. Reduced motion keeps the artwork still.
+
+Each Products summary has a distinct Blender wireframe below it. Regenerate the geometry with `blender -b --factory-startup --python-exit-code 1 -P scripts/product_meshes.py`. The shared canvas renderer rotates visible meshes on scroll and holds a still pose for reduced motion. Approach and the homepage support example use layered gradients and high-contrast type. Both purchase dates and the active step must be visually distinct.
+
+Use clean Next routes in navigation and crawler files. Preserve old HTML bookmarks with redirects. The homepage capability, client and prior-team sections use dark layered surfaces. Large wireframes support dragging, tapping, arrow keys and Home to reset. Keep vertical touch scrolling and reduced motion. Small artwork inside links stays decorative.
+
+Public page URLs use extensionless paths, including /demos. Legacy HTML bookmarks redirect permanently to their clean paths.
+
+The Products hero previews one service at a time with direct links to its details. Hover accelerates the mesh, and a flick coasts to rest. The homepage pond uses an interactive WebGL surface with a still image fallback. The order flow shows stock checks, exceptions, filter orders and part lookup using examples. Approach follows a warranty claim and offers an illustrative time estimate. The Guide shows typing dots until the first streamed text arrives. Loading placeholders and navigation fades respect reduced motion.
+
+Keep navigation interactive while a page streams. Show a lightweight skeleton only for pending routes, with no forced delay. Portraits and other page images use a shimmer behind the image until loading succeeds or fails. Honor reduced motion with static placeholders and immediate page changes. Keep press feedback local to the control.

@@ -9,17 +9,17 @@ import unittest
 ROOT = Path(os.environ.get("TEREGON_SITE_ROOT", Path(__file__).resolve().parents[1]))
 ROUTES = {
     "/": "app/page.tsx",
-    "/work.html": "app/work.html/page.tsx",
-    "/approach.html": "app/approach.html/page.tsx",
-    "/about.html": "app/about.html/page.tsx",
-    "/water.html": "app/water.html/page.tsx",
-    "/products.html": "app/products.html/page.tsx",
-    "/briobot.html": "app/briobot.html/page.tsx",
-    "/briopedia.html": "app/briopedia.html/page.tsx",
-    "/pitch-deck.html": "app/pitch-deck.html/page.tsx",
-    "/eria.html": "app/eria.html/page.tsx",
-    "/brio-bot-deck.html": "app/brio-bot-deck.html/page.tsx",
-    "/briopedia-deck.html": "app/briopedia-deck.html/page.tsx",
+    "/work": "app/work/page.tsx",
+    "/approach": "app/approach/page.tsx",
+    "/about": "app/about/page.tsx",
+    "/water": "app/water/page.tsx",
+    "/products": "app/products/page.tsx",
+    "/support-automation": "app/support-automation/page.tsx",
+    "/support-knowledge": "app/support-knowledge/page.tsx",
+    "/pitch-deck": "app/pitch-deck/page.tsx",
+    "/eria": "app/eria/page.tsx",
+    "/support-automation-deck": "app/support-automation-deck/page.tsx",
+    "/support-knowledge-deck": "app/support-knowledge-deck/page.tsx",
 }
 
 
@@ -58,22 +58,22 @@ def png_dimensions(data):
 class TeregonSiteContract(unittest.TestCase):
     def test_products_route_is_discoverable_in_sitemap_and_crawler_summaries(self):
         sitemap = source("public/sitemap.xml")
-        self.assertIn("https://teregonlabs.com/products.html", sitemap)
+        self.assertIn("https://teregonlabs.com/products", sitemap)
         for path in ("public/llms.txt", "public/llms-full.txt"):
             with self.subTest(document=path):
                 content = source(path).lower()
-                self.assertTrue("https://teregonlabs.com/products.html" in content, f"{path} must link to Products")
+                self.assertTrue("https://teregonlabs.com/products" in content, f"{path} must link to Products")
                 for offering in ("teregon aqua", "teregon oasis", "teregon aquifer", "teregon zephyr", "teregon equinox", "teregon terra"):
                     self.assertTrue(offering in content, f"{path} must list {offering}")
                 self.assertTrue("not standalone" in content, f"{path} must say offerings are configured services")
 
     def test_products_page_describes_six_configured_offerings_and_has_canonical_route(self):
-        self.assertTrue((ROOT / "app/products.html/page.tsx").is_file(), "Products route has not been added")
-        route = source("app/products.html/page.tsx")
+        self.assertTrue((ROOT / "app/products/page.tsx").is_file(), "Products route has not been added")
+        route = source("app/products/page.tsx")
         self.assertTrue((ROOT / "components/pages/products-page.tsx").is_file(), "Products page component has not been added")
         page = source("components/pages/products-page.tsx").lower()
         offering_data = source("components/service-offerings.tsx").lower()
-        self.assertTrue('canonical: "/products.html"' in route, "Products route must set its canonical URL")
+        self.assertTrue('canonical: "/products"' in route, "Products route must set its canonical URL")
         for offering in ("teregon aqua", "teregon oasis", "teregon aquifer", "teregon zephyr", "teregon equinox", "teregon terra"):
             with self.subTest(offering=offering):
                 self.assertTrue(offering in offering_data, f"Products data missing {offering}")
@@ -88,14 +88,14 @@ class TeregonSiteContract(unittest.TestCase):
         styles = source("components/pages/products-page.module.css")
         self.assertIn('className={styles.heroVisual}', page)
         self.assertIn('href={`#${serviceDetails[index].id}`}', page)
-        self.assertIn('href="/water.html"', page)
+        self.assertIn('href="/water"', page)
         self.assertIn("animation-timeline: view()", styles)
         self.assertIn("prefers-reduced-motion: reduce", styles)
         self.assertIn("@media (max-width: 620px)", styles)
 
     def test_products_navigation_is_linked_and_accessible(self):
         shell = source("components/site-header.tsx")
-        self.assertTrue('href="/products.html"' in shell, "Shared navigation must link to Products")
+        self.assertTrue('href="/products"' in shell, "Shared navigation must link to Products")
         self.assertTrue('className="products-dropdown" ref={productsMenu}' in shell, "Products menu must have a route-aware disclosure")
         self.assertTrue("<summary" in shell and 'aria-label="Main navigation"' in shell, "Products disclosure must sit in the labeled navigation")
 
@@ -172,7 +172,7 @@ class TeregonSiteContract(unittest.TestCase):
 
     def test_capability_art_uses_original_raster_assets_and_no_svg_diagrams(self):
         home = source("components/pages/home-page.tsx")
-        self.assertIn("/assets/mesh/briobot.webp", home)
+        self.assertIn("/assets/mesh/support-triage.webp", home)
         self.assertIn("/assets/mesh/software-architecture.webp", home)
         self.assertNotIn("<svg", home)
         self.assertNotIn("<svg", source("components/pages/products-page.tsx"))
@@ -216,7 +216,7 @@ class TeregonSiteContract(unittest.TestCase):
 
     def test_work_capability_panels_use_real_local_images_and_descriptive_alts(self):
         work = source("components/pages/work-page.tsx")
-        for asset in ("/assets/mesh/ai-workflow.webp", "/assets/mesh/brioscope.webp", "/assets/project-w3sourcing.jpg", "/assets/water-droplet-pond.webp"):
+        for asset in ("/assets/mesh/ai-workflow.webp", "/assets/mesh/support-operations.webp", "/assets/project-w3sourcing.jpg", "/assets/water-droplet-pond.webp"):
             with self.subTest(asset=asset):
                 self.assertIn(asset, work)
         self.assertIn("Illustrative", work)
@@ -229,8 +229,10 @@ class TeregonSiteContract(unittest.TestCase):
         self.assertIn("PRIOR TEAM / SUPPORT AUTOMATION", home)
         self.assertIn("not Teregon client engagements", home)
         self.assertNotIn("approximately $240K", home)
-        self.assertIn('value: "≈ $2M ARR"', home)
-        self.assertIn('label: "manufacturer company context during prior team work"', home)
+        self.assertIn('value: "≈ $2M / year"', home)
+        self.assertIn('label: "prior team reported support savings"', home)
+        self.assertIn("manufacturer’s roughly $2M ARR was company context", home)
+        self.assertIn("not revenue attributable to the assistant", home)
         self.assertIn('value: "≈ $200K"', home)
         self.assertIn('value: "≈ $188K"', home)
         self.assertIn("prior team reported annual savings", home)
@@ -249,9 +251,9 @@ class TeregonSiteContract(unittest.TestCase):
         home = source("components/pages/home-page.tsx")
         for asset, alt in (
             ("/assets/mesh/ai-workflow.webp", "luminous points moving across a flowing information landscape"),
-            ("/assets/mesh/brioscope.webp", "illustrative mesh grouping customer support events"),
+            ("/assets/mesh/support-operations.webp", "illustrative mesh grouping customer support events"),
             ("/assets/mesh/support-automation.webp", "original support automation artwork representing a case moving through evidence checks"),
-            ("/assets/mesh/briopedia.webp", "illustrative knowledge book connected to source documents"),
+            ("/assets/mesh/support-knowledge.webp", "illustrative knowledge book connected to source documents"),
             ("/assets/water-droplet-pond.webp", "water droplet falling into a forest pond"),
         ):
             with self.subTest(asset=asset):
@@ -259,8 +261,8 @@ class TeregonSiteContract(unittest.TestCase):
                 self.assertIn(alt.lower(), home.lower())
                 self.assertTrue((ROOT / "public" / asset.lstrip("/")).is_file())
         for route, asset in (
-            ("components/pages/briobot-page.tsx", "/assets/mesh/briobot.webp"),
-            ("components/pages/briopedia-page.tsx", "/assets/mesh/briopedia.webp"),
+            ("components/pages/briobot-page.tsx", "/assets/mesh/support-triage.webp"),
+            ("components/pages/briopedia-page.tsx", "/assets/mesh/support-knowledge.webp"),
         ):
             self.assertIn(asset, source(route))
             self.assertTrue((ROOT / "public" / asset.lstrip("/")).is_file())
@@ -309,7 +311,7 @@ class TeregonSiteContract(unittest.TestCase):
         self.assertIn('<details className="mobile-nav" ref={mobileMenu}>', shell)
         self.assertIn('<summary aria-label="Open navigation menu">', shell)
         self.assertIn('<nav className="mobile-menu-panel" aria-label="Mobile navigation">', shell)
-        for href in ("/work.html", "/approach.html", "/about.html", "/water.html"):
+        for href in ("/work", "/approach", "/about", "/water"):
             self.assertIn(href, shell)
         self.assertIn("@media (max-width: 760px)", css)
         self.assertRegex(css, r"\.desktop-nav,\.header-cta\s*\{\s*display:\s*none")
@@ -355,32 +357,74 @@ class TeregonSiteContract(unittest.TestCase):
     def test_water_drop_animation_is_independent_of_scroll_and_respects_reduced_motion(self):
         home = source("components/pages/home-page.tsx")
         motion = home[home.index("function WaterDropMotion()"):home.index("export function HomePage()")]
-        self.assertIn('drop.animate([', motion)
-        self.assertIn("iterations: Infinity", motion)
-        self.assertIn("offset: 0.55", motion)
-        self.assertIn("offset: 0.62", motion)
-        self.assertIn("ring.animate([", motion)
         self.assertIn('window.matchMedia("(prefers-reduced-motion: reduce)")', motion)
-        self.assertIn("animations.forEach((animation) => animation.cancel())", motion)
+        self.assertIn('!reducedMotion.matches', motion)
+        self.assertIn('!document.hidden', motion)
+        self.assertIn('IntersectionObserver', motion)
+        self.assertIn('water-droplet-pond.webp', motion)
+        self.assertIn('import("../pond")', motion)
         self.assertNotIn("scrollY", motion)
         self.assertNotIn("scroll", motion.lower())
 
-    def test_crawler_documents_and_sitemap_include_briobot_and_brio_cases(self):
+    def test_public_copy_and_crawler_documents_use_generic_prior_team_names(self):
         for file in ("public/llms.txt", "public/llms-full.txt", "public/sitemap.xml"):
             with self.subTest(file=file):
                 content = source(file).lower()
-                self.assertIn("briobot", content)
-                self.assertIn("briobot.html", content)
+                for branded in ("briobot", "briopedia", "brio-bot", "brio team"):
+                    self.assertNotIn(branded, content)
         for file in ("public/llms.txt", "public/llms-full.txt"):
-            content = source(file)
-            self.assertIn("approximately $2 million in annual support savings", content)
-            self.assertIn("approximately $200K and $188K annually", content)
+            with self.subTest(file=file):
+                content = source(file)
+                self.assertIn("support-automation", content)
+                self.assertIn("support-knowledge", content)
+                self.assertIn("approximately $2 million in annual support savings", content)
+                self.assertIn("approximately $200K and $188K annually", content)
+        for route in (
+            "app/support-automation/page.tsx",
+            "app/support-knowledge/page.tsx",
+            "app/support-automation-deck/page.tsx",
+            "app/support-knowledge-deck/page.tsx",
+        ):
+            with self.subTest(route=route):
+                route_source = source(route)
+                public_metadata = "\n".join(
+                    line for line in route_source.splitlines()
+                    if any(field in line for field in ("const title", "const description", "canonical:", "openGraph:", "twitter:"))
+                ).lower()
+                for branded in ("briobot", "briopedia", "brio-bot", "brio team"):
+                    self.assertNotIn(branded, public_metadata)
+        for route, target in (
+            ("app/briobot/page.tsx", "/support-automation"),
+            ("app/briopedia/page.tsx", "/support-knowledge"),
+            ("app/brio-bot-deck/page.tsx", "/support-automation-deck"),
+            ("app/briopedia-deck/page.tsx", "/support-knowledge-deck"),
+        ):
+            with self.subTest(legacy_route=route):
+                self.assertIn("permanentRedirect", source(route))
+                self.assertIn(target, source(route))
+        for file in (
+            "components/pages/home-page.tsx",
+            "components/pages/work-page.tsx",
+            "components/pages/briobot-page.tsx",
+            "components/pages/briopedia-page.tsx",
+            "components/pages/case-study-decks.tsx",
+            "components/pages/pitch-deck-page.tsx",
+            "app/support-automation/page.tsx",
+            "app/support-knowledge/page.tsx",
+            "app/support-automation-deck/page.tsx",
+            "app/support-knowledge-deck/page.tsx",
+            "public/demos/index.html",
+        ):
+            with self.subTest(public_asset_reference=file):
+                content = source(file).lower()
+                for branded_asset in ("briobot.webp", "briopedia.webp", "brioscope.webp"):
+                    self.assertNotIn(branded_asset, content)
 
     def test_case_study_presentations_have_downloadable_pdf_assets(self):
         component = source("components/pages/case-study-decks.tsx")
         for route, asset in (
-            ("app/brio-bot-deck.html/page.tsx", "public/assets/case-studies/teregon-brio-bot-case-study.pdf"),
-            ("app/briopedia-deck.html/page.tsx", "public/assets/case-studies/teregon-briopedia-case-study.pdf"),
+            ("app/support-automation-deck/page.tsx", "public/assets/case-studies/teregon-support-automation-case-study.pdf"),
+            ("app/support-knowledge-deck/page.tsx", "public/assets/case-studies/teregon-support-knowledge-case-study.pdf"),
         ):
             with self.subTest(asset=asset):
                 self.assertTrue((ROOT / route).is_file())

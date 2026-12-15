@@ -2,37 +2,37 @@ import Link from "next/link";
 
 const offerings = [
   {
-    name: "Teregon Aqua", category: "WATER PRACTICE", mark: "aqua", href: "/products.html#aqua",
+    name: "Teregon Aqua", category: "WATER PRACTICE", mark: "aqua", href: "/products#aqua",
     summary: "Water filtration and appliance service, with room to follow issues across products, teams, and places.",
     detail: "We configure manual-grounded troubleshooting, warranty workflows, service analytics, and watershed planning around the records a team already has.",
     delivers: ["Product and service support flows", "Water and watershed decision views"],
   },
   {
-    name: "Teregon Oasis", category: "SUPPORT AUTOMATION", mark: "oasis", href: "/products.html#oasis",
+    name: "Teregon Oasis", category: "SUPPORT AUTOMATION", mark: "oasis", href: "/products#oasis",
     summary: "Give customers and service teams a grounded path through repeat product questions.",
     detail: "The configured assistant drafts replies from approved product and policy material, gathers case context, and routes exceptions to a person.",
     delivers: ["Manual-based troubleshooting", "Escalation and review paths"],
   },
   {
-    name: "Teregon Aquifer", category: "KNOWLEDGE SEARCH", mark: "aquifer", href: "/products.html#aquifer",
+    name: "Teregon Aquifer", category: "KNOWLEDGE SEARCH", mark: "aquifer", href: "/products#aquifer",
     summary: "Make trusted guidance easy to find, maintain, and trace back to its source.",
     detail: "A versioned knowledge base connects manuals, policies, and case history to search and grounded chat with visible citations.",
     delivers: ["Search and source references", "Maintained knowledge workflows"],
   },
   {
-    name: "Teregon Zephyr", category: "WORKFLOW AGENTS", mark: "zephyr", href: "/products.html#zephyr",
+    name: "Teregon Zephyr", category: "WORKFLOW AGENTS", mark: "zephyr", href: "/products#zephyr",
     summary: "Move repeatable business work through clear steps and accountable review.",
     detail: "Agents can gather records, summarize cases, and prepare structured actions, with deterministic checks and approval before consequential writes.",
     delivers: ["Workflow and integration design", "Deterministic checks and review"],
   },
   {
-    name: "Teregon Equinox", category: "FORECASTING", mark: "equinox", href: "/products.html#equinox",
+    name: "Teregon Equinox", category: "FORECASTING", mark: "equinox", href: "/products#equinox",
     summary: "Plan with CRM, product, and service data in one decision view.",
     detail: "Forecasts show service demand and customer or product trends alongside the assumptions and source data behind each estimate.",
     delivers: ["Forecasting and scenario views", "Data models and decision tools"],
   },
   {
-    name: "Teregon Terra", category: "LAND SYSTEMS", mark: "terra", href: "/products.html#terra",
+    name: "Teregon Terra", category: "LAND SYSTEMS", mark: "terra", href: "/products#terra",
     summary: "Connect environmental observations to the land, assets, and decisions around them.",
     detail: "Planning tools can bring field records, land cover, rainfall, and nearby assets into a shared place-based view. These are configured to the available data and use case.",
     delivers: ["Landscape and watershed views", "Data integration for planning"],

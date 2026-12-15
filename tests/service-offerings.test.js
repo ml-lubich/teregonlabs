@@ -25,8 +25,8 @@ describe('Teregon service offerings', () => {
   test('each service is a whole-card link to its detail section', () => {
     const html = renderToStaticMarkup(React.createElement(ServiceOfferings));
     for (const id of ['aqua', 'oasis', 'aquifer', 'zephyr', 'equinox', 'terra']) {
-      expect(offerings.some((offer) => offer.href === `/products.html#${id}`)).toBe(true);
-      expect(html).toContain(`href="/products.html#${id}"`);
+      expect(offerings.some((offer) => offer.href === `/products#${id}`)).toBe(true);
+      expect(html).toContain(`href="/products#${id}"`);
       expect(html).toContain(`data-service="${id}"`);
     }
     expect((html.match(/<a /g) || [])).toHaveLength(6);
@@ -47,4 +47,13 @@ describe('Teregon service offerings', () => {
     expect(styles).toContain('.service-offering-field { position: absolute; z-index: 0; inset: 0; overflow: hidden;');
     expect(styles).toContain('background-size: 18px 23px, 29px 31px');
   });
+});
+
+test('every product summary has its own wireframe', () => {
+  const { ProductsPage } = require('../components/pages/products-page.tsx');
+  const html = renderToStaticMarkup(React.createElement(ProductsPage));
+  expect(html.match(/<\/p>\s*<canvas/g)).toHaveLength(6);
+  expect(html.match(/role="button"/g)?.length).toBeGreaterThanOrEqual(6);
+  const meshes = require('../components/pages/product-meshes.json');
+  expect(new Set(offerings.map(o => JSON.stringify(meshes[o.mark]))).size).toBe(6);
 });
