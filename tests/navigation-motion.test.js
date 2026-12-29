@@ -44,3 +44,7 @@ test('page and image loading share motion-safe placeholders without delaying con
   expect(loading + image).not.toContain('setTimeout');
   expect(styles).toMatch(/prefers-reduced-motion: reduce\)\s*\{\s*\.shimmer-bg\s*\{\s*animation: none/);
 });
+
+test('skip link stays clipped until keyboard focus', () => {
+  expect(styles).toContain('.skip-link:not(:focus-visible) { clip-path: inset(50%); }');
+});

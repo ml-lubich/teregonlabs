@@ -89,3 +89,5 @@ Public page URLs use extensionless paths, including /demos. Legacy HTML bookmark
 The Products hero previews one service at a time with direct links to its details. Hover accelerates the mesh, and a flick coasts to rest. The homepage pond uses an interactive WebGL surface with a still image fallback. The order flow shows stock checks, exceptions, filter orders and part lookup using examples. Approach follows a warranty claim and offers an illustrative time estimate. The Guide shows typing dots until the first streamed text arrives. Loading placeholders and navigation fades respect reduced motion.
 
 Keep navigation interactive while a page streams. Show a lightweight skeleton only for pending routes, with no forced delay. Portraits and other page images use a shimmer behind the image until loading succeeds or fails. Honor reduced motion with static placeholders and immediate page changes. Keep press feedback local to the control.
+
+The shared skip link stays hidden without reserving space and appears only on keyboard focus.

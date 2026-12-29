@@ -149,8 +149,8 @@ body:has(.hero-home) .header-cta span { color: var(--forest); }
 .header-cta span,.mobile-menu-panel a span { color: #a9c18b; transition: transform .24s cubic-bezier(.2,.75,.25,1); }
 .header-cta:hover span,.mobile-menu-panel a:hover span { transform: translate(3px,-2px); }
 .mobile-nav { display: none; }
-.skip-link { position: absolute; z-index: 100; top: 8px; left: 12px; padding: 10px 14px; transform: translateY(-160%); border-radius: 5px; background: #f4f5ef; color: #13241d; }
-.skip-link:focus { transform: translateY(0); }
+.skip-link { position: fixed; z-index: 100; top: 8px; left: 12px; padding: 10px 14px; border-radius: 5px; background: #f4f5ef; color: #13241d; }
+.skip-link:not(:focus-visible) { clip-path: inset(50%); }
 
 .site-footer { background: #0f1d17; color: #d7dfd3; padding: 34px 0 calc(24px + env(safe-area-inset-bottom)); }
 .site-footer-inner { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 26px; width: min(100%, var(--site-width)); margin-inline: auto; padding-inline: var(--safe-inline-start) var(--safe-inline-end); }
