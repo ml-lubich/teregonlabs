@@ -1,6 +1,7 @@
 "use client";
 
 import { OrderFlow } from "../order-flow";
+import { StudioSequence } from "../studio-sequence";
 import { MeshIcon } from "../mesh-icon";
 import Image from "../loading-image";
 import Link from "next/link";
@@ -481,6 +482,7 @@ export function HomePage() {
       </section>
 
       <SupportStory />
+      <StudioSequence />
       <OrderFlow />
 
       <section className="bg-[#e9ede4] px-5 py-12 sm:px-8 md:py-16 lg:px-[8vw]" aria-labelledby="capabilities-title">

@@ -8,55 +8,67 @@
 <title>Inside a support case · Teregon Labs</title>
 <style>
 *{box-sizing:border-box}
-:root{--forest:#102620;--lime:#c3ee93;--aqua:#95e7da;--rule:#cfded4}
-body{margin:0;background:#f6f9f2;color:var(--forest);font:16px/1.55 Inter,system-ui,sans-serif}
+:root{--forest:#102620;--lime:#c3ee93;--aqua:#95e7da;--rule:#a6e3ce38;color-scheme:dark}
+body{margin:0;background:radial-gradient(ellipse at 95% 25%,#155360,transparent 60%),linear-gradient(140deg,#0e3028,#071e23);color:#edf7ef;font:16px/1.55 Inter,system-ui,sans-serif}
 button,input,textarea{font:inherit;color:inherit}
 button,a{cursor:pointer;touch-action:manipulation}
 button{background:transparent;border:1px solid var(--rule);border-radius:12px;padding:12px 16px;font-weight:550}
 button:hover{border-color:#47826d}
 a{color:inherit;text-underline-offset:4px}
 :focus-visible{outline:3px solid #3eaeaa;outline-offset:3px}
-header{background:var(--forest);color:white}
+header{color:white}
 .wrap{width:min(1160px,90%);margin:auto}
 .top,.actions,.row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
 .top{min-height:74px;border-bottom:1px solid #ffffff33;font-size:14px}
 .top a{text-decoration:none}
 .brand{letter-spacing:-.055em;font-size:23px;font-weight:600}
 .brand span,em{color:var(--lime);font-style:normal}
-.intro{display:grid;grid-template-columns:1.3fr 1fr;align-items:center;gap:26px;padding:42px 0 64px}
-.intro img{width:100%;height:clamp(210px,23vw,316px);object-fit:cover;border-radius:65px 12px 12px}
+.intro{display:grid;grid-template-columns:1.3fr 1fr;align-items:center;gap:26px;padding:32px 0 38px}
+.intro img{width:100%;height:clamp(200px,19vw,260px);object-fit:cover;border-radius:65px 12px 12px}
 small,label,.kicker{display:block;font:600 11px/1.6 ui-monospace,monospace;letter-spacing:.11em;text-transform:uppercase}
 .kicker{color:var(--aqua)}
 h1,h2,h3,p{margin:0}
 h1,h2{font-weight:500;letter-spacing:-.055em;line-height:1.05;text-wrap:balance}
 h1{font-size:clamp(40px,5.2vw,74px);margin:16px 0}
 .intro p{max-width:53ch;color:#dae9e1}
-.workspace{position:relative;margin-top:-26px;background:white;border-radius:22px;overflow:hidden;box-shadow:0 14px 54px #17393111;border:1px solid var(--rule)}
-nav{display:grid;grid-template-columns:repeat(3,1fr);background:#edf4ef}
-nav button{border:0;border-radius:0;border-bottom:3px solid transparent;color:#36594f}
-nav button[aria-pressed=true]{border-color:#1e816b;background:#daf4e7;color:#12382e}
+.workspace{position:relative;background:linear-gradient(120deg,#102e2b,#0c2932);border-radius:22px;overflow:hidden;box-shadow:0 14px 54px #02131344;border:1px solid var(--rule)}
+nav{display:grid;grid-template-columns:repeat(3,1fr);background:#071f24}
+nav button{border:0;border-radius:0;border-bottom:3px solid transparent;color:#b6d2cc}
+nav button[aria-pressed=true]{border-color:var(--lime);background:#1a423d;color:var(--lime)}
 nav button:focus-visible{outline-offset:-5px}
-section{padding:clamp(19px,3.3vw,46px)}
+section{padding:clamp(18px,2.5vw,34px)}
 section:not([hidden]){animation:reveal .35s ease-out}
 @keyframes reveal{from{opacity:.6;transform:translateY(7px)}}
-h2{font-size:clamp(28px,3vw,44px);margin:6px 0 18px}
+h2{font-size:clamp(26px,2.5vw,36px);margin:6px 0 18px}
 h3{font-size:20px;letter-spacing:-.03em;line-height:1.3;margin:10px 0}
-.grid{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(16px,3vw,38px)}
-input,textarea{border:1px solid #b3cabe;padding:14px;width:100%;border-radius:11px;margin:8px 0;resize:vertical;background:#fbfdf9}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+input,textarea{border:1px solid var(--rule);padding:14px;width:100%;border-radius:11px;margin:8px 0;resize:vertical;background:#081f22}
 #list{display:grid;gap:6px}
 #list button{text-align:left;font-size:15px}
-#list button[aria-pressed=true]{background:#e9f9d9;border-color:#9bc578}
-.evidence{background:radial-gradient(ellipse at 100% 0,#20685c,transparent 80%),var(--forest);padding:clamp(20px,3vw,36px);border-radius:16px;color:white}
+#list button[aria-pressed=true]{background:#254e3c;color:var(--lime);border-color:#9bc578}
+.evidence{background:radial-gradient(ellipse at 100% 0,#20685c,transparent 80%),var(--forest);border:1px solid var(--rule);padding:clamp(16px,2vw,26px);border-radius:16px;color:white}
 .evidence p{color:#e2f3eb;margin:16px 0}
-.actions{margin-top:24px}
+.actions{margin-top:20px;justify-content:flex-end;gap:10px}
+[hidden]{display:none!important}
+#answer .grid>div:first-child{padding:clamp(16px,2vw,26px);background:#081f24;border:1px solid var(--rule);border-radius:16px}
+#answer .evidence{background:linear-gradient(140deg,#16483f,#10343e)}
+#answer .question{margin:5px 0 18px;padding-bottom:16px;border-bottom:1px solid var(--rule)}
+#answer p{margin:8px 0 0;color:#d5e8e3}
+#answer .actions{padding-top:18px;border-top:1px solid var(--rule)}
+#answer #status{margin:0 auto 0 0;color:var(--lime)}
+#answer small,label,.outcomes small,strong{color:var(--aqua)}
+#answer #decision button:first-child{margin-right:auto}
+input::placeholder,textarea::placeholder{color:#a4c4bb}
+button:not(.primary):hover{background:#ffffff0d}
+.outcomes article{padding-right:16px}
 .primary{background:var(--lime);border-color:transparent;color:var(--forest)}
 .primary:hover{background:#d4f7ac}
-.note{color:#50695f;font-size:14px}
+.note{color:#b9d5ce;font-size:14px}
 #draftText{min-height:170px}
 #reply{white-space:pre-wrap;overflow-wrap:anywhere}
-#status{font-weight:600;color:#176451}
+#status{font-weight:600;color:var(--lime)}
 .outcomes{padding-inline:0;margin:20px auto 50px}
-.outcomes article{border-top:1px solid #91aa9a;padding-top:24px}
+.outcomes article{border-top:1px solid var(--rule);padding-top:24px}
 strong{display:block;font-size:clamp(38px,5vw,64px);letter-spacing:-.065em;font-weight:500;line-height:1.1}
 .outcomes p{margin:10px 0 20px}
 .outcomes a{font-size:14px;font-weight:600}
@@ -66,6 +78,8 @@ strong{display:block;font-size:clamp(38px,5vw,64px);letter-spacing:-.065em;font-
 .intro img{height:142px;border-radius:28px 8px 8px}
 nav button{font-size:13px;padding:14px 4px}
 .top{min-height:60px}
+.actions button{flex:1 1 140px;padding:11px 8px;font-size:14px}
+.actions .primary,#status{flex-basis:100%}
 .outcomes .grid{gap:32px}
 }
 @media(prefers-reduced-motion:reduce){section:not([hidden]){animation:none}}
@@ -77,7 +91,7 @@ nav button{font-size:13px;padding:14px 4px}
 <div class="intro">
 <div><small class="kicker">Interactive demo / Support operations</small>
 <h1>One question.<br><em>Which manual?</em></h1>
-<p>A customer needs help with a water dispenser. The answer depends on the model, but the support team has to search several guides. Find the relevant passage, edit a reply, and decide whether it’s ready.</p></div>
+<p>Choose a water dispenser question. Find the right guide, draft a reply and check it against the source.</p></div>
 <img alt="Illustration of an open book connected to a network of source documents" src="/assets/mesh/support-knowledge.webp">
 </div></div></header>
 <main class="wrap">
@@ -111,11 +125,11 @@ nav button{font-size:13px;padding:14px 4px}
 <small>Human review · Nothing is sent</small>
 <h2 tabindex="-1">Does the reply match the guide?</h2>
 <div class="grid">
-<div><small>Customer</small><h3 class="question"></h3><p id="reply"></p></div>
-<div class="evidence"><small class="kicker">Source passage</small><p class="source"></p></div>
+<div><small>Customer</small><h3 class="question"></h3><small>Your reply</small><p id="reply"></p></div>
+<div class="evidence"><small class="kicker">Source passage</small><h3 id="sourceTitle"></h3><p id="sourceText"></p></div>
 </div>
-<div class="actions"><button data-next="chat">Edit reply</button><button id="escalate">Flag for specialist</button><button class="primary" id="approve">Approve sample reply</button></div>
-<div class="actions"><p id="status" role="status"></p><button id="reset">Try another case ↺</button></div>
+<div class="actions" id="decision"><button data-next="chat">Edit reply</button><button id="escalate">Flag for specialist</button><button class="primary" id="approve">Approve sample reply</button></div>
+<div class="actions" id="result" hidden><p id="status" role="status" tabindex="-1"></p><button data-next="chat">Reopen draft</button><button class="primary" id="reset">Try another case ↺</button></div>
 </section>
 </div>
 <section class="outcomes">
@@ -145,8 +159,12 @@ function choose(index) {
   byId("excerpt").textContent = passage;
   document.querySelectorAll(".question").forEach(node => node.textContent = question);
   document.querySelectorAll(".source").forEach(node => node.textContent = title + " — " + passage);
+  byId("sourceTitle").textContent = title;
+  byId("sourceText").textContent = passage;
+  draft.setCustomValidity("");
   draft.value = text;
-  statusLine.textContent = "Awaiting review";
+  clearDecision();
+
 }
 function filter() {
   const query = search.value.toLowerCase().trim();
@@ -166,7 +184,19 @@ function filter() {
     list.append(button);
   }
 }
+function clearDecision() {
+  byId("decision").hidden = false;
+  byId("result").hidden = true;
+  statusLine.textContent = "";
+}
+function decide(message) {
+  byId("decision").hidden = true;
+  byId("result").hidden = false;
+  statusLine.textContent = message;
+  statusLine.focus();
+}
 function show(id) {
+  if (id === "chat") clearDecision();
   if (id === "answer" && !draft.value.trim()) id = "chat";
   for (const button of document.querySelectorAll("[data-tab]")) {
     const active = button.dataset.tab === id;
@@ -175,7 +205,7 @@ function show(id) {
   }
   byId("reply").textContent = draft.value;
   byId(id).querySelector("h2").focus({preventScroll:true});
-  document.querySelector(".workspace").scrollIntoView({block:"nearest"});
+  document.querySelector(".workspace").scrollIntoView({block:"start"});
   if (id === "chat" && !draft.value.trim()) {
     draft.focus();
     draft.setCustomValidity("Add a reply or restore the suggested draft.");
@@ -186,10 +216,10 @@ for (const button of document.querySelectorAll("[data-tab],[data-next]")) {
   button.onclick = () => show(button.dataset.tab || button.dataset.next);
 }
 search.oninput = filter;
-draft.oninput = () => {draft.setCustomValidity(""); statusLine.textContent = "Awaiting review";};
+draft.oninput = () => {draft.setCustomValidity(""); clearDecision();};
 byId("restore").onclick = () => {choose(current);draft.setCustomValidity("");};
-byId("approve").onclick = () => statusLine.textContent = "Approved in this demo. No message was sent.";
-byId("escalate").onclick = () => statusLine.textContent = "Flagged for specialist review in this demo.";
+byId("approve").onclick = () => decide("Approved in this demo. No message was sent.");
+byId("escalate").onclick = () => decide("Flagged for specialist review in this demo.");
 byId("reset").onclick = () => {search.value = ""; choose((current + 1) % cases.length); filter(); show("pedia");};
 document.addEventListener("keydown", event => {
   if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {

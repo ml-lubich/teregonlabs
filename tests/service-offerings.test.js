@@ -61,6 +61,17 @@ test('every product summary has its own wireframe', () => {
 test('About has one keyboard-controlled sculpture and decorative practice models', () => {
   const { AboutPage } = require('../components/pages/about-page.tsx');
   const html = renderToStaticMarkup(React.createElement(AboutPage));
-  expect(html.match(/<canvas/g)).toHaveLength(3);
+  expect(html.match(/<canvas/g)).toHaveLength(4);
   expect(html.match(/aria-label="Rotate /g)).toHaveLength(1);
+  expect(html).toContain("lg:grid-cols-3");
+  expect(html).toContain("studio-contours");
+});
+
+test('the studio sequence supports direct navigation on both pages', () => {
+  const { StudioSequence } = require('../components/studio-sequence.tsx');
+  const html = renderToStaticMarkup(React.createElement(StudioSequence));
+  expect(html.match(/<button/g)).toHaveLength(4);
+  for (const page of ['home', 'about']) {
+    expect(readFileSync(require.resolve(`../components/pages/${page}-page.tsx`), 'utf8')).toContain('<StudioSequence />');
+  }
 });

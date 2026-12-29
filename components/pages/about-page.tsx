@@ -1,3 +1,4 @@
+import { StudioSequence } from "../studio-sequence";
 import { MeshIcon } from "../mesh-icon";
 import Image from "../loading-image";
 import Link from "next/link";
@@ -48,15 +49,15 @@ export function AboutPage() {
     <div className="w-full">
       <section id="team" aria-labelledby="team-title" className="bg-[var(--forest)] bg-[image:var(--canopy)] px-5 py-12 text-[#f5f8ee] md:px-[7vw] md:py-20">
         <div className="mx-auto max-w-[1200px]">
-          <div className="mb-10 grid items-end gap-6 lg:grid-cols-[1.55fr_20%_1fr]">
+          <div className="mb-10 grid items-center gap-6 lg:grid-cols-3">
             <div>
               <p className="font-mono text-[11px] tracking-[.16em] text-[#c6eda5]">ABOUT TEREGON / FOUNDING TEAM</p>
-              <h1 id="team-title" className="mt-5 text-[clamp(2.1rem,9.7vw,3.8rem)] lg:text-[clamp(2.7rem,4.3vw,3.7rem)] font-medium leading-[.98] tracking-[-.065em]">Meet the people<br />behind <em className="not-italic text-[#c6eda5]">Teregon.</em></h1>
+              <h1 id="team-title" className="mt-5 text-[clamp(2.1rem,9.7vw,3.8rem)] lg:text-[clamp(2.2rem,3.55vw,3.125rem)] font-medium leading-[.98] tracking-[-.065em]">Meet the people<br />behind <em className="not-italic text-[#c6eda5]">Teregon.</em></h1>
             </div>
-            <div className="w-44 justify-self-center self-center [&_.mesh-icon]:text-[#c6eda5]! lg:w-full [&_.mesh-icon]:w-full!">
+            <div className="w-44 justify-self-center self-center [&_.mesh-icon]:text-[#c6eda5]! lg:w-[min(17vw,220px)] [&_.mesh-icon]:w-full!">
               <MeshIcon shape="trefoil" label="trefoil" pitch={.15} />
             </div>
-            <div className="max-w-[43ch] text-base leading-7 text-[#d5e6de] lg:pb-1 lg:text-lg">
+            <div className="max-w-[43ch] text-base leading-7 text-[#d5e6de] lg:text-base xl:text-lg">
               <p>We’re a small Bay Area team of engineers and researchers. We build software that helps people find answers, review cases and manage water systems.</p>
               <Link href="/approach" className="mt-4 inline-flex gap-6 border-b border-[#c6eda5]/60 py-2 text-sm text-[#c6eda5]">How we work <span aria-hidden="true">↗</span></Link>
             </div>
@@ -92,24 +93,30 @@ export function AboutPage() {
         </div>
       </section>
 
-      <section id="divisions" aria-labelledby="about-divisions-title" className="bg-[#f4f7ee] px-5 py-14 text-[#142e27] md:px-[7vw] md:py-24">
-        <div className="mx-auto grid max-w-[1340px] gap-9 lg:grid-cols-[1fr_1.3fr]">
+      <StudioSequence />
+      <section id="divisions" aria-labelledby="about-divisions-title" className="relative isolate overflow-hidden px-5 py-14 text-[#f5f8ee] md:px-[7vw] md:py-24">
+        <svg aria-hidden="true" className="studio-contours" viewBox="0 0 1440 600" preserveAspectRatio="none" fill="none" stroke="currentColor">
+          {Array.from({ length: 26 }, (_, i) => (
+            <path key={i} d={`M0 ${320+i*12} C310 ${630+i*9} 440 ${160+i*16} 760 ${380+i*10} S1170 ${400+i*14} 1440 ${90+i*11}`} />
+          ))}
+        </svg>
+        <div className="mx-auto grid max-w-[1200px] gap-6 lg:grid-cols-3">
           <div>
-            <p className="eyebrow">THE TEREGON STUDIO</p>
-            <h2 id="about-divisions-title" className="mt-4 text-[clamp(2.6rem,4.5vw,5rem)] font-medium leading-none tracking-[-.06em]">One studio.<br />Two practices.</h2>
+            <p className="eyebrow text-[#c6eda5]!">THE TEREGON STUDIO</p>
+            <h2 id="about-divisions-title" className="mt-4 text-[clamp(2.6rem,3.9vw,3.5rem)] font-medium leading-none tracking-[-.06em]">One studio.<br />Two practices.</h2>
           </div>
-          <div>
+          <div className="lg:col-span-2">
             {[
               {name: "Teregon Labs", href: "/work", copy: "We connect manuals, case history and business software so teams can check sources and review AI drafts before they go out."},
               {name: "Teregon Aqua", href: "/water", copy: "Our water practice helps service teams troubleshoot filtration equipment and brings watershed data into operational decisions."},
             ].map(practice => (
-              <Link key={practice.href} href={practice.href} className="scroll-panel group grid grid-cols-[20%_1fr] items-center gap-6 border-t border-[#142e27]/25 py-6">
+              <Link key={practice.href} href={practice.href} className="scroll-panel group grid grid-cols-[20%_1fr] items-center gap-4 sm:gap-6 border-t border-white/25 py-6">
                 <div className="[&_.mesh-icon]:w-full!">
                   <MeshIcon shape={practice.href === "/water" ? "drop" : "orbit"} />
                 </div>
                 <div>
-                <h3 className="flex justify-between text-3xl tracking-[-.04em]">{practice.name}<span aria-hidden="true" className="motion-safe:transition-transform motion-safe:group-hover:translate-x-1">↗</span></h3>
-                <p className="mt-3 max-w-[60ch] leading-7 text-[#496057]">{practice.copy}</p>
+                  <h3 className="flex justify-between text-xl sm:text-3xl tracking-[-.04em]">{practice.name}<span aria-hidden="true" className="motion-safe:transition-transform motion-safe:group-hover:translate-x-1">↗</span></h3>
+                  <p className="mt-3 max-w-[60ch] leading-7 text-[#d5e6de]">{practice.copy}</p>
                 </div>
               </Link>
             ))}
