@@ -1,3 +1,4 @@
+import { MeshIcon } from "../mesh-icon";
 import Image from "../loading-image";
 import Link from "next/link";
 
@@ -47,10 +48,13 @@ export function AboutPage() {
     <div className="w-full">
       <section id="team" aria-labelledby="team-title" className="bg-[var(--forest)] bg-[image:var(--canopy)] px-5 py-12 text-[#f5f8ee] md:px-[7vw] md:py-20">
         <div className="mx-auto max-w-[1200px]">
-          <div className="mb-10 grid items-end gap-6 lg:grid-cols-[1.55fr_1fr]">
+          <div className="mb-10 grid items-end gap-6 lg:grid-cols-[1.55fr_20%_1fr]">
             <div>
               <p className="font-mono text-[11px] tracking-[.16em] text-[#c6eda5]">ABOUT TEREGON / FOUNDING TEAM</p>
-              <h1 id="team-title" className="mt-5 text-[clamp(2.1rem,9.7vw,3.8rem)] lg:text-[clamp(3.5rem,5vw,5rem)] font-medium leading-[.98] tracking-[-.065em]">Meet the people<br />behind <em className="not-italic text-[#c6eda5]">Teregon.</em></h1>
+              <h1 id="team-title" className="mt-5 text-[clamp(2.1rem,9.7vw,3.8rem)] lg:text-[clamp(2.7rem,4.3vw,3.7rem)] font-medium leading-[.98] tracking-[-.065em]">Meet the people<br />behind <em className="not-italic text-[#c6eda5]">Teregon.</em></h1>
+            </div>
+            <div className="w-44 justify-self-center self-center [&_.mesh-icon]:text-[#c6eda5]! lg:w-full [&_.mesh-icon]:w-full!">
+              <MeshIcon shape="trefoil" label="trefoil" pitch={.15} />
             </div>
             <div className="max-w-[43ch] text-base leading-7 text-[#d5e6de] lg:pb-1 lg:text-lg">
               <p>We’re a small Bay Area team of engineers and researchers. We build software that helps people find answers, review cases and manage water systems.</p>
@@ -99,9 +103,14 @@ export function AboutPage() {
               {name: "Teregon Labs", href: "/work", copy: "We connect manuals, case history and business software so teams can check sources and review AI drafts before they go out."},
               {name: "Teregon Aqua", href: "/water", copy: "Our water practice helps service teams troubleshoot filtration equipment and brings watershed data into operational decisions."},
             ].map(practice => (
-              <Link key={practice.href} href={practice.href} className="scroll-panel group block border-t border-[#142e27]/25 py-6">
+              <Link key={practice.href} href={practice.href} className="scroll-panel group grid grid-cols-[20%_1fr] items-center gap-6 border-t border-[#142e27]/25 py-6">
+                <div className="[&_.mesh-icon]:w-full!">
+                  <MeshIcon shape={practice.href === "/water" ? "drop" : "orbit"} />
+                </div>
+                <div>
                 <h3 className="flex justify-between text-3xl tracking-[-.04em]">{practice.name}<span aria-hidden="true" className="motion-safe:transition-transform motion-safe:group-hover:translate-x-1">↗</span></h3>
                 <p className="mt-3 max-w-[60ch] leading-7 text-[#496057]">{practice.copy}</p>
+                </div>
               </Link>
             ))}
           </div>

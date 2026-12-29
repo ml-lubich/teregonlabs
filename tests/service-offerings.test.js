@@ -57,3 +57,10 @@ test('every product summary has its own wireframe', () => {
   const meshes = require('../components/pages/product-meshes.json');
   expect(new Set(offerings.map(o => JSON.stringify(meshes[o.mark]))).size).toBe(6);
 });
+
+test('About has one keyboard-controlled sculpture and decorative practice models', () => {
+  const { AboutPage } = require('../components/pages/about-page.tsx');
+  const html = renderToStaticMarkup(React.createElement(AboutPage));
+  expect(html.match(/<canvas/g)).toHaveLength(3);
+  expect(html.match(/aria-label="Rotate /g)).toHaveLength(1);
+});

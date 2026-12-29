@@ -91,3 +91,5 @@ The Products hero previews one service at a time with direct links to its detail
 Keep navigation interactive while a page streams. Show a lightweight skeleton only for pending routes, with no forced delay. Portraits and other page images use a shimmer behind the image until loading succeeds or fails. Honor reduced motion with static placeholders and immediate page changes. Keep press feedback local to the control.
 
 The shared skip link stays hidden without reserving space and appears only on keyboard focus.
+
+Wireframes use depth shading. About pairs the founding team with a draggable trefoil and decorative practice models.

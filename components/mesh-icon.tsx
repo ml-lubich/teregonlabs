@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 
-export function MeshIcon({ shape, pitch, label }: { label?: string; pitch?: number; shape: "globe" | "orbit" | "drop" | number[][][] }) {
+export function MeshIcon({ shape, pitch, label }: { label?: string; pitch?: number; shape: "trefoil" | "globe" | "orbit" | "drop" | number[][][] }) {
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const canvas = ref.current;
@@ -20,24 +20,45 @@ export function MeshIcon({ shape, pitch, label }: { label?: string; pitch?: numb
       return [radius*cos(a), y, radius*sin(a)];
     };
     const custom = Array.isArray(shape);
-    const lines = custom ? shape.map(line => line.map(point => point.map(n => n / 1000))) : Array.from({length: 25}, (_, i) =>
+    // Wind a tube twice around the axis and three times through the torus.
+    const knot = (a: number, b: number) => {
+      const r = .59 + .27*cos(3*a) + .13*cos(b);
+      return [r*cos(2*a), r*sin(2*a), .34*sin(3*a) + .13*sin(b)];
+    };
+    const lines = shape === "trefoil" ? Array.from({length: 60}, (_, i) =>
+      i < 12 ? Array.from({length: 145}, (_, j) => knot(j*PI/72, i*PI/6))
+        : Array.from({length: 13}, (_, j) => knot((i-12)*PI/24, j*PI/6)))
+      : custom ? shape.map(line => line.map(point => point.map(n => n / 1000))) : Array.from({length: 25}, (_, i) =>
       Array.from({length: 49}, (_, j) => i < 14 ? point(i/14, j/48) : point(j/48, (i-13)/12)));
     let yaw = 0, lift = 0;
     const paint = (angle: number) => {
       const tilt = (pitch ?? (custom || shape === "orbit" ? .68 : .18)) + .24*sin(angle) + lift;
       const c = cos(angle), s = sin(angle), ct = cos(tilt), st = sin(tilt);
       ctx.clearRect(0, 0, 160, 160);
-      ctx.lineWidth = custom ? .85 : 1.45;
+      const layers = Array.from({length: 6}, () => new Path2D());
       for (const line of lines) {
-        ctx.beginPath();
+        let px = 0, py = 0, previous = -1;
         for (const [x,y,z] of line) {
           const depth = x*s + z*c;
-          const scale = 69 / (1 - .16*(y*st + depth*ct));
-          ctx.lineTo(80 + scale*(x*c - z*s), 80 + scale*(y*ct - depth*st));
+          const cameraZ = y*st + depth*ct;
+          const scale = 69 / (1 - .16*cameraZ);
+          const u = 80 + scale*(x*c - z*s), v = 80 + scale*(y*ct - depth*st);
+          const layer = Math.max(0, Math.min(5, Math.floor(3 + cameraZ*3)));
+          if (layer !== previous) layers[layer].moveTo(previous < 0 ? u : px, previous < 0 ? v : py);
+          layers[layer].lineTo(u, v);
+          previous = layer;
+          px = u;
+          py = v;
         }
-        ctx.strokeStyle = ink;
-        ctx.stroke();
       }
+      ctx.strokeStyle = ink;
+      ctx.lineCap = "round";
+      layers.forEach((path, i) => {
+        ctx.globalAlpha = .22 + .156*i;
+        ctx.lineWidth = (custom || shape === "trefoil" ? .85 : 1.55) * (.7 + .1*i);
+        ctx.stroke(path);
+      });
+      ctx.globalAlpha = 1;
     };
     ctx.setTransform(canvas.width / 160, 0, 0, canvas.height / 160, 0, 0);
     const ink = getComputedStyle(canvas).color;
@@ -45,7 +66,7 @@ export function MeshIcon({ shape, pitch, label }: { label?: string; pitch?: numb
     let frame = 0, last = 0, lastMove = 0, x = 0, y = 0;
     let pointer: number | null = null;
     let vx = 0, vy = 0, scrollAngle = 0, target = 0;
-    const draw = () => paint(.5 + yaw + scrollAngle);
+    const draw = () => paint(yaw + (shape === "trefoil" ? .25*sin(scrollAngle) : .5 + scrollAngle));
     const tick = (now: number) => {
       frame = 0;
       if (!visible || motion.matches || pointer !== null) return;
