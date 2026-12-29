@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import styles from "./order-flow.module.css";
 
 const cases = [
@@ -44,6 +44,17 @@ function Node({ icon, text, active = true }: { icon: keyof typeof icons; text: s
 export function OrderFlow() {
   const [selected, setSelected] = useState(0);
   const example = cases[selected];
+  const [run, setRun] = useState(0);
+  const board = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.intersectionRatio >= .55) setRun(n => n + 1);
+    }, {threshold: .55});
+    observer.observe(board.current!);
+    return () => observer.disconnect();
+  }, []);
+  const ship = "M0 50 C58 50 42 1 100 1";
+  const review = "M0 50 C58 50 42 99 100 99";
   return (
     <section id="order-flow" className={styles.section} aria-labelledby="flow-title">
       <div className={styles.inner}>
@@ -51,26 +62,30 @@ export function OrderFlow() {
         <h2 id="flow-title">Where does the order go?</h2>
         <div className={styles.controls} role="group" aria-label="Choose a sample order">
           {cases.map(({name}, i) => (
-            <button key={name} type="button" aria-pressed={selected === i} onClick={() => setSelected(i)}>{name}</button>
+            <button key={name} type="button" aria-pressed={selected === i} onClick={() => { setSelected(i); setRun(n => n + 1); }}>{name}</button>
           ))}
         </div>
-        <div className={styles.board} data-review={!!example.review} aria-live="polite" aria-atomic="true">
-          <div className={styles.diagram} key={example.name}>
+        <div ref={board} className={styles.board} data-running={run > 0} data-review={!!example.review}>
+          <div className={styles.diagram} key={run}>
             <Node icon="order" text={example.input} />
             <span className={styles.wire} />
             <Node icon="source" text={example.source} />
             <span className={styles.wire} />
             <Node icon="check" text={example.check} />
             <svg className={styles.fork} viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-              <path pathLength="1" d="M0 50 C58 50 42 1 100 1" />
-              <path pathLength="1" d="M0 50 C58 50 42 99 100 99" />
+              <path pathLength="1" d={ship} />
+              <path pathLength="1" d={review} />
+              <path className={styles.marker} pathLength="1" d={example.review ? review : ship} />
             </svg>
             <div className={styles.routes}>
               <Node icon="ship" text="Warehouse" active={!example.review} />
               <Node icon="review" text="Human review" active={example.review} />
             </div>
           </div>
-          <p className={styles.outcome}>{example.outcome}</p>
+          <div className={styles.outcome}>
+            <p role="status"><strong>{example.review ? "Human review" : "Warehouse"}</strong>{example.outcome}</p>
+            <button className={styles.replay} type="button" onClick={() => setRun(n => n + 1)}>↻ Replay route</button>
+          </div>
         </div>
       </div>
     </section>

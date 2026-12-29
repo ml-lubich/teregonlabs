@@ -41,3 +41,12 @@ test('the pond stops offscreen and preserves the fallback photograph', () => {
   assert.match(home, /visibilitychange/);
   assert.match(pond, /cancelAnimationFrame/);
 });
+
+test('order routes wait for visibility and support replay without requiring motion', () => {
+  const flow = readFileSync(require.resolve('../components/order-flow.tsx'), 'utf8');
+  const css = readFileSync(require.resolve('../components/order-flow.module.css'), 'utf8');
+  assert.match(flow, /IntersectionObserver/);
+  assert.match(flow, /Replay route/);
+  assert.match(css, /prefers-reduced-motion: no-preference/);
+  assert.match(css, /stroke-dashoffset/);
+});
