@@ -98,3 +98,5 @@ A reversible scroll sequence on Home and About projects the three brand bars int
 The manual demo compares the editable reply with the source on dark panels. A decision replaces the action buttons until the user reopens the draft or starts another case.
 Order processing traces the selected route when the board enters view. Replay and case selection restart it. The destination stays explicit without motion.
 During assembly, keep all projected points inside the canvas and one complete centered caption readable at every scroll position.
+
+Work, Approach, Products and Water illustrate source lookup, warranty review, order fulfillment and filter matching with four-step 3D examples. Scrolling assembles the model in either direction. Select a step directly or drag horizontally to inspect the object. Arrow keys rotate and Home restores its orientation. Preserve vertical touch scrolling and unpinned reduced-motion controls.

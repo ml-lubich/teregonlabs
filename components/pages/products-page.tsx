@@ -1,5 +1,6 @@
 "use client";
 
+import { StudioSequence } from "../studio-sequence";
 import { useState } from "react";
 import meshes from "./product-meshes.json";
 import { MeshIcon } from "../mesh-icon";
@@ -119,6 +120,8 @@ export function ProductsPage() {
           );
         })}
       </section>
+
+      <StudioSequence story="orders" />
 
       <section className={styles.waterPractice} aria-labelledby="aqua-practice-title">
         <div><p className={styles.eyebrow}>FOCUSED PRACTICE / WATER</p><h2 id="aqua-practice-title">Aqua brings the work<br />closer to water.</h2></div>

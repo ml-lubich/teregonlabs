@@ -1,5 +1,6 @@
 "use client";
 
+import { StudioSequence } from "../studio-sequence";
 import styles from "./water-page.module.css";
 import Link from "next/link";
 import { useState } from "react";
@@ -71,6 +72,8 @@ export function WaterPage() {
           <a className={styles.action} href="#support-example">Try a sample case <span aria-hidden="true">↓</span></a>
         </div>
       </section>
+
+      <StudioSequence story="water" />
 
       <section className="aqua-capabilities section-pad" aria-labelledby="aqua-cap-title">
         <p className="eyebrow">CONNECTED CAPABILITIES</p><h2 id="aqua-cap-title">How a service case moves forward.</h2>

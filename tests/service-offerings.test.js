@@ -75,3 +75,14 @@ test('the studio sequence supports direct navigation on both pages', () => {
     expect(readFileSync(require.resolve(`../components/pages/${page}-page.tsx`), 'utf8')).toContain('<StudioSequence />');
   }
 });
+
+test('workflow models expose four steps, an active explanation and keyboard rotation', () => {
+  const { StudioSequence } = require('../components/studio-sequence.tsx');
+  for (const [page, story] of Object.entries({work:'knowledge', approach:'warranty', products:'orders', water:'water'})) {
+    const html = renderToStaticMarkup(React.createElement(StudioSequence, {story}));
+    expect(html).toContain('aria-label="Rotate');
+    expect(html.match(/<button/g)).toHaveLength(4);
+    expect(html.match(/aria-pressed="true"/g)).toHaveLength(1);
+    expect(readFileSync(require.resolve(`../components/pages/${page}-page.tsx`), 'utf8')).toContain(`<StudioSequence story="${story}"`);
+  }
+});

@@ -2,7 +2,36 @@
 
 import { useEffect, useRef, useState } from "react";
 
-const stages = [
+import { drawModel } from "./studio-models";
+
+const examples = {
+  water: { title: "Which filter fits?", model: "filter cartridge", steps: [
+    ["Model", "Read the model number from the customer’s photo."],
+    ["Parts", "Find the cartridge listed for that housing."],
+    ["Match", "Check the part number against the service manual."],
+    ["Review", "Show the technician the matching part and its source."],
+  ] },
+  knowledge: { title: "Which guide applies?", model: "manuals", steps: [
+    ["Ask", "A customer asks how to reset the filter light."],
+    ["Search", "Narrow the manuals to the customer’s model."],
+    ["Source", "Find the passage that explains the reset sequence."],
+    ["Reply", "Put the passage beside the draft so a rep can check it."],
+  ] },
+  orders: { title: "Can this order ship?", model: "shipping carton", steps: [
+    ["Order", "Read the part numbers and quantities on the order."],
+    ["Stock", "Compare each line with available stock."],
+    ["Reserve", "Reserve matching items. Flag shortages for a planner."],
+    ["Ship", "Send the confirmed pick list to the warehouse."],
+  ] },
+  warranty: { title: "Is it still covered?", model: "receipt", steps: [
+    ["Claim", "Bring the customer’s receipt into the case."],
+    ["Read", "Extract the purchase date and product model."],
+    ["Terms", "Compare the receipt with the applicable warranty clause."],
+    ["Review", "A rep checks the evidence and decides how to reply."],
+  ] },
+};
+type Story = keyof typeof examples;
+const brand = [
   ["Teregon", "One studio, two practices."],
   ["Sources", "Connect manuals, policies and case histories."],
   ["Systems", "Trace each answer back to its source."],
@@ -28,7 +57,9 @@ function geometry() {
   });
 }
 
-export function StudioSequence() {
+export function StudioSequence({story}: {story?: Story}) {
+  const example = story && examples[story];
+  const stages = example ? example.steps : brand;
   const root = useRef<HTMLElement>(null);
   const [active, setActive] = useState(0);
   const [manual, select] = useState(0);
@@ -37,8 +68,9 @@ export function StudioSequence() {
     const canvas = section.querySelector("canvas")!;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
-    const points = geometry();
-    const panel = canvas.parentElement!;
+    const points = story ? [] : geometry();
+    const panel = section.firstElementChild as HTMLElement;
+    let yaw = 0, dragX = 0;
     let frame = 0, previous = -1;
     const paint = () => {
       frame = 0;
@@ -50,6 +82,7 @@ export function StudioSequence() {
       previous = p;
       setActive(Math.round(p));
       panel.style.setProperty("--progress", String(p/3));
+      if (story) return drawModel(ctx, story, p, yaw);
       const k = Math.min(2, Math.floor(p)), t = p-k;
       const angle = p*2*Math.PI, cos = Math.cos(angle), sin = Math.sin(angle);
       const zoom = 1 + .16*Math.sin(Math.PI*t)**4;
@@ -83,22 +116,56 @@ export function StudioSequence() {
       ctx.restore();
     };
     const update = () => { if (!frame) frame = requestAnimationFrame(paint); };
+    const events = new AbortController();
+    if (story) {
+      const rotate = (angle: number) => {
+        yaw = angle;
+        canvas.setAttribute("aria-valuenow", String((Math.round(yaw*180/Math.PI)%360+360)%360));
+        previous = -1;
+        update();
+      };
+      const options = {signal: events.signal};
+      canvas.addEventListener("pointerdown", e => {
+        if (!e.isPrimary || e.button !== 0) return;
+        dragX = e.clientX;
+        canvas.setPointerCapture(e.pointerId);
+      }, options);
+      canvas.addEventListener("pointermove", e => {
+        if (!canvas.hasPointerCapture(e.pointerId)) return;
+        rotate(yaw + (e.clientX-dragX)*Math.PI/canvas.clientWidth);
+        dragX = e.clientX;
+      }, options);
+      canvas.addEventListener("keydown", e => {
+        if (e.key === "Home") rotate(0);
+        else if (e.key === "End") rotate(359*Math.PI/180);
+        else if (e.key === "ArrowRight" || e.key === "ArrowUp") rotate(yaw+.25);
+        else if (e.key === "ArrowLeft" || e.key === "ArrowDown") rotate(yaw-.25);
+        else return;
+        e.preventDefault();
+      }, options);
+    }
     const resize = new ResizeObserver(update);
     resize.observe(section);
     window.addEventListener("scroll", update, {passive:true});
     update();
     return () => {
+      events.abort();
       resize.disconnect();
       window.removeEventListener("scroll", update);
       cancelAnimationFrame(frame);
     };
-  }, [manual]);
+  }, [manual, story]);
 
-  return <section ref={root} className="studio-sequence" aria-label="How Teregon works">
+  return <section ref={root} id={story && "walkthrough"} className="studio-sequence" data-story={story} aria-label={example?.title ?? "How Teregon works"}>
     <div className="studio-stage">
-      <canvas width="800" height="800" aria-hidden="true" />
+      {example ? <div className="model-view">
+        <canvas width="800" height="800" tabIndex={0} role="slider" aria-valuemin={0} aria-valuemax={359} aria-valuenow={0}
+          aria-label={`Rotate ${example.model}`} />
+        <span>Drag to rotate · Scroll to explore</span>
+      </div> : <canvas width="800" height="800" aria-hidden="true" />}
       <div className="studio-caption">
-        <span>TEREGON / 0{active+1} OF 04</span>
+        <span>{example ? "WORKFLOW EXAMPLE" : "TEREGON"} / 0{active+1} OF 04</span>
+        {example && <h2>{example.title}</h2>}
         <div>{stages.map(([name,copy],i) => <p key={name} aria-hidden={active!==i}>{copy}</p>)}</div>
       </div>
       <div className="studio-steps">

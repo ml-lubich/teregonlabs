@@ -1,3 +1,4 @@
+import { StudioSequence } from "../studio-sequence";
 import { MeshIcon } from "../mesh-icon";
 import styles from "./work-page.module.css";
 import Link from "next/link";
@@ -70,6 +71,8 @@ export function WorkPage() {
           ))}
         </nav>
       </section>
+
+      <StudioSequence story="knowledge" />
 
       <section className={styles.panels} aria-label="Teregon Labs capabilities">
         {capabilities.map((item) => (

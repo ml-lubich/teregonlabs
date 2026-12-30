@@ -1,5 +1,6 @@
 "use client";
 
+import { StudioSequence } from "../studio-sequence";
 import { useState } from "react";
 import { MeshIcon } from "../mesh-icon";
 import Link from "next/link";
@@ -137,6 +138,8 @@ export function ApproachPage() {
           ))}
         </div>
       </section>
+
+      <StudioSequence story="warranty" />
 
       <WorkflowExamples />
 
