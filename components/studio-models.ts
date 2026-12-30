@@ -36,6 +36,7 @@ export function drawModel(ctx: CanvasRenderingContext2D, story: Story, p: number
 
   if (story === "water") {
     const open = a-c, focus = b-c;
+    const slate = "#1b2634", capTop = "#93a4b8", pleatTop = "#b8cee6", iceGlow = "#a8d4ff";
     function drum(y:number, h:number, radius:number, layer:number, pleats=0, glass=false) {
       const n = pleats ? 80 : 48;
       const rim = (i:number, offset:number): Point => {
@@ -46,12 +47,13 @@ export function drawModel(ctx: CanvasRenderingContext2D, story: Story, p: number
       for(let i=0;i<n;i++) {
         const angle = (i+.5)*2*PI/n-turn;
         const light = 36+20*cos(angle+.6)+ (pleats && i%2 ? -22 : 0);
-        const color = glass ? "#7dfcee12" : pleats && focus > 0 ?
-          `hsl(${154-110*focus} 72% ${light+13}%)` : `hsl(169 61% ${light}%)`;
+        const color = glass ? "#8cb8e818" : pleats
+          ? `hsl(${212-6*focus} ${36+22*focus}% ${light+8+4*focus}%)`
+          : `hsl(214 14% ${light+4}%)`;
         if(cos(angle)>0 || pleats) face([rim(i,-h/2),rim(i+1,-h/2),rim(i+1,h/2),rim(i,h/2)],color,layer);
         top.push(rim(i,-h/2));
       }
-      if(!glass) face(top,pleats ? mint : "#66d5b8", layer+1);
+      if(!glass) face(top,pleats ? pleatTop : capTop, layer+1);
     }
     drum(175+90*open,47,139,0);
     drum(144+87*open,16,125,2);
@@ -67,16 +69,16 @@ export function drawModel(ctx: CanvasRenderingContext2D, story: Story, p: number
       if (cos(angle-turn) <= 0) continue;
       const mark = (offset:number, height:number): Point =>
         [146*sin(angle+offset), -174-77*open+height, 146*cos(angle+offset)];
-      face([mark(-.055,-10),mark(.055,-10),mark(0,10)], i%2 ? deep : gold, 15);
+      face([mark(-.055,-10),mark(.055,-10),mark(0,10)], i%2 ? slate : gold, 15);
     }
     drum(-202-77*open,10,137,16);
     drum(-224-77*open,35,64,18);
     drum(-245-77*open,9,45,20);
-    face(Array.from({length:48},(_,i):Point=>[32*sin(i*PI/24),-250-77*open,32*cos(i*PI/24)]),deep,22);
+    face(Array.from({length:48},(_,i):Point=>[32*sin(i*PI/24),-250-77*open,32*cos(i*PI/24)]),slate,22);
     for(const sign of [-1,1]) {
       const y = sign*(143+64*open);
       const ring = Array.from({length:64},(_,i):Point=>[144*sin(i*PI/32),y,144*cos(i*PI/32)]);
-      face(ring,c>.6 ? mint : gold,22,true);
+      face(ring,c>.6 ? iceGlow : gold,22,true);
     }
   } else if (story === "knowledge") {
     for(let i=0;i<4;i++) {
