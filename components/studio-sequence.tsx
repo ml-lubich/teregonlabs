@@ -64,6 +64,15 @@ export function StudioSequence({story}: {story?: Story}) {
   const [active, setActive] = useState(0);
   const [manual, select] = useState(0);
   useEffect(() => {
+    // A streamed page can mount after the browser attempts fragment navigation.
+    if (!story || location.hash !== "#walkthrough") return;
+    const frame = requestAnimationFrame(() => {
+      if (location.hash === "#walkthrough" && scrollY === 0)
+        root.current?.scrollIntoView({behavior: "instant"});
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [story]);
+  useEffect(() => {
     const section = root.current!;
     const canvas = section.querySelector("canvas")!;
     const ctx = canvas.getContext("2d");
