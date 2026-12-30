@@ -50,17 +50,12 @@ export function StudioSequence() {
       previous = p;
       setActive(Math.round(p));
       panel.style.setProperty("--progress", String(p/3));
-      panel.querySelectorAll("p").forEach((caption,i) => {
-        const offset = Math.max(-1, Math.min(1,i-p));
-        caption.style.transform = `translateX(${offset*35}%)`;
-        caption.style.opacity = String(clamp(1.5-Math.abs(offset)*3));
-      });
       const k = Math.min(2, Math.floor(p)), t = p-k;
       const angle = p*2*Math.PI, cos = Math.cos(angle), sin = Math.sin(angle);
-      const zoom = 1 + .48*Math.sin(Math.PI*t)**4;
+      const zoom = 1 + .16*Math.sin(Math.PI*t)**4;
       const layers = Array.from({length: 8}, () => new Path2D());
       ctx.clearRect(0,0,800,800);
-      let lastX = 0, lastY = 0;
+      let lastX = 0, lastY = 0, extent = 0;
       points.forEach((poses,i) => {
         const a = poses[k], b = poses[k+1];
         const f = clamp(t*1.34-.34*(i/points.length));
@@ -69,17 +64,23 @@ export function StudioSequence() {
         const depth = x*sin+z*cos;
         const scale = 350*zoom/(1-.16*depth);
         const X = 400+scale*(x*cos-z*sin), Y = 400+scale*y;
+        extent = Math.max(extent, Math.abs(X-400), Math.abs(Y-400));
         const path = layers[Math.max(0,Math.min(7,Math.floor(4+depth*4)))];
         if (i%64) { path.moveTo(lastX,lastY); path.lineTo(X,Y); }
         if (i%4===0) path.rect(X-2,Y-2,4,4);
         lastX=X;
         lastY=Y;
       });
-      ctx.lineWidth = 1.7;
+      // Fit the whole intermediate pose, including the near side of each ring.
+      const fit = Math.min(1, 375 / extent);
+      ctx.save();
+      ctx.setTransform(fit, 0, 0, fit, 400*(1-fit), 400*(1-fit));
+      ctx.lineWidth = 1.7 / fit;
       layers.forEach((path,i) => {
         ctx.strokeStyle = `hsla(${86+p*34},85%,${67+i*3}%,${.16+i*.11})`;
         ctx.stroke(path);
       });
+      ctx.restore();
     };
     const update = () => { if (!frame) frame = requestAnimationFrame(paint); };
     const resize = new ResizeObserver(update);

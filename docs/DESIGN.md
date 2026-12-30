@@ -97,3 +97,4 @@ About centers its introduction over the portrait grid. The studio uses a dark bl
 A reversible scroll sequence on Home and About projects the three brand bars into data layers, a connected globe and a water drop. Stage controls jump directly to each shape. Reduced motion and short screens use a static, unpinned layout.
 The manual demo compares the editable reply with the source on dark panels. A decision replaces the action buttons until the user reopens the draft or starts another case.
 Order processing traces the selected route when the board enters view. Replay and case selection restart it. The destination stays explicit without motion.
+During assembly, keep all projected points inside the canvas and one complete centered caption readable at every scroll position.
