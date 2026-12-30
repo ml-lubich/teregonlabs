@@ -36,7 +36,7 @@ export function drawModel(ctx: CanvasRenderingContext2D, story: Story, p: number
 
   if (story === "water") {
     const open = a-c, focus = b-c;
-    const slate = "#1b2634", capTop = "#93a4b8", pleatTop = "#b8cee6", iceGlow = "#a8d4ff";
+    const slate = "#1b2634", capTop = "#b9cce0", pleatTop = "#d4e6fa", iceGlow = "#cde8ff";
     function drum(y:number, h:number, radius:number, layer:number, pleats=0, glass=false) {
       const n = pleats ? 80 : 48;
       const rim = (i:number, offset:number): Point => {
@@ -46,10 +46,14 @@ export function drawModel(ctx: CanvasRenderingContext2D, story: Story, p: number
       const top: Point[] = [];
       for(let i=0;i<n;i++) {
         const angle = (i+.5)*2*PI/n-turn;
-        const light = 36+20*cos(angle+.6)+ (pleats && i%2 ? -22 : 0);
-        const color = glass ? "#8cb8e818" : pleats
-          ? `hsl(${212-6*focus} ${36+22*focus}% ${light+8+4*focus}%)`
-          : `hsl(214 14% ${light+4}%)`;
+        const spec = Math.pow(Math.max(0, cos(angle+.55)), 8);
+        const rimGlint = Math.pow(Math.max(0, cos(angle-1.15)), 12);
+        const light = 34+20*cos(angle+.6)+28*spec+12*rimGlint+(pleats && i%2 ? -22 : 0);
+        const color = glass
+          ? `rgba(195,228,255,${(0.08+0.24*spec+0.12*rimGlint).toFixed(3)})`
+          : pleats
+            ? `hsl(${211-8*focus} ${38+22*focus-16*spec}% ${Math.min(92, light+8+4*focus)}%)`
+            : `hsl(214 ${16-10*spec}% ${Math.min(94, light+5)}%)`;
         if(cos(angle)>0 || pleats) face([rim(i,-h/2),rim(i+1,-h/2),rim(i+1,h/2),rim(i,h/2)],color,layer);
         top.push(rim(i,-h/2));
       }
