@@ -57,7 +57,9 @@ function geometry() {
   });
 }
 
-export function StudioSequence({story}: {story?: Story}) {
+export function StudioSequence({story: fixedStory, gallery = false}: {story?: Story; gallery?: boolean}) {
+  const [choice, choose] = useState<Story>("water");
+  const story = gallery ? choice : fixedStory;
   const example = story && examples[story];
   const stages = example ? example.steps : brand;
   const root = useRef<HTMLElement>(null);
@@ -173,7 +175,15 @@ export function StudioSequence({story}: {story?: Story}) {
         <span>Drag to rotate · Scroll to explore</span>
       </div> : <canvas width="800" height="800" aria-hidden="true" />}
       <div className="studio-caption">
-        <span>{example ? "WORKFLOW EXAMPLE" : "TEREGON"} / 0{active+1} OF 04</span>
+        {gallery ? (
+          <select aria-label="Choose a 3D demo" value={choice} onChange={event => choose(event.target.value as Story)}
+            className="rounded-full border border-[#b8e7ce66] bg-[#103631] px-4 py-2 text-sm text-[#c6eda5]">
+            <option value="water">Filter matching</option>
+            <option value="orders">Order fulfillment</option>
+            <option value="knowledge">Manual search</option>
+            <option value="warranty">Warranty review</option>
+          </select>
+        ) : <span>{example ? "WORKFLOW EXAMPLE" : "TEREGON"} / 0{active+1} OF 04</span>}
         {example && <h2>{example.title}</h2>}
         <div>{stages.map(([name,copy],i) => <p key={name} aria-hidden={active!==i}>{copy}</p>)}</div>
       </div>

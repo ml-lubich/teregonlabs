@@ -427,6 +427,7 @@ export function HomePage() {
           </p>
           <div className="hero-actions mt-8 flex flex-wrap items-center gap-5">
             <Link className="inline-flex min-h-14 items-center justify-between gap-8 rounded-md bg-[#e4ebdc] px-5 text-sm font-medium text-[#17271f] transition hover:-translate-y-0.5 hover:bg-white" href="#selected-work">Explore our work <span aria-hidden="true">↗</span></Link>
+            <a className="inline-flex min-h-12 items-center gap-3 text-sm text-[#e3e9df] transition hover:text-[#c5d89e]" href="#walkthrough">See 3D demos <span aria-hidden="true">↓</span></a>
             <a className="inline-flex min-h-12 items-center gap-3 text-sm text-[#e3e9df] transition hover:text-[#c5d89e]" href={contactHref("Talk with Teregon")}>Start a conversation <span aria-hidden="true">↗</span></a>
           </div>
         </div>
@@ -510,6 +511,8 @@ export function HomePage() {
           </div>
         </div>
       </section>
+
+      <StudioSequence gallery />
 
       <section id="offerings" className="scroll-mt-24 bg-[linear-gradient(120deg,#142820_0%,#183438_100%)] px-5 py-12 text-[#f2f4ec] sm:px-8 md:py-16 lg:px-[8vw]" aria-labelledby="offerings-title">
         <div className="mx-auto max-w-[1320px]">

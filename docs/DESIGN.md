@@ -100,3 +100,4 @@ Order processing traces the selected route when the board enters view. Replay an
 During assembly, keep all projected points inside the canvas and one complete centered caption readable at every scroll position.
 
 Work, Approach, Products and Water illustrate source lookup, warranty review, order fulfillment and filter matching with four-step 3D examples. Scrolling assembles the model in either direction. Select a step directly or drag horizontally to inspect the object. Arrow keys rotate and Home restores its orientation. Preserve vertical touch scrolling and unpinned reduced-motion controls.
+The homepage hero links to #walkthrough, where the same four 3D examples share a model selector and step controls.

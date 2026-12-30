@@ -86,3 +86,13 @@ test('workflow models expose four steps, an active explanation and keyboard rota
     expect(readFileSync(require.resolve(`../components/pages/${page}-page.tsx`), 'utf8')).toContain(`<StudioSequence story="${story}"`);
   }
 });
+
+test('homepage links to the four interactive models', () => {
+  const { StudioSequence } = require('../components/studio-sequence.tsx');
+  const home = readFileSync(require.resolve('../components/pages/home-page.tsx'), 'utf8');
+  expect(home).toContain('href="#walkthrough"');
+  expect(home).toContain('<StudioSequence gallery />');
+  const html = renderToStaticMarkup(React.createElement(StudioSequence, {gallery:true}));
+  expect(html).toContain('id="walkthrough"');
+  expect(html.match(/<option/g)).toHaveLength(4);
+});
