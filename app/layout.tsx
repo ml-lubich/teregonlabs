@@ -8,7 +8,6 @@ import "../briopedia.css";
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"], display: "swap" });
 const spaceGrotesk = Space_Grotesk({ variable: "--font-space-grotesk", subsets: ["latin"], display: "swap" });
 const dmMono = DM_Mono({ variable: "--font-dm-mono", subsets: ["latin"], weight: ["400", "500"], display: "swap" });
-const theme = process.env.SITE_THEME === "forest" ? "forest" : "mono";
 const siteUrl = new URL("https://teregonlabs.com");
 
 export const metadata: Metadata = {
@@ -63,7 +62,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: theme === "forest" ? "#050706" : "#060606",
+  themeColor: "#060606",
 };
 
 const jsonLd = {
@@ -78,7 +77,7 @@ const jsonLd = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" data-theme={theme} className={`${inter.variable} ${spaceGrotesk.variable} ${dmMono.variable}`}>
+    <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable} ${dmMono.variable}`}>
       <body>
         <script
           type="application/ld+json"

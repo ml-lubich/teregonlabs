@@ -109,8 +109,9 @@ describe('active Next.js homepage motion and controls', () => {
 });
 
 test('forest hero pairs near-black with leaf green and limits kinetic type to motion-enabled users', () => {
-  const palette = readFileSync(require.resolve('../app/theme.css'), 'utf8');
-  expect(palette).toContain(':root[data-theme="mono"]');
+  const palette = readFileSync(require.resolve('../public/theme.css'), 'utf8');
+  expect(palette).toContain('--desaturation: 1;');
+  expect(readFileSync(require.resolve('../public/demos/index.html'), 'utf8')).toContain('href="/theme.css"');
   expect(palette).toContain('--forest: #050706;');
   expect(palette).toContain('--moss: #a6e7aa;');
   expect(styles).toMatch(/@media \(prefers-reduced-motion: no-preference\)\s*\{\s*\.hero-headline-phrase > span[^}]*animation: type-rise/);

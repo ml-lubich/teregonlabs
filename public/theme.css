@@ -1,4 +1,7 @@
 :root {
+  /* 1 = monochrome, 0 = forest. Includes canvas, photography and /demos. */
+  --desaturation: 1;
+  filter: grayscale(var(--desaturation));
   color-scheme: dark;
   --ink: #f8faf8;
   --ink-soft: #cde2d4;
@@ -20,16 +23,4 @@
   --glass: linear-gradient(119deg,#ffffff21,transparent 31% 74%,#ffffff0d),rgb(5 12 8 / 69%);
   --rim: inset 0 1px 1px #ffffff59,inset 0 -1px 1px #ffffff24,0 14px 36px #0003;
   --lens: saturate(130%) blur(2px);
-}
-
-/* The root also covers raster art, embedded demos and canvas lighting. */
-:root[data-theme="mono"] {
-  --ink: #fafafa;
-  --ink-soft: #dedede;
-  --forest: #060606;
-  --paper: #090909;
-  --moss: #f4f4f4;
-  --muted: #bababa;
-  --glass: linear-gradient(119deg,#ffffff24,transparent 31% 74%,#ffffff10),rgb(6 6 6 / 72%);
-  filter: grayscale(1);
 }

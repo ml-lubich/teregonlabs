@@ -104,4 +104,4 @@ The homepage hero links to #walkthrough, where the same four 3D examples share a
 
 ## Theme and motion
 
-Set SITE_THEME=forest at build time for the forest palette. The default is mono. app/theme.css owns the palette, font families and glass material. Monochrome also desaturates canvas and photographic content. Shared meshes use perspective, depth attenuation and moving highlights. Pointer tilt and the scroll-revealed footer wordmark respect reduced motion.
+Set --desaturation in public/theme.css to 0 for forest or 1 for monochrome (default), then rebuild. Both the app and standalone demo share this file. It owns the palette, font families and glass material. Monochrome also desaturates canvas and photographic content. Shared meshes use perspective, depth attenuation and moving highlights. Pointer tilt and the scroll-revealed footer wordmark respect reduced motion.

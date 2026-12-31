@@ -2,7 +2,7 @@
 @import "tw-shimmer";
 @import "./theme-subpages.css";
 
-@import "./theme.css";
+@import "../public/theme.css";
 
 :root {
   --site-width: 1440px;
@@ -920,11 +920,6 @@ body .hero-home .hero-proof .hero-proof-card:hover>b { background: #ffffff24; }
   filter: drop-shadow(0 0 14px var(--glow));
 }
 
-.story-model span {
-  color: #e2fff6;
-  font: 500 11px/1.4 var(--mono);
-  letter-spacing: .06em;
-}
 
 .story-status {
   color: var(--moss);

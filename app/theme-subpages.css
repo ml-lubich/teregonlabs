@@ -1046,7 +1046,6 @@
 }
 .model-view canvas:active { cursor: grabbing; }
 .model-view canvas:focus-visible { outline: 2px solid var(--moss); border-radius: 16px; }
-.model-view span { font: 11px var(--mono); color: #bce3db; }
 [data-story] .studio-caption h2 { margin: 14px 0; font: 500 clamp(32px,5vw,76px)/1.02 var(--display); letter-spacing: -.055em; text-wrap: balance; }
 [data-story] .studio-caption p { font: 400 clamp(16px,1.45vw,22px)/1.45 var(--sans); letter-spacing: -.01em; color: #d9ece7; padding: 0; }
 [data-story] .studio-steps { width: 100%; }
@@ -1062,9 +1061,6 @@
 @media (prefers-reduced-motion: no-preference) and (min-height: 640px) {
   .studio-sequence[data-story] { height: 235svh; }
   [data-story] .studio-stage { height: auto; min-height: 100svh; }
-}
-@media (prefers-reduced-motion: reduce), (max-height: 639px) {
-  .model-view span { display: none; }
 }
 [data-story=orders] .studio-stage { padding-top: 132px; }
 @media (max-height: 740px) and (max-width: 899px) {
