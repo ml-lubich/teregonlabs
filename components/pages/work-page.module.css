@@ -4,7 +4,7 @@
   align-items: center;
   gap: clamp(24px, 4vw, 64px);
   background: var(--canopy);
-  color: var(--paper);
+  color: var(--ink);
   padding: clamp(36px, 5vw, 78px) max(var(--site-gutter), (100% - 1320px)/2) 24px;
 }
 .intro h1 {

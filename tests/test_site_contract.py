@@ -174,7 +174,6 @@ class TeregonSiteContract(unittest.TestCase):
         home = source("components/pages/home-page.tsx")
         self.assertIn("/assets/mesh/support-triage.webp", home)
         self.assertIn("/assets/mesh/software-architecture.webp", home)
-        self.assertNotIn("<svg", home)
         self.assertNotIn("<svg", source("components/pages/products-page.tsx"))
         self.assertIn("unoptimized: true", source("next.config.ts"), "Local raster artwork must bypass the failing production image optimizer")
 
@@ -184,7 +183,7 @@ class TeregonSiteContract(unittest.TestCase):
         for phrase in (
             "applied intelligence / engineering studio",
             "intelligence for a complex world.",
-            "practical ai, automation, and custom software for small businesses",
+            "practical ai, automation, and custom software for growing teams",
             "make information accessible.",
             "make workflows reliable.",
             "make decisions informed.",

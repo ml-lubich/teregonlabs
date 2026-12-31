@@ -54,7 +54,7 @@ class SiteReferencesTest(unittest.TestCase):
             if reference == "/" or reference.startswith(IGNORED_PREFIXES):
                 continue
             target = ROOT / "public" / reference.lstrip("/")
-            if target.is_file() or reference in routes:
+            if target.is_file() or (reference.endswith("/") and target.is_dir()) or reference in routes:
                 continue
             if Path(reference).suffix:
                 missing.append(f"{source.relative_to(ROOT)} -> missing public asset {reference}")

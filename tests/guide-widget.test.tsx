@@ -13,7 +13,7 @@ test("GuideWidget renders one labelled dialog and one provider privacy disclosur
   expect(html).toContain('<dialog class="guide-dialog" id="teregon-guide" aria-labelledby="teregon-guide-title" aria-modal="true">');
   expect(html).toContain('id="teregon-guide-title"');
   expect(html).toContain('id="guide-messages" role="log" aria-live="polite"');
-  expect(html).toContain('aria-label="Close Teregon Guide"');
+  expect(html).toContain('aria-label="Close TeregonAI"');
   expect(html).toContain('<label for="guide-input">Ask about Teregon</label>');
   expect(html).toContain('id="guide-input"');
   expect(disclosureCount).toBe(1);

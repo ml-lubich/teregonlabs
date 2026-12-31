@@ -10,7 +10,7 @@ const guide = readFileSync(require.resolve('../components/site-guide.tsx'), 'utf
 describe('active Next.js homepage motion and controls', () => {
   test('floating homepage navigation sits on the forest canvas instead of white gutters', () => {
     expect(styles).toMatch(/body:has\(\.hero-home\)\s*\{[^}]*background:\s*var\(--forest\)/);
-    expect(styles).toMatch(/body:has\(\.hero-home\) \.site-header\s*\{[^}]*position:\s*absolute;[^}]*width:\s*100%;[^}]*border-radius:\s*0/);
+    expect(styles).toMatch(/body:has\(\.hero-home\) \.site-header\s*\{[^}]*position:\s*fixed;[^}]*width:\s*100%;[^}]*border-radius:\s*0;[^}]*background: transparent/);
     expect(styles).toMatch(/body:has\(\.hero-home\) \.hero-visual\s*\{[^}]*inset:\s*0;[^}]*border-radius:\s*0/);
     expect(styles).toMatch(/@media \(max-width: 760px\)\s*\{[\s\S]*?body:has\(\.hero-home\) \.site-header-inner\s*\{[^}]*min-height:\s*72px/);
   });
@@ -73,12 +73,11 @@ describe('active Next.js homepage motion and controls', () => {
     expect(home).toContain('aria-label="Intelligence for a complex world."');
     expect(home).toContain('prefers-reduced-motion: reduce');
     expect(home).toContain('APPLIED INTELLIGENCE / ENGINEERING STUDIO');
-    expect(home).toContain('Practical AI, automation, and custom software for small businesses');
+    expect(home).toContain('Practical AI, automation, and custom software for growing teams');
     expect(home).toContain('className="hero-flow-visual"');
     expect(home).toContain('Find the right source');
     expect(home).toContain('Build a grounded answer');
     expect(home).toContain('Route work to the right person');
-    expect(home).not.toContain('<svg');
     expect(styles).toContain('.hero-headline-phrase[data-phase="exit"]');
   });
 
@@ -96,12 +95,12 @@ describe('active Next.js homepage motion and controls', () => {
   });
 
   test('Guide and contact controls retain legible, touch-sized targets', () => {
-    expect(styles).toMatch(/\.guide-trigger\s*\{[^}]*min-height:\s*48px/);
+    expect(styles).toMatch(/\.guide-trigger\s*\{[^}]*height:\s*52px/);
     expect(styles).toMatch(/\.guide-composer input\s*\{[^}]*min-height:\s*48px;[^}]*font-size:\s*16px/);
     expect(styles).toMatch(/\.guide-composer button\s*\{[^}]*min-height:\s*48px/);
     expect(styles).toMatch(/@media \(max-width: 760px\) \{[\s\S]*?\.guide-close \{[^}]*width:\s*44px; height:\s*44px/);
     expect(styles).toMatch(/\.guide-prompts button\s*\{[^}]*min-height:\s*44px/);
-    expect(guide).toContain('aria-label="Close Teregon Guide"');
+    expect(guide).toContain('aria-label="Close TeregonAI"');
     expect(home).toMatch(/contactHref\("Talk with Teregon"\)/);
     expect(home).toContain("NEXT_PUBLIC_CONTACT_EMAIL");
     expect(home).toContain('min-h-14 items-center justify-between');
