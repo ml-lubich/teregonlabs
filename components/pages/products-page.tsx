@@ -104,7 +104,6 @@ export function ProductsPage() {
                 <h2 id={`${detail.id}-title`}>{offer.name}</h2>
                 <p>{offer.summary}</p>
                 <MeshIcon label={offer.name} shape={meshes[offer.mark]} pitch={offer.mark === "aqua" ? .02 : undefined} />
-                <span className={styles.hint}>Drag to rotate</span>
               </div>
               <div className={styles.serviceBody}>
                 <p className={styles.description}>{offer.detail}</p>

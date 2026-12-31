@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
+import styles from "./site-header.module.css";
 
 const products = [
   { name: "Teregon Aqua", href: "/products#aqua", detail: "Water industry services" },
@@ -15,6 +16,27 @@ const products = [
 
 export function SiteHeader() {
   const pathname = usePathname();
+  const headerRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const header = headerRef.current;
+    if (!header) return;
+    let anchor = Math.max(0, window.scrollY);
+    header.removeAttribute("data-hidden");
+    function updateHeader() {
+      if (!header) return;
+      const y = Math.max(0, window.scrollY);
+      header.toggleAttribute("data-scrolled", y > 24);
+      const down = y > anchor;
+      if (y <= 96 || Math.abs(y - anchor) >= (down ? 16 : 6)) {
+        header.toggleAttribute("data-hidden", down && y > 96);
+        anchor = y;
+      }
+    }
+    updateHeader();
+    window.addEventListener("scroll", updateHeader, { passive: true });
+    return () => window.removeEventListener("scroll", updateHeader);
+  }, [pathname]);
+
   const mobileMenu = useRef<HTMLDetailsElement>(null);
   const productsMenu = useRef<HTMLDetailsElement>(null);
   const closeMenus = () => {
@@ -63,7 +85,7 @@ export function SiteHeader() {
   );
 
   return (
-    <header className="site-header">
+    <header ref={headerRef} className={`site-header ${styles.header}`}>
       <a className="skip-link" href="#main-content">Skip to content</a>
       <div className="site-header-inner">
         <Link className="site-brand" href="/" aria-label="Teregon Labs home" onClick={closeMenus}>

@@ -72,7 +72,7 @@
   --accent: #306552;
 }
 .panels article:nth-child(even) {
-  background: radial-gradient(ellipse at 72% 100%, #22545d, transparent 64%), linear-gradient(120deg, #0e2721, #173e38);
+  background: radial-gradient(ellipse at 72% 100%, #334c3c, transparent 64%), linear-gradient(120deg, #0e2721, #173e38);
   color: #f2f8ef;
   --accent: #bde8bf;
 }

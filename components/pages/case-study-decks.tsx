@@ -135,7 +135,7 @@ export function BrioBotDeck() {
           ["Validation", "Python checks formats, allowed values, and records", "CHECK"],
           ["Human review", "A representative reviews before any write", "DECIDE"],
         ]} />
-        <p className={styles.smallCaption}>Workflow summarized from prior team implementation notes.</p>
+        <p className={styles.smallCaption}>The representative can inspect the evidence alongside each proposed field.</p>
       </Slide>
 
       <Slide product="support-automation" index={4} eyebrow="CONTROL / BOUNDED AUTOMATION" title={<>The model proposes.<br />Rules protect the record.</>}>
@@ -150,10 +150,10 @@ export function BrioBotDeck() {
             <li><b>Safe stop</b><span>Uncertain or invalid cases stop for human review; dry-run is the default.</span></li>
           </ul>
         </div>
-        <Note>Langfuse traces supported review of the workflow. Prior team experience; impact from the separate retrieval-grounded knowledge assistant is described in the support knowledge presentation.</Note>
+        <Note>The prior team used Langfuse traces to review how the assistant reached each proposal.</Note>
       </Slide>
 
-      <Slide product="support-automation" index={5} eyebrow="WHAT THE CASE ESTABLISHES" title={<>An engineering result,<br />not a revenue claim.</>}>
+      <Slide product="support-automation" index={5} eyebrow="WHAT THE CASE ESTABLISHES" title={<>What happens before<br />a case update?</>}>
         <div className={styles.statementGrid}>
           <article><span>01</span><h2>Evidence before fields</h2><p>Product records and policy material inform the proposed case update.</p></article>
           <article><span>02</span><h2>Deterministic checks</h2><p>Python rules validate values and protect the Salesforce write boundary.</p></article>
@@ -163,9 +163,9 @@ export function BrioBotDeck() {
         <Note>Prior team materials include offline evaluation work. The prior team reported approximately $2 million in annual support savings; the system was selected over a competing AI pilot.</Note>
       </Slide>
 
-      <Slide product="support-automation" index={6} eyebrow="TEREGON LABS / APPLIED AI + SOFTWARE" dark title={<>The useful part is<br />the whole workflow.</>}>
+      <Slide product="support-automation" index={6} eyebrow="TEREGON LABS / APPLIED AI + SOFTWARE" dark title={<>Who approves<br />the update?</>}>
         <div className={styles.takeawayLayout}>
-          <p className={styles.takeawayLead}>For a support team, the model is only one step. Useful automation connects the case system, product knowledge, validation rules, and the person responsible for the answer.</p>
+          <p className={styles.takeawayLead}>A representative checks the proposed reply against the policy and the customer’s photo. If the evidence is incomplete, the case stays open for review.</p>
           <div className={styles.nextSteps}>
             <span>Map the current process</span><span>Connect approved evidence</span><span>Keep writes bounded</span><span>Measure against a team baseline</span>
           </div>
@@ -192,7 +192,7 @@ export function BriopediaDeck() {
         </div>
       </Slide>
 
-      <Slide product="support-knowledge" index={2} eyebrow="THE WORK / SUPPORT KNOWLEDGE" title={<>A useful answer starts<br />with maintained material.</>}>
+      <Slide product="support-knowledge" index={2} eyebrow="THE WORK / SUPPORT KNOWLEDGE" title={<>Which version of<br />the guide applies?</>}>
         <div className={styles.problemLayout}>
           <figure className={styles.productArt}>
             <Image src="/assets/mesh/support-knowledge.webp" width={1024} height={1024} alt="Illustrative support knowledge artwork" />
@@ -223,10 +223,10 @@ export function BriopediaDeck() {
           <div className={styles.mockSidebar}><div className={styles.mockBrand}>Knowledge <span>SUPPORT LIBRARY</span></div><p>KNOWLEDGE</p><b>Water dispenser guide</b><span>Filter replacement</span><span>Temperature issue</span><span>Service policy</span><div className={styles.mockHistory}>VERSION HISTORY<br /><small>Product guide · updated</small></div></div>
           <div className={styles.mockMain}><div className={styles.mockTop}>SUPPORT SEARCH <span>ILLUSTRATIVE UI</span></div><div className={styles.mockQuestion}>How do I prepare this unit for filter replacement?</div><div className={styles.mockAnswer}><b>Answer draft</b><p>Use the approved product guide to identify the unit’s filter procedure. Confirm the model before sharing steps.</p><div className={styles.mockSource}><span>WIKI SOURCE</span><b>Water dispenser guide / Filter replacement</b><small>Retrieved passage · review source before replying</small></div></div><div className={styles.mockInput}>Ask a product question…</div></div>
         </div>
-        <Note>Illustrative interface only. Text is generic and is not product guidance or a live product capture.</Note>
+        <Note>This example illustrates how citations work. For service instructions, consult the approved manual for your model.</Note>
       </Slide>
 
-      <Slide product="support-knowledge" index={5} eyebrow="TECHNICAL SHAPE / PACKAGED FOR A TEAM" title={<>A replaceable model layer.<br />A retained knowledge base.</>}>
+      <Slide product="support-knowledge" index={5} eyebrow="TECHNICAL SHAPE / PACKAGED FOR A TEAM" title={<>Change the model.<br />Keep the library.</>}>
         <div className={styles.architectureLayout}>
           <div className={styles.architectureFlow}>
             <span>Next.js<br /><small>SUPPORT INTERFACE</small></span><i>→</i>
@@ -240,7 +240,7 @@ export function BriopediaDeck() {
 
       <Slide product="support-knowledge" index={6} eyebrow="TEREGON LABS / APPLIED AI + SOFTWARE" dark title={<>Search should lead<br />back to the source.</>}>
         <div className={styles.takeawayLayout}>
-          <p className={styles.takeawayLead}>The system’s durable part is the maintained knowledge. Retrieval and language models help people reach it; citations and editable history keep the answer connected to its source.</p>
+          <p className={styles.takeawayLead}>When a policy changes, the team updates the wiki. A representative can follow the citation in a draft reply and check the revision history before sending it.</p>
           <div className={styles.nextSteps}><span>Maintain the knowledge</span><span>Retrieve before drafting</span><span>Show the source</span><span>Keep the model replaceable</span></div>
         </div>
         <div className={styles.endLinks}><Link href="/support-knowledge">Read the support knowledge case page ↗</Link><Link href="/">Explore Teregon Labs ↗</Link></div>

@@ -121,7 +121,6 @@ function SupportStory() {
         <div className="story-art">
           <div className="story-model">
             <MeshIcon key={age} label={`${shape} model`} shape={shape} />
-            <span aria-hidden="true">↔ Drag to rotate</span>
           </div>
           <div className="story-caption">
             <p className="eyebrow">SUPPORT / INTERACTIVE EXAMPLE</p>
@@ -432,21 +431,21 @@ export function HomePage() {
           </div>
         </div>
         <aside className="hero-proof" aria-label="Selected work and practice">
-          <Link className="hero-proof-card" href="/work">
+          <Link {...cardMotion} className="hero-proof-card" href="/work">
             <MeshIcon shape="globe" />
             <span className="hero-proof-kicker">CLIENT WORK</span>
             <strong>ERIA + W3 Sourcing</strong>
             <span>Live websites and connected workflows</span>
             <b aria-hidden="true">↗</b>
           </Link>
-          <Link className="hero-proof-card" href="#team-systems">
+          <Link {...cardMotion} className="hero-proof-card" href="#team-systems">
             <MeshIcon shape="orbit" />
             <span className="hero-proof-kicker">PRIOR TEAM SYSTEMS</span>
             <strong>Support AI + knowledge</strong>
             <span>Source-linked support tools</span>
             <b aria-hidden="true">↗</b>
           </Link>
-          <Link className="hero-proof-card hero-proof-card-aqua" href="/water">
+          <Link {...cardMotion} className="hero-proof-card hero-proof-card-aqua" href="/water">
             <MeshIcon shape="drop" />
             <span className="hero-proof-kicker">WATER PRACTICE</span>
             <strong>Water operations</strong>
@@ -456,12 +455,12 @@ export function HomePage() {
         </aside>
       </section>
 
-      <section className="bg-[var(--forest)] px-5 pb-10 pt-3 text-[#eef4ff] sm:px-8 lg:px-[8vw]" aria-labelledby="experience-logos-title">
+      <section className="bg-[var(--forest)] px-5 pb-10 pt-3 text-[#f8faf8] sm:px-8 lg:px-[8vw]" aria-labelledby="experience-logos-title">
         <div className="mx-auto grid max-w-[1320px] gap-5 border-t border-white/15 pt-6 md:grid-cols-[.7fr_1.3fr] md:items-center">
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-[.16em] text-[#72d7ff]">TEAM EXPERIENCE</p>
+            <p className="font-mono text-[10px] uppercase tracking-[.16em] text-[#c2efc6]">TEAM EXPERIENCE</p>
             <h2 id="experience-logos-title" className="mt-2 text-lg font-medium tracking-[-.03em]">Where our team has worked.</h2>
-            <p className="mt-2 max-w-[44ch] text-xs leading-5 text-[#afc2db]">Prior team experience and collaborations, not Teregon Labs clients.</p>
+            <p className="mt-2 max-w-[44ch] text-xs leading-5 text-[#b9d1c1]">Prior team experience and collaborations, not Teregon Labs clients.</p>
           </div>
           <div className="experience-reel" data-paused={paused}>
             <div className="logo-window">
@@ -486,7 +485,7 @@ export function HomePage() {
       <StudioSequence />
       <OrderFlow />
 
-      <section className="bg-[#05070a] px-5 py-12 sm:px-8 md:py-16 lg:px-[8vw]" aria-labelledby="capabilities-title">
+      <section className="bg-[#050706] px-5 py-12 sm:px-8 md:py-16 lg:px-[8vw]" aria-labelledby="capabilities-title">
         <div className="mx-auto max-w-[1320px]">
           <Reveal className="mb-10 flex flex-col justify-between gap-5 md:flex-row md:items-end">
             <div><p className="mb-4 font-mono text-[10px] uppercase tracking-[.16em] text-[var(--muted)]">WHAT WE BUILD</p><h2 id="capabilities-title" className="max-w-[18ch] text-4xl font-medium leading-[1.02] tracking-[-.07em] sm:text-5xl">What your team can do.</h2></div>
@@ -495,10 +494,10 @@ export function HomePage() {
           <div className="grid gap-4 md:grid-cols-3">
             {capabilities.map((capability) => (
               <Reveal key={capability.number} className="h-full scroll-panel">
-                <Link href={`/work#${capability.number === "01" ? "ai" : capability.number === "02" ? "data" : "build"}`} {...cardMotion} className="capability-card group flex h-full flex-col overflow-hidden rounded-xl border border-[var(--line)] bg-[#0e1622] transition duration-500 hover:-translate-y-1 hover:shadow-[0_18px_48px_#18231d14]">
-                  <div className="relative aspect-[1.8] overflow-hidden bg-[linear-gradient(145deg,#0e1622,#10233c)]">
+                <Link href={`/work#${capability.number === "01" ? "ai" : capability.number === "02" ? "data" : "build"}`} {...cardMotion} className="capability-card group flex h-full flex-col overflow-hidden rounded-xl border border-[var(--line)] bg-[#141c17] transition duration-500 hover:-translate-y-1 hover:shadow-[0_18px_48px_#18231d14]">
+                  <div className="relative aspect-[1.8] overflow-hidden bg-[linear-gradient(145deg,#141c17,#1d2f23)]">
                     <Image src={capability.image} alt={capability.alt} fill sizes="(max-width: 767px) 100vw, 33vw" className="object-cover transition duration-700 group-hover:scale-[1.035]" />
-                    <span className="absolute left-4 top-4 rounded-full border border-white/20 bg-[#0e1622bb] px-3 py-2 font-mono text-[9px] tracking-[.12em] text-[#e7eddf]">{capability.number} / {capability.label}</span>
+                    <span className="absolute left-4 top-4 rounded-full border border-white/20 bg-[#141c17bb] px-3 py-2 font-mono text-[9px] tracking-[.12em] text-[#e7eddf]">{capability.number} / {capability.label}</span>
                   </div>
                   <div className="flex flex-1 flex-col p-5 sm:p-6">
                     <h3 className="text-xl font-medium tracking-[-.04em]">{capability.title}</h3>
@@ -514,11 +513,11 @@ export function HomePage() {
 
       <StudioSequence gallery />
 
-      <section id="offerings" className="scroll-mt-24 bg-[linear-gradient(120deg,#05070a_0%,#10233c_100%)] px-5 py-12 text-[#eef4ff] sm:px-8 md:py-16 lg:px-[8vw]" aria-labelledby="offerings-title">
+      <section id="offerings" className="scroll-mt-24 bg-[linear-gradient(120deg,#050706_0%,#1d2f23_100%)] px-5 py-12 text-[#f8faf8] sm:px-8 md:py-16 lg:px-[8vw]" aria-labelledby="offerings-title">
         <div className="mx-auto max-w-[1320px]">
           <Reveal className="mb-9 grid gap-6 md:grid-cols-[1fr_.7fr] md:items-end">
-            <div><p className="mb-4 font-mono text-[10px] uppercase tracking-[.16em] text-[#72d7ff]">SERVICES</p><h2 id="offerings-title" className="max-w-[16ch] text-4xl font-medium leading-[1.02] tracking-[-.07em] sm:text-5xl md:text-6xl">A starting point, shaped to your team.</h2></div>
-            <p className="max-w-[50ch] text-sm leading-7 text-[#afc2db]">These are named services we configure and build with each team. They are not standalone off-the-shelf products. Teregon Aqua is our focused water practice.</p>
+            <div><p className="mb-4 font-mono text-[10px] uppercase tracking-[.16em] text-[#c2efc6]">SERVICES</p><h2 id="offerings-title" className="max-w-[16ch] text-4xl font-medium leading-[1.02] tracking-[-.07em] sm:text-5xl md:text-6xl">A starting point, shaped to your team.</h2></div>
+            <p className="max-w-[50ch] text-sm leading-7 text-[#b9d1c1]">These are named services we configure and build with each team. They are not standalone off-the-shelf products. Teregon Aqua is our focused water practice.</p>
           </Reveal>
           <Reveal><ServiceOfferings /></Reveal>
         </div>
@@ -560,7 +559,7 @@ export function HomePage() {
         </div>
       </section>
 
-      <section id="team-systems" className="bg-[#05070a] px-5 py-12 sm:px-8 md:py-16 lg:px-[8vw]" aria-labelledby="team-systems-title">
+      <section id="team-systems" className="bg-[#050706] px-5 py-12 sm:px-8 md:py-16 lg:px-[8vw]" aria-labelledby="team-systems-title">
         <div className="mx-auto max-w-[1320px]">
           <Reveal className="mb-8 grid gap-5 md:grid-cols-[1fr_.65fr] md:items-end">
             <div><p className="mb-4 font-mono text-[10px] uppercase tracking-[.16em] text-[var(--muted)]">PRIOR TEAM PRODUCT EXPERIENCE</p><h2 id="team-systems-title" className="max-w-[16ch] text-4xl font-medium leading-[1.02] tracking-[-.07em] sm:text-5xl">Inside three support systems.</h2></div>
@@ -570,7 +569,7 @@ export function HomePage() {
             {caseStudies.map((study) => (
               <Reveal key={study.title} className="h-full scroll-panel">
                 <article {...cardMotion} className="group flex h-full flex-col overflow-hidden rounded-xl border border-[var(--line)] bg-[var(--paper)]">
-                  <div className="relative aspect-[1.32] overflow-hidden bg-[#0e1622]">
+                  <div className="relative aspect-[1.32] overflow-hidden bg-[#141c17]">
                     <Image src={study.image} alt={study.alt} fill sizes="(max-width: 1023px) 100vw, 33vw" className="object-cover transition duration-700 group-hover:scale-[1.04]" />
                     <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0b1712cc] to-transparent px-4 pb-4 pt-12 font-mono text-[9px] uppercase tracking-[.12em] text-white/85">{study.category}</span>
                   </div>
@@ -591,30 +590,30 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="overflow-hidden bg-[linear-gradient(120deg,#05070a_0%,#10233c_100%)] px-5 py-12 text-[#eef4ff] sm:px-8 md:py-16 lg:px-[8vw]" aria-labelledby="aqua-title">
+      <section className="overflow-hidden bg-[linear-gradient(120deg,#050706_0%,#1d2f23_100%)] px-5 py-12 text-[#f8faf8] sm:px-8 md:py-16 lg:px-[8vw]" aria-labelledby="aqua-title">
         <div className="mx-auto grid max-w-[1320px] items-center gap-8 md:grid-cols-[.9fr_1.1fr] md:gap-14">
           <Reveal>
-            <p className="mb-4 font-mono text-[10px] uppercase tracking-[.16em] text-[#72d7ff]">TEREGON AQUA / WATER PRACTICE</p>
+            <p className="mb-4 font-mono text-[10px] uppercase tracking-[.16em] text-[#c2efc6]">TEREGON AQUA / WATER PRACTICE</p>
             <h2 id="aqua-title" className="max-w-[12ch] text-4xl font-medium leading-[1.02] tracking-[-.07em] sm:text-5xl md:text-6xl">AI for water-product service.</h2>
-            <p className="mt-5 max-w-[49ch] text-sm leading-7 text-[#afc2db]">We configure support automation for filtration and appliance teams: search product manuals, retrieve policy, draft evidence-based replies, and review recurring service questions.</p>
-            <Link className="mt-7 inline-flex min-h-12 items-center gap-8 rounded-md border border-white/30 px-5 text-sm transition hover:border-[#bed19e] hover:text-[#72d7ff]" href="/water">Explore Teregon Aqua <span aria-hidden="true">↗</span></Link>
+            <p className="mt-5 max-w-[49ch] text-sm leading-7 text-[#b9d1c1]">We configure support automation for filtration and appliance teams: search product manuals, retrieve policy, draft evidence-based replies, and review recurring service questions.</p>
+            <Link className="mt-7 inline-flex min-h-12 items-center gap-8 rounded-md border border-white/30 px-5 text-sm transition hover:border-[#bed19e] hover:text-[#c2efc6]" href="/water">Explore Teregon Aqua <span aria-hidden="true">↗</span></Link>
           </Reveal>
           <Reveal><WaterDropMotion /></Reveal>
         </div>
       </section>
 
       <section id="contact" className="closing section-pad">
-        <p className="eyebrow">TEREGON / START WITH THE DECISION</p>
+        <p className="eyebrow">CONTACT</p>
         <div className="closing-row">
-          <h2>Bring us<br />the messy part.</h2>
+          <h2>Start a<br />project.</h2>
           <a className="button button-dark" href={contactHref("I have a problem for Teregon")}>
-            Tell us what is stuck <span>↗</span>
+            Email the team <span>↗</span>
           </a>
         </div>
         <div className="contact-panel">
           <div>
-            <h3>What are you trying to move forward?</h3>
-            <p>Share the business workflow, AI opportunity, or software problem you want to move forward. Water-product and watershed work has its own focused practice.</p>
+            <h3>What needs to change?</h3>
+            <p>Tell us how your team works today, where it slows down, and what a better result would look like.</p>
           </div>
           {contactEmail ? <form id="teregon-contact" className="contact-form" action={`mailto:${contactEmail}`} method="GET">
             <div className="contact-fields">
@@ -647,10 +646,10 @@ function ProjectCard({ title, url, caseHref, image, alt, eyebrow, body, tags, st
   stack: string;
 }) {
   return (
-    <article {...cardMotion} className="h-full overflow-hidden rounded-xl border border-[var(--line)] bg-[#0e1622] transition duration-500 hover:-translate-y-1 hover:shadow-[0_18px_48px_#18231d14]">
-      <a href={url} target="_blank" rel="noreferrer" className="group relative block aspect-[1.8] overflow-hidden bg-[#0e1622]" aria-label={`Visit the live ${title} website`}>
+    <article {...cardMotion} className="h-full overflow-hidden rounded-xl border border-[var(--line)] bg-[#141c17] transition duration-500 hover:-translate-y-1 hover:shadow-[0_18px_48px_#18231d14]">
+      <a href={url} target="_blank" rel="noreferrer" className="group relative block aspect-[1.8] overflow-hidden bg-[#141c17]" aria-label={`Visit the live ${title} website`}>
         <Image src={image} alt={alt} fill sizes="(max-width: 1023px) 100vw, 50vw" className="object-cover transition duration-700 group-hover:scale-[1.035]" />
-        <span className="absolute bottom-4 right-4 rounded-md bg-[#0e1622bd] px-3 py-2 font-mono text-[9px] uppercase tracking-[.12em] text-white">LIVE / {title.toUpperCase()} ↗</span>
+        <span className="absolute bottom-4 right-4 rounded-md bg-[#141c17bd] px-3 py-2 font-mono text-[9px] uppercase tracking-[.12em] text-white">LIVE / {title.toUpperCase()} ↗</span>
       </a>
       <div className="p-5 sm:p-7">
         <p className="font-mono text-[9px] uppercase tracking-[.14em] text-[var(--muted)]">{eyebrow}</p>

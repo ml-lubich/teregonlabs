@@ -21,6 +21,7 @@ export function SiteFooter() {
         <a className="footer-email" href={contactEmail ? `mailto:${contactEmail}` : "/#contact"}>{contactEmail ? `EMAIL ${contactEmail}` : "CONTACT TEREGON"} ↗</a>
         <span className="site-credit">DESIGN &amp; ENGINEERING / TEREGON LABS</span>
       </div>
+      <div aria-hidden="true" className="footer-wordmark">Teregon Labs</div>
     </footer>
   );
 }

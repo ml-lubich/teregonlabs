@@ -1,0 +1,46 @@
+.header[data-hidden]:not(:has(:focus-visible, details[open])) {
+  transform: translateY(calc(-100% - 28px));
+  pointer-events: none;
+}
+
+.header :global(.site-header-inner)::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 4px max(8px, calc(var(--safe-inline-end) - 22px)) 4px max(8px, calc(var(--safe-inline-start) - 22px));
+  border-radius: 999px;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    linear-gradient(115deg, #ffffff17, transparent 24% 75%, #c7ffda12),
+    rgb(4 12 8 / 82%);
+  box-shadow: inset 0 1px 1px #ffffff70, inset 0 -1px 1px #ddffe83d,
+    inset 1px 0 2px #ffffff33, 0 8px 24px #0003;
+  backdrop-filter: saturate(145%) blur(3px);
+}
+
+.header[data-scrolled] :global(.site-header-inner)::before,
+.header:has(details[open]) :global(.site-header-inner)::before {
+  opacity: 1;
+}
+
+.header :is(:global(.products-menu), :global(.mobile-menu-panel)) {
+  background: linear-gradient(135deg, #132119fa, #040805f5);
+  box-shadow: inset 0 1px #ffffff48, inset 0 -1px #effff126, 0 18px 50px #0006;
+  backdrop-filter: saturate(145%) blur(3px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .header { transition: transform .38s cubic-bezier(.22,.78,.22,1); }
+  .header:has(:focus-visible) { transition: none; }
+  .header :global(.site-header-inner)::before { transition: opacity .25s; }
+  .header :global(.brand-mark) i {
+    transform-origin: bottom;
+    transition: transform .42s cubic-bezier(.18,.82,.23,1.24);
+  }
+  .header :global(.brand-mark) i:nth-child(2) { transition-delay: 45ms; }
+  .header :global(.brand-mark) i:last-child { transition-delay: 90ms; }
+  .header[data-hidden]:not(:has(:focus-visible, details[open])) :global(.brand-mark) i {
+    transform: perspective(65px) rotateX(78deg) scaleY(.32);
+  }
+}

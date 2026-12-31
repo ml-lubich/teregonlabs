@@ -1,8 +1,8 @@
-.page { --page-ink: #152b27; --page-forest: #102923; --page-water: #174651; --page-moss: #b8ce8c; --page-paper: #f2f5ef; color: var(--page-ink); background: var(--page-paper); }
+.page { --page-ink: #152b27; --page-forest: #102923; --page-water: #284030; --page-moss: #b8ce8c; --page-paper: #f2f5ef; color: var(--page-ink); background: var(--page-paper); }
 .hero {
   display:grid; grid-template-columns:1.05fr 1fr; align-items:center; gap:5vw;
   padding:clamp(32px,4vw,64px) max(6vw, (100vw - 1300px)/2);
-  background:radial-gradient(ellipse at 76% 38%,#27746785,transparent 45%),linear-gradient(110deg,#09211f 20%,#0e383a 70%,#0a262b);
+  background:radial-gradient(ellipse at 76% 38%,#27746785,transparent 45%),linear-gradient(110deg,#09211f 20%,#1b2d21 70%,#142118);
   color:#edf7eb;
 }
 .heroCopy { position: relative; z-index: 1; }
@@ -45,7 +45,7 @@
   padding-inline: var(--safe-inline-start) var(--safe-inline-end);
   overflow-x: auto;
   border-block: 1px solid #b5ead134;
-  background: #092824f5;
+  background: var(--glass); box-shadow: var(--rim); backdrop-filter: var(--lens);
   scrollbar-width: thin;
 }
 .index a { display: flex; flex: 1 0 auto; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding-inline: 16px; color: #e4f2e9; font-size: 14px; text-decoration: none; transition: color .2s ease, background .2s ease; }
@@ -66,10 +66,10 @@
   scroll-margin-top: 36px;
   background:
     radial-gradient(ellipse 50% 76% at 22% 66%, color-mix(in srgb, var(--accent) 14%, transparent), transparent),
-    radial-gradient(ellipse at 95% 0, #24717d45, transparent 65%),
+    radial-gradient(ellipse at 95% 0, #3e634b45, transparent 65%),
     linear-gradient(125deg, #0d302b, #092721 70%);
 }
-.service:nth-child(3n+1) { --accent: #95e1ff; }
+.service:nth-child(3n+1) { --accent: #ade7c1; }
 .service:nth-child(3n) { --accent: #c2f89d; }
 .serviceTop { align-self: start; }
 .service .eyebrow { color: var(--accent); font-size: 11px; }
@@ -100,8 +100,8 @@
 .serviceFoot>span { color: #accabd; font: 10px var(--mono); letter-spacing: .12em; }
 .serviceFoot a { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; color: var(--accent); font-size: 15px; text-decoration: none; transition: gap .2s ease; }
 .serviceFoot a:hover { gap: 16px; text-decoration: underline; text-underline-offset: 5px; }
-.waterPractice a:hover { color: #18717a; }
-.waterPractice { display: grid; grid-template-columns: 1fr 1fr; gap: 38px; padding: clamp(44px, 7vw, 86px) var(--safe-inline-end) clamp(54px, 8vw, 100px) var(--safe-inline-start); background: linear-gradient(120deg, #e3ece3, #dce9e7 54%, #d6e8e9); }
+.waterPractice a:hover { color: #345e42; }
+.waterPractice { display: grid; grid-template-columns: 1fr 1fr; gap: 38px; padding: clamp(44px, 7vw, 86px) var(--safe-inline-end) clamp(54px, 8vw, 100px) var(--safe-inline-start); background: linear-gradient(120deg, #e3ece3, #dce9e7 54%, #dae5de); }
 .waterPractice h2 { margin: 15px 0 0; color: #18342f; font-size: clamp(36px, 5.5vw, 72px); font-weight: 450; line-height: 1.02; letter-spacing: -.07em; }
 .waterPractice>div:last-child { max-width: 56ch; align-self: end; }
 .waterPractice>div:last-child>p { margin: 0 0 24px; color: #4c645b; font-size: 16px; line-height: 1.75; }

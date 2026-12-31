@@ -193,7 +193,6 @@ export function StudioSequence({story: fixedStory, gallery = false}: {story?: St
       {example ? <div className="model-view">
         <canvas width="800" height="800" tabIndex={0} role="slider" aria-valuemin={0} aria-valuemax={359} aria-valuenow={0}
           aria-label={`Rotate ${example.model}`} />
-        <span>Drag to rotate · Scroll to explore</span>
       </div> : <canvas width="800" height="800" aria-hidden="true" />}
       <div className="studio-caption">
         {gallery ? (

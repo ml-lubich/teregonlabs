@@ -107,3 +107,19 @@ describe('active Next.js homepage motion and controls', () => {
     expect(home).toContain('min-h-12 items-center');
   });
 });
+
+test('forest hero pairs near-black with leaf green and limits kinetic type to motion-enabled users', () => {
+  const palette = readFileSync(require.resolve('../app/theme.css'), 'utf8');
+  expect(palette).toContain(':root[data-theme="mono"]');
+  expect(palette).toContain('--forest: #050706;');
+  expect(palette).toContain('--moss: #a6e7aa;');
+  expect(styles).toMatch(/@media \(prefers-reduced-motion: no-preference\)\s*\{\s*\.hero-headline-phrase > span[^}]*animation: type-rise/);
+});
+
+test('public models omit drag prompts and the closing wordmark has a readable surface', () => {
+  for (const path of ['studio-sequence', 'mesh-icon', 'pages/home-page', 'pages/products-page']) {
+    expect(readFileSync(require.resolve('../components/' + path + '.tsx'), 'utf8')).not.toMatch(/drag to rotate|scroll to explore/i);
+  }
+  expect(styles).toMatch(/\.closing\s*\{[^}]*color: var\(--ink\)/);
+  expect(readFileSync(require.resolve('../components/site-shell.tsx'), 'utf8')).toContain('footer-wordmark');
+});

@@ -3,10 +3,10 @@ import Link from "next/link";
 import { ProjectTimeline } from "../project-timeline";
 
 const steps = [
-  ["01", "Gather the case", "Collect Salesforce case details and the supporting context available to the workflow."],
+  ["01", "Gather the case", "Read the customer’s message, order details, and attachments in Salesforce."],
   ["02", "Retrieve evidence", "A LangGraph flow retrieves relevant product and policy material and reads attached images."],
-  ["03", "Draft an action", "The workflow prepares a structured proposed response or case update for review."],
-  ["04", "Check before writing", "Deterministic Python gates validate writable fields; dry-run and safe-stop paths keep writes explicit."],
+  ["03", "Draft an action", "The assistant drafts a reply or suggests changes to the case for a representative to review."],
+  ["04", "Check before writing", "Python checks each field against the evidence. The default dry run leaves the Salesforce record unchanged."],
 ];
 
 export function BriobotPage() {

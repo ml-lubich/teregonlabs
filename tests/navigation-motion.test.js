@@ -48,3 +48,11 @@ test('page and image loading share motion-safe placeholders without delaying con
 test('skip link stays clipped until keyboard focus', () => {
   expect(styles).toContain('.skip-link:not(:focus-visible) { clip-path: inset(50%); }');
 });
+
+test('adaptive navigation protects keyboard focus and open menus, with optional motion', () => {
+  expect(header).toContain('window.addEventListener("scroll", updateHeader, { passive: true })');
+  expect(header).toContain('window.removeEventListener("scroll", updateHeader)');
+  const motion = readFileSync(require.resolve('../components/site-header.module.css'), 'utf8');
+  expect(motion).toContain('[data-hidden]:not(:has(:focus-visible, details[open]))');
+  expect(motion).toContain('@media (prefers-reduced-motion: no-preference)');
+});

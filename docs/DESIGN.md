@@ -8,7 +8,7 @@ Teregon Labs is a general applied AI and custom software consultancy. Teregon Aq
 
 - The homepage proof row may include a logo strip explicitly labelled “Prior team experience” or “The experience behind Teregon Labs.” State that these marks represent prior experience/collaborations and that Teregon live client work appears separately; never present this row as Teregon’s client roster.
 
-Use confident editorial hierarchy, strong project proof, composed photography or original rendered artwork, clear section transitions, and restrained motion. Public design references may inform general interaction patterns and pacing; Teregon keeps its own name, palette, writing, assets, and compositions. The visual system uses black and charcoal surfaces, cool white typography, and luminous blue accents. Keep the navigation transparent throughout scrolling. Avoid generic AI slogans, repeated “signal” metaphors, empty gradient placeholders, and excessive blank space. Do not use SVG diagrams; use HTML/CSS interface previews or actual raster project assets.
+Use confident editorial hierarchy, strong project proof, composed photography or original rendered artwork, clear section transitions, and restrained motion. Public design references may inform general interaction patterns and pacing; Teregon keeps its own name, palette, writing, assets, and compositions. The visual system uses black and charcoal surfaces, white typography and leaf-green accents. Clear glass surfaces use directional highlights and thin inset rims. The header recedes on downward scroll and returns on upward scroll or focus. Staggered headline lines settle into place with motion enabled only. Avoid generic AI slogans, repeated “signal” metaphors, empty gradient placeholders, and excessive blank space. Do not use SVG diagrams; use HTML/CSS interface previews or actual raster project assets.
 
 - Use the branded 1200×630 social preview for homepage sharing: concise Teregon identity, applied AI/custom software positioning, and original vector linework. Avoid generated-looking landscape collages and text that duplicates the platform's link title.
 - Homepage capability cards use distinct local raster artwork, cropped edge to edge and paired with clear descriptions. The hero workflow stays a readable HTML/CSS interface preview with concrete stages; do not draw the process as an SVG diagram. Reserve photography for real places or documented project visuals.
@@ -93,7 +93,7 @@ Keep navigation interactive while a page streams. Show a lightweight skeleton on
 The shared skip link stays hidden without reserving space and appears only on keyboard focus.
 
 Wireframes use depth shading. About pairs the founding team with a draggable trefoil and decorative practice models.
-About centers its introduction over the portrait grid. The studio uses a dark blue-green landscape with drifting contour lines and floating models. Reduced motion freezes both.
+About centers its introduction over the portrait grid. The studio uses a dark forest landscape with drifting contour lines and floating models. Reduced motion freezes both.
 A reversible scroll sequence on Home and About projects the three brand bars into data layers, a connected globe and a water drop. Stage controls jump directly to each shape. Reduced motion and short screens use a static, unpinned layout.
 The manual demo compares the editable reply with the source on dark panels. A decision replaces the action buttons until the user reopens the draft or starts another case.
 Order processing traces the selected route when the board enters view. Case selection restarts it without a replay control. The destination stays explicit without motion.
@@ -101,3 +101,7 @@ During assembly, keep all projected points inside the canvas and one complete ce
 
 Work, Approach, Products and Water illustrate source lookup, warranty review, order fulfillment and filter matching with four-step 3D examples. Scrolling assembles the model in either direction. Select a step directly or drag horizontally to inspect the object. Arrow keys rotate and Home restores its orientation. Preserve vertical touch scrolling and unpinned reduced-motion controls.
 The homepage hero links to #walkthrough, where the same four 3D examples share a model selector and step controls.
+
+## Theme and motion
+
+Set SITE_THEME=forest at build time for the forest palette. The default is mono. app/theme.css owns the palette, font families and glass material. Monochrome also desaturates canvas and photographic content. Shared meshes use perspective, depth attenuation and moving highlights. Pointer tilt and the scroll-revealed footer wordmark respect reduced motion.

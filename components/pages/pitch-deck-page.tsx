@@ -46,7 +46,7 @@ export function PitchDeckPage() {
 
       <Slide number="01" eyebrow="APPLIED AI / CUSTOM SOFTWARE" dark title={<>Intelligence<br /><em className="font-serif text-[var(--green)]">for a complex world.</em></>}>
         <div className="mt-8 grid items-center gap-8 md:grid-cols-[1fr_.9fr]">
-          <p className="max-w-xl text-lg leading-8 text-white/75">We design AI and software systems that turn fragmented knowledge into reliable decisions.</p>
+          <p className="max-w-xl text-lg leading-8 text-white/75">We connect manuals, case records, and business software so teams can check an answer before they act.</p>
           <Image className="max-h-72 w-full rounded-2xl object-cover opacity-80" src="/assets/mesh/ai-workflow.webp" width={1536} height={1024} alt="Three-dimensional mesh showing information moving through an AI workflow" priority />
         </div>
         <div className="mt-8 flex flex-wrap gap-x-8 gap-y-2 font-mono text-xs uppercase tracking-wider text-white/65"><span>AI ASSISTANTS</span><span>WORKFLOW AUTOMATION</span><span>CUSTOM SOFTWARE</span></div>
@@ -60,8 +60,8 @@ export function PitchDeckPage() {
         </div>
       </Slide>
 
-      <Slide number="03" eyebrow="CONFIGURABLE SERVICE OFFERINGS" title={<>AI and software<br /><em className="font-serif text-[var(--moss)]">for specific work.</em></>}>
-        <p className="mt-5 max-w-3xl leading-7 text-[var(--muted)]">We configure these services around each team’s tools and process. They are offerings we build, not five standalone products.</p>
+      <Slide number="03" eyebrow="CONFIGURABLE SERVICE OFFERINGS" title={<>What we build<br /><em className="font-serif text-[var(--moss)]">with your team.</em></>}>
+        <p className="mt-5 max-w-3xl leading-7 text-[var(--muted)]">Each engagement starts with your existing tools and the decisions your team needs to make.</p>
         <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {offers.map(([name, description]) => <article className="rounded-2xl border border-[var(--line)] bg-white/55 p-5" key={name}><h3 className="text-lg font-medium">{name}</h3><p className="mt-2 text-sm leading-6 text-[var(--muted)]">{description}</p></article>)}
         </div>
@@ -80,16 +80,16 @@ export function PitchDeckPage() {
         </div>
       </Slide>
 
-      <Slide number="05" eyebrow="PRIOR TEAM EXPERIENCE / SUPPORT AUTOMATION" dark title={<>Support automation<br /><em className="font-serif text-[var(--green)]">support case triage.</em></>}>
+      <Slide number="05" eyebrow="PRIOR TEAM EXPERIENCE / SUPPORT AUTOMATION" dark title={<>Triage a case<br /><em className="font-serif text-[var(--green)]">in Salesforce.</em></>}>
         <div className="mt-6 grid items-center gap-7 md:grid-cols-[.8fr_1.2fr]">
           <Image className="w-full rounded-2xl border border-white/15 object-cover" src="/assets/mesh/support-triage.webp" width={1200} height={900} alt="Three-dimensional workflow path through support evidence checks and human review" />
           <div><p className="leading-7 text-white/75">A Salesforce e-commerce support workflow gathers case context, retrieves product and policy evidence, reads attached images, and drafts structured actions.</p><ul className="mt-5 space-y-2 text-sm leading-6 text-white/75"><li>LangGraph gathers context, retrieves evidence, and proposes updates.</li><li>Deterministic Python checks validate writable fields.</li><li>Dry-run, safe-stop, and Langfuse traces support human review.</li></ul><p className="mt-5 rounded-xl border border-white/20 bg-white/5 p-4 text-sm leading-6"><b>Prior team experience:</b> support automation used source retrieval, deterministic checks, and human review.</p></div>
         </div>
-        <div className="mt-6 flex flex-wrap gap-x-5 gap-y-3 text-sm"><Link className="underline underline-offset-4" href="/support-automation-deck">Open Support automation presentation ↗</Link><a className="underline underline-offset-4" href="/assets/case-studies/teregon-support-automation-case-study.pdf" download>Download support automation PDF ↗</a></div>
+        <div className="mt-6 flex flex-wrap gap-x-5 gap-y-3 text-sm"><Link className="underline underline-offset-4" href="/support-automation-deck">Open support automation presentation ↗</Link><a className="underline underline-offset-4" href="/assets/case-studies/teregon-support-automation-case-study.pdf" download>Download support automation PDF ↗</a></div>
         <p className="mt-5 font-mono text-[10px] uppercase tracking-wider text-white/60">PRIOR TEAM PRODUCT EXPERIENCE · NOT A TEREGON CLIENT ENGAGEMENT</p>
       </Slide>
 
-      <Slide number="06" eyebrow="PRIOR TEAM EXPERIENCE / SUPPORT KNOWLEDGE" title={<>Support knowledge<br /><em className="font-serif text-[var(--moss)]">support knowledge system.</em></>}>
+      <Slide number="06" eyebrow="PRIOR TEAM EXPERIENCE / SUPPORT KNOWLEDGE" title={<>Find the answer<br /><em className="font-serif text-[var(--moss)]">in the manual.</em></>}>
         <div className="mt-6 grid items-center gap-7 md:grid-cols-[.8fr_1.2fr]">
           <Image className="w-full rounded-2xl border border-[var(--line)] object-cover" src="/assets/mesh/support-knowledge.webp" width={1200} height={900} alt="Three-dimensional knowledge book and source links for grounded support answers" />
           <div><p className="leading-7 text-[var(--muted)]">An internal knowledge system paired a git-backed wiki with FAISS retrieval and local or cloud LLM chat. Answers used retrieved source material; the wiki kept editable history.</p><div className="mt-5 grid gap-3 sm:grid-cols-3"><span className="rounded-xl border border-[var(--line)] p-3 text-sm">Git-backed source</span><span className="rounded-xl border border-[var(--line)] p-3 text-sm">FAISS retrieval</span><span className="rounded-xl border border-[var(--line)] p-3 text-sm">Local + cloud LLM</span></div><p className="mt-5 rounded-xl border border-[var(--line)] bg-white/50 p-4 text-sm leading-6 text-[var(--muted)]"><b>Reported result:</b> a retrieval-grounded assistant for a major water filtration manufacturer was credited with approximately $2 million in annual support savings and selected over a competing AI pilot.</p></div>
@@ -106,7 +106,7 @@ export function PitchDeckPage() {
       <Slide number="08" eyebrow="HOW WE WORK" title={<>From workflow<br /><em className="font-serif text-[var(--moss)]">to production.</em></>}>
         <p className="mt-5 max-w-3xl leading-7 text-[var(--muted)]">Scope a real task, build a small working system, deploy it with clear controls, and measure the result.</p>
         <div className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{[["01 / SCOPE", "Understand the workflow, sources, constraints, and owner."], ["02 / BUILD", "Connect data, models, interfaces, and checks."], ["03 / DEPLOY", "Put the tool into the process with clear permissions and failure paths."], ["04 / MEASURE", "Compare results against an agreed baseline."]].map(([step, copy]) => <article className="rounded-2xl border border-[var(--line)] bg-white/55 p-5" key={step}><p className="eyebrow">{step}</p><p className="mt-4 leading-6 text-[var(--muted)]">{copy}</p></article>)}</div>
-        <p className="mt-6 border-t border-[var(--line)] pt-4 font-mono text-xs uppercase tracking-wider text-[var(--muted)]">No outcome numbers without a verified baseline.</p>
+        <p className="mt-6 border-t border-[var(--line)] pt-4 font-mono text-xs uppercase tracking-wider text-[var(--muted)]">Compare time spent and corrections per case before and after rollout.</p>
       </Slide>
 
       <Slide number="09" eyebrow="TEREGON LABS / APPLIED AI + SOFTWARE" dark title={<>Start with a<br /><em className="font-serif text-[var(--green)]">real workflow.</em></>}>

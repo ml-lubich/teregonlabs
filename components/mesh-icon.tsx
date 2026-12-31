@@ -2,6 +2,9 @@
 
 import { useEffect, useRef } from "react";
 
+// The camera looks toward the origin from z = 3.2 in model space.
+export const meshScale = (depth: number) => 70 / (1 - depth / 3.2);
+
 export function MeshIcon({ shape, pitch, label }: { label?: string; pitch?: number; shape: "trefoil" | "globe" | "orbit" | "drop" | number[][][] }) {
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
@@ -41,7 +44,7 @@ export function MeshIcon({ shape, pitch, label }: { label?: string; pitch?: numb
         for (const [x,y,z] of line) {
           const depth = x*s + z*c;
           const cameraZ = y*st + depth*ct;
-          const scale = 69 / (1 - .16*cameraZ);
+          const scale = meshScale(cameraZ);
           const u = 80 + scale*(x*c - z*s), v = 80 + scale*(y*ct - depth*st);
           const layer = Math.max(0, Math.min(5, Math.floor(3 + cameraZ*3)));
           if (layer !== previous) layers[layer].moveTo(previous < 0 ? u : px, previous < 0 ? v : py);
@@ -51,10 +54,18 @@ export function MeshIcon({ shape, pitch, label }: { label?: string; pitch?: numb
           py = v;
         }
       }
-      ctx.strokeStyle = ink;
+      // Keep the back wires dim. A curved highlight moves over the front
+      // as the model turns, like a softbox reflected in glass.
+      const light = ctx.createRadialGradient(55 + 17*s, 41 + 13*st, 2, 80, 80, 94);
+      light.addColorStop(0, "#ffffff");
+      light.addColorStop(.24, "#dcffdb");
+      light.addColorStop(.54, ink);
+      light.addColorStop(.84, "#68bf8b");
+      light.addColorStop(1, "#effff4");
       ctx.lineCap = "round";
       layers.forEach((path, i) => {
-        ctx.globalAlpha = .22 + .156*i;
+        ctx.strokeStyle = i < 3 ? ink : light;
+        ctx.globalAlpha = .14 + .86 * (i / 5) ** 1.5;
         ctx.lineWidth = (custom || shape === "trefoil" ? .85 : 1.55) * (.7 + .1*i);
         ctx.stroke(path);
       });
@@ -176,6 +187,5 @@ export function MeshIcon({ shape, pitch, label }: { label?: string; pitch?: numb
   }, [shape, pitch, label]);
   return <canvas className="mesh-icon" ref={ref} width={400} height={400} aria-hidden={label ? undefined : true}
     role={label ? "button" : undefined} tabIndex={label ? 0 : undefined}
-    aria-label={label ? `Rotate ${label}. Drag or use arrow keys. Home resets.` : undefined}
-    title={label ? "Drag to rotate · Home to reset" : undefined} />;
+    aria-label={label ? `Rotate ${label}. Drag or use arrow keys. Home resets.` : undefined} />;
 }
