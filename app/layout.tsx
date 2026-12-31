@@ -19,6 +19,26 @@ export const metadata: Metadata = {
   description:
     "Teregon Labs builds applied AI and custom software for customer workflows and complex operations, with a focused practice for water systems.",
   applicationName: "Teregon Labs",
+  keywords: [
+    "Teregon Labs",
+    "applied AI",
+    "custom software",
+    "workflow automation",
+    "water systems software",
+    "AI operations",
+    "enterprise AI",
+  ],
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
@@ -42,13 +62,29 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#13241d",
+  themeColor: "#05070a",
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "Teregon Labs",
+  url: "https://teregonlabs.com",
+  logo: "https://teregonlabs.com/favicon.svg",
+  description:
+    "Teregon Labs builds applied AI and custom software for customer workflows and complex operations, with a focused practice for water systems.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable} ${dmMono.variable}`}>
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+        <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs summary" />
+        <link rel="alternate" type="text/plain" href="/llms-full.txt" title="LLMs full context" />
         <SiteHeader />
         <main id="main-content" tabIndex={-1}>{children}</main>
         <SiteFooter />

@@ -84,7 +84,6 @@ export function OrderFlow() {
           </div>
           <div className={styles.outcome}>
             <p role="status"><strong>{example.review ? "Human review" : "Warehouse"}</strong>{example.outcome}</p>
-            <button className={styles.replay} type="button" onClick={() => setRun(n => n + 1)}>↻ Replay route</button>
           </div>
         </div>
       </div>
