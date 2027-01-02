@@ -58,8 +58,11 @@ export function OrderFlow() {
   return (
     <section id="order-flow" className={styles.section} aria-labelledby="flow-title">
       <div className={styles.inner}>
-        <p className={styles.label}>Order processing / Interactive example</p>
-        <h2 id="flow-title">Where does the order go?</h2>
+        <p className={styles.label}>Deterministic guardrails / Real workflow</p>
+        <h2 id="flow-title">Automate the obvious. Escalate the risky.</h2>
+        <p style={{ maxWidth: "56ch", color: "var(--muted)", marginBottom: "24px", fontSize: "15px", lineHeight: 1.6 }}>
+          Most teams stall between manual spreadsheets and unguarded chatbots. Every Teregon workflow checks real source records first — resolving clear requests in seconds and routing ambiguous ones to a human with full evidence.
+        </p>
         <div className={styles.controls} role="group" aria-label="Choose a sample order">
           {cases.map(({name}, i) => (
             <button key={name} type="button" aria-pressed={selected === i} onClick={() => { setSelected(i); setRun(n => n + 1); }}>{name}</button>
