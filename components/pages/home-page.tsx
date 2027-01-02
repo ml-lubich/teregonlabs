@@ -527,7 +527,7 @@ export function HomePage() {
         <div className="mx-auto max-w-[1320px]">
           <Reveal className="mb-10 flex flex-col justify-between gap-5 md:flex-row md:items-end">
             <div><p className="mb-4 font-mono text-[10px] uppercase tracking-[.16em] text-[var(--muted)]">REVENUE &amp; BUSINESS IMPACT</p><h2 id="projects-title" className="max-w-[16ch] text-4xl font-medium leading-[1.02] tracking-[-.07em] sm:text-5xl md:text-6xl">Condensing hours into microsecond decisions.</h2></div>
-            <p className="max-w-[44ch] text-sm leading-6 text-[var(--muted)]">Production systems that move revenue — including Brio&apos;s $170M Costco product line, cutting resolution time from 20–60 minutes down to 5 seconds.</p>
+            <p className="max-w-[44ch] text-sm leading-6 text-[var(--muted)]">Reliable AI, deterministic guardrails, and production orchestration that move revenue — including Brio&apos;s $170M Costco product line, cutting resolution time from 20–60 minutes down to 5 seconds. Free audit available, no charge to you.</p>
           </Reveal>
           <div className="grid gap-5 lg:grid-cols-2">
             <Reveal className="h-full">
