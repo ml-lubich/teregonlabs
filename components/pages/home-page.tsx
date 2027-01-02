@@ -8,6 +8,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { useEffect, useRef, useState } from "react";
 import { ServiceOfferings } from "../service-offerings";
+import { CountUpStat } from "../count-up-stat";
 
 const contactEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "";
 const contactHref = (subject: string) => contactEmail ? `mailto:${contactEmail}?subject=${encodeURIComponent(subject)}` : "/#contact";
@@ -529,6 +530,11 @@ export function HomePage() {
             <div><p className="mb-4 font-mono text-[10px] uppercase tracking-[.16em] text-[var(--muted)]">REVENUE &amp; BUSINESS IMPACT</p><h2 id="projects-title" className="max-w-[16ch] text-4xl font-medium leading-[1.02] tracking-[-.07em] sm:text-5xl md:text-6xl">Condensing hours into microsecond decisions.</h2></div>
             <p className="max-w-[44ch] text-sm leading-6 text-[var(--muted)]">Reliable AI, deterministic guardrails, and production orchestration that move revenue — including Brio&apos;s $170M Costco product line, cutting resolution time from 20–60 minutes down to 5 seconds. Free audit available, no charge to you.</p>
           </Reveal>
+          <div className="mb-10 grid gap-4 sm:grid-cols-3">
+            <CountUpStat value={170} prefix="$" suffix="M+" label="Costco revenue line supported" />
+            <CountUpStat value={5} suffix="s" label="Down from 20–60 min lookup time" />
+            <CountUpStat value={50} suffix="+" label="Production techs & internal users" />
+          </div>
           <div className="grid gap-5 lg:grid-cols-2">
             <Reveal className="h-full">
               <ProjectCard
