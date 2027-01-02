@@ -581,7 +581,14 @@ export function HomePage() {
                     <h3 className="text-2xl font-medium tracking-[-.05em]">{study.title}</h3>
                     <p className="mt-2 font-medium leading-6 text-[var(--ink)]">{study.summary}</p>
                     <p className="mt-3 text-sm leading-6 text-[var(--muted)]">{study.detail}</p>
-                    {study.proof && <div className="mt-5 flex items-baseline gap-3 border-y border-[var(--line)] py-3"><strong className="text-3xl font-medium tracking-[-.06em]">{study.proof.value}</strong><span className="font-mono text-[9px] uppercase tracking-[.12em] text-[var(--muted)]">{study.proof.label}</span></div>}
+                    {study.proof && (
+                      <div className="mt-5 flex items-baseline gap-3 border-y border-[var(--line)] py-3">
+                        <strong className="text-4xl font-semibold tracking-[-.06em] tabular-nums text-transparent bg-clip-text bg-gradient-to-br from-emerald-300 via-green-400 to-sky-400">
+                          {study.proof.value}
+                        </strong>
+                        <span className="font-mono text-[9px] uppercase tracking-[.12em] text-[var(--muted)]">{study.proof.label}</span>
+                      </div>
+                    )}
                     <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 pt-5">
                       <Link className="border-b border-[var(--line)] pb-2 text-sm" href={study.href}>{study.title === "Support operations" ? "Discuss a similar system" : "Read the case study"} <span className="ml-2 text-[var(--moss)]">↗</span></Link>
                       {study.deckHref && <Link className="border-b border-[var(--line)] pb-2 text-sm" href={study.deckHref}>View presentation <span className="ml-2 text-[var(--moss)]">↗</span></Link>}
