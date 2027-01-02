@@ -47,6 +47,7 @@ img, svg { max-width: 100%; }
 :focus-visible { outline: 2px solid #a6e7aa; outline-offset: 4px; }
 
 .site-header { position: fixed; z-index: 50; top: 0; left: 0; width: 100%; margin: 0; border: 0; border-radius: 0; background: transparent; color: #f8faf8; padding-top: env(safe-area-inset-top); box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.page-hero { padding-top: calc(108px + env(safe-area-inset-top)) !important; }
 .site-header-inner { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 30px; width: 100%; min-height: 72px; margin-inline: auto; padding: 0 clamp(18px, 3vw, 42px); }
 body:has(.hero-home) .site-header { position: fixed; top: 0; left: 0; width: 100%; margin: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
 body:has(.hero-home) .site-header-inner { width: min(100%, var(--site-width)); min-height: 88px; padding-inline: var(--safe-inline-start) var(--safe-inline-end); }
