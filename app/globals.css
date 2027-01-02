@@ -35,6 +35,16 @@ html { min-width: 320px; scroll-behavior: smooth; scroll-padding-top: 92px; }
   50% { background-position: 100% 60%; }
   100% { background-position: 0% 40%; }
 }
+@keyframes hero-card-drift {
+  0%, 100% { transform: translateY(0px) rotateX(0deg); }
+  50% { transform: translateY(-6px) rotateX(3deg); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-proof-card { animation: hero-card-drift 6s ease-in-out infinite; transform-style: preserve-3d; }
+  .hero-proof-card:nth-child(2) { animation-delay: 1.5s; }
+  .hero-proof-card:nth-child(3) { animation-delay: 3s; }
+  .hero-proof:hover .hero-proof-card { animation-play-state: paused; }
+}
 body { min-width: 320px; min-height: 100vh; margin: 0; overflow-x: clip; background: var(--canopy); background-size: 200% 200%; animation: teregon-ambient 20s ease-in-out infinite; color: var(--ink); font-size: 16px; line-height: 1.5; }
 body:has(.hero-home) { background: var(--canopy); background-size: 200% 200%; animation: teregon-ambient 20s ease-in-out infinite; }
 button, input, textarea, select { font: inherit; }
