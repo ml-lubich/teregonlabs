@@ -476,8 +476,6 @@ export function HomePage() {
                 ))}
               </div>
             </div>
-            <button type="button" aria-label={paused ? "Play logos" : "Pause logos"}
-              onClick={() => setPaused(!paused)}>{paused ? "▶" : "Ⅱ"}</button>
           </div>
         </div>
       </section>
