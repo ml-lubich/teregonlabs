@@ -456,7 +456,7 @@ export function HomePage() {
         </aside>
       </section>
 
-      <section className="bg-[var(--forest)] px-5 pb-10 pt-3 text-[#f8faf8] sm:px-8 lg:px-[8vw]" aria-labelledby="experience-logos-title">
+      <section className="bg-[#050708] px-5 pb-10 pt-3 text-[#f8faf8] sm:px-8 lg:px-[8vw]" aria-labelledby="experience-logos-title">
         <div className="mx-auto grid max-w-[1320px] gap-5 border-t border-white/15 pt-6 md:grid-cols-[.7fr_1.3fr] md:items-center">
           <div>
             <p className="font-mono text-[10px] uppercase tracking-[.16em] text-[#c2efc6]">TEAM EXPERIENCE</p>
