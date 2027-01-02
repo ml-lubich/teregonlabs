@@ -30,8 +30,13 @@ em, cite, .font-serif {
 
 * { box-sizing: border-box; }
 html { min-width: 320px; scroll-behavior: smooth; scroll-padding-top: 92px; }
-body { min-width: 320px; min-height: 100vh; margin: 0; overflow-x: clip; background: var(--paper); color: var(--ink); font-size: 16px; line-height: 1.5; }
-body:has(.hero-home) { background: var(--forest); }
+@keyframes teregon-ambient {
+  0% { background-position: 0% 40%; }
+  50% { background-position: 100% 60%; }
+  100% { background-position: 0% 40%; }
+}
+body { min-width: 320px; min-height: 100vh; margin: 0; overflow-x: clip; background: var(--canopy); background-size: 200% 200%; animation: teregon-ambient 20s ease-in-out infinite; color: var(--ink); font-size: 16px; line-height: 1.5; }
+body:has(.hero-home) { background: var(--canopy); background-size: 200% 200%; animation: teregon-ambient 20s ease-in-out infinite; }
 button, input, textarea, select { font: inherit; }
 button, a, summary { -webkit-tap-highlight-color: transparent; }
 @layer base {

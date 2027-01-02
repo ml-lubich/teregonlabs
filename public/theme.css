@@ -1,20 +1,20 @@
 :root {
-  /* 1 = monochrome, 0 = forest. Includes canvas, photography and /demos. */
-  --desaturation: 1;
+  /* 0 = full color (black + green/blue accents), 1 = monochrome. */
+  --desaturation: 0;
   filter: grayscale(var(--desaturation));
   color-scheme: dark;
   --ink: #f8faf8;
   --ink-soft: #cde2d4;
-  --forest: #050706;
-  --forest-raised: #111613;
-  --moss: #a6e7aa;
-  --canopy: radial-gradient(ellipse at 82% 18%, rgba(150, 226, 163, 0.28), transparent 48%),
-    radial-gradient(ellipse at 25% 110%, rgba(42, 107, 69, 0.24), transparent 55%),
-    linear-gradient(122deg, #050806, #0c110e 58%, #141e17);
-  --water: #83d79f;
-  --water-deep: #47ae6a;
-  --paper: #090b0a;
-  --paper-muted: #131815;
+  --forest: #040607;
+  --forest-raised: #0d1316;
+  --moss: #4ade80;
+  --canopy: radial-gradient(ellipse at 80% 20%, rgba(56, 189, 248, 0.24), transparent 50%),
+    radial-gradient(ellipse at 20% 85%, rgba(74, 222, 128, 0.22), transparent 55%),
+    linear-gradient(125deg, #020405, #060d12 50%, #04100d);
+  --water: #38bdf8;
+  --water-deep: #0284c7;
+  --paper: #050708;
+  --paper-muted: #0d1316;
   --muted: #b9d1c1;
   --line: rgba(184, 208, 189, 0.18);
   --sans: var(--font-inter), "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;

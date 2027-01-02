@@ -52,7 +52,7 @@ export function PitchDeckPage() {
         <div className="mt-8 flex flex-wrap gap-x-8 gap-y-2 font-mono text-xs uppercase tracking-wider text-white/65"><span>AI ASSISTANTS</span><span>WORKFLOW AUTOMATION</span><span>CUSTOM SOFTWARE</span></div>
       </Slide>
 
-      <Slide number="02" eyebrow="TEREGON LABS / HOW THE STUDIO IS ORGANIZED" title={<>One studio.<br /><em className="font-serif text-[var(--moss)]">Two practices.</em></>}>
+      <Slide number="02" eyebrow="TEREGON LABS / MISSION" title={<>Frontier AI for<br /><em className="font-serif text-[var(--moss)]">the bedrock of America.</em></>}>
         <div className="mt-8 grid gap-4 md:grid-cols-3">
           <article className="rounded-2xl bg-[var(--dark)] p-6 text-[var(--paper-light)]"><p className="eyebrow text-[var(--green)]">PARENT STUDIO</p><h3 className="mt-4 text-2xl">Teregon</h3><p className="mt-3 leading-7 text-white/70">The studio behind Teregon Labs and Teregon Aqua.</p></article>
           <article className="rounded-2xl border border-[var(--line)] bg-white/50 p-6"><p className="eyebrow">AI + SOFTWARE</p><h3 className="mt-4 text-2xl">Teregon Labs</h3><p className="mt-3 leading-7 text-[var(--muted)]">Custom AI assistants, workflow automation, data tools, integrations, and production software.</p></article>

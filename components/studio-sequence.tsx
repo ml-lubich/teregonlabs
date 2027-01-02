@@ -32,7 +32,7 @@ const examples = {
 };
 type Story = keyof typeof examples;
 const brand = [
-  ["Teregon", "One studio, two practices."],
+  ["Teregon", "Frontier AI for the bedrock of America."],
   ["Sources", "Connect manuals, policies and case histories."],
   ["Systems", "Trace each answer back to its source."],
   ["Aqua", "Bring that process to water service."],

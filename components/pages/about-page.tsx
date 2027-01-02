@@ -103,7 +103,7 @@ export function AboutPage() {
         <div className="mx-auto grid max-w-[1200px] gap-6 lg:grid-cols-3">
           <div>
             <p className="eyebrow text-[#c6eda5]!">THE TEREGON STUDIO</p>
-            <h2 id="about-divisions-title" className="mt-4 text-[clamp(2.6rem,3.9vw,3.5rem)] font-medium leading-none tracking-[-.06em]">One studio.<br />Two practices.</h2>
+            <h2 id="about-divisions-title" className="mt-4 text-[clamp(2.6rem,3.9vw,3.5rem)] font-medium leading-none tracking-[-.06em]">Frontier AI for<br />boring industries.</h2>
           </div>
           <div className="lg:col-span-2">
             {[
