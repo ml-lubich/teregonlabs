@@ -526,8 +526,8 @@ export function HomePage() {
       <section id="selected-work" className="scroll-mt-24 bg-[var(--paper)] px-5 py-12 sm:px-8 md:py-16 lg:px-[8vw]" aria-labelledby="projects-title">
         <div className="mx-auto max-w-[1320px]">
           <Reveal className="mb-10 flex flex-col justify-between gap-5 md:flex-row md:items-end">
-            <div><p className="mb-4 font-mono text-[10px] uppercase tracking-[.16em] text-[var(--muted)]">LIVE CLIENT BUILDS</p><h2 id="projects-title" className="max-w-[15ch] text-4xl font-medium leading-[1.02] tracking-[-.07em] sm:text-5xl md:text-6xl">Two businesses, two live sites.</h2></div>
-            <p className="max-w-[40ch] text-sm leading-6 text-[var(--muted)]">Explore how ERIA handles venue inquiries and how W3 Sourcing connects founders with executive recruiters.</p>
+            <div><p className="mb-4 font-mono text-[10px] uppercase tracking-[.16em] text-[var(--muted)]">REVENUE &amp; BUSINESS IMPACT</p><h2 id="projects-title" className="max-w-[16ch] text-4xl font-medium leading-[1.02] tracking-[-.07em] sm:text-5xl md:text-6xl">Condensing hours into microsecond decisions.</h2></div>
+            <p className="max-w-[44ch] text-sm leading-6 text-[var(--muted)]">Production systems that move revenue — including Brio&apos;s $170M Costco product line, cutting resolution time from 20–60 minutes down to 5 seconds.</p>
           </Reveal>
           <div className="grid gap-5 lg:grid-cols-2">
             <Reveal className="h-full">
